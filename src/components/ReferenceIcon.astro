@@ -1,0 +1,18 @@
+---
+interface Props {
+  name: "calendar" | "star" | "sun" | "cloche" | "cutlery" | "arrow";
+  label?: string;
+}
+
+const { name, label } = Astro.props;
+---
+
+<svg class:list={["reference-icon", `reference-icon--${name}`]} viewBox="0 0 48 48" fill="none" aria-hidden={label ? undefined : "true"} role={label ? "img" : undefined}>
+  {label && <title>{label}</title>}
+  {name === "calendar" && <><rect x="8" y="10" width="32" height="30" rx="1" stroke="currentColor" stroke-width="2" /><path d="M8 18h32M16 6v8M32 6v8M15 25h4M23 25h4M31 25h2M15 32h4M23 32h4" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></>}
+  {name === "star" && <path d="m24 6 5.6 11.35 12.52 1.82-9.06 8.83 2.14 12.47L24 34.58l-11.2 5.89 2.14-12.47-9.06-8.83 12.52-1.82L24 6Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />}
+  {name === "sun" && <><circle cx="24" cy="24" r="8" stroke="currentColor" stroke-width="2" /><path d="M24 3v6M24 39v6M3 24h6M39 24h6M9.15 9.15l4.25 4.25M34.6 34.6l4.25 4.25M38.85 9.15l-4.25 4.25M13.4 34.6l-4.25 4.25" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></>}
+  {name === "cloche" && <><path d="M8 34h32M12 34c0-10.5 5.38-17 12-17s12 6.5 12 17M5 39h38M21 12h6" stroke="currentColor" stroke-width="2" stroke-linecap="round" /><circle cx="24" cy="9" r="2" fill="currentColor" /></>}
+  {name === "cutlery" && <><path d="M14 5v15M10 5v7c0 2.2 1.8 4 4 4s4-1.8 4-4V5M14 16v27M31 5c-4 5-4 12 0 16v18M31 5v38" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></>}
+  {name === "arrow" && <path d="M7 24h32M27 12l12 12-12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />}
+</svg>

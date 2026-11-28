@@ -1,16 +1,25 @@
 ---
 import { navigation } from "../data/navigation";
 import { sitePath } from "../data/urls";
+import ReferenceIcon from "./ReferenceIcon.astro";
+
+interface Props {
+  homepage?: boolean;
+}
+
+const { homepage = false } = Astro.props;
 
 const currentPath = Astro.url.pathname;
 const isCurrent = (path: string) => currentPath === sitePath(path) || currentPath === sitePath(path).replace(/\/$/, "");
+const headerNavigation = homepage ? navigation.filter((item) => ["/", "/carta/", "/nuestra-historia/", "/contacto/"].includes(item.href)) : navigation;
 ---
 
-<header class="site-header border-b border-alsafir-gold/35 bg-alsafir-coffee text-alsafir-ivory">
+<header class:list={["site-header border-b border-alsafir-gold/35 bg-alsafir-coffee text-alsafir-ivory", homepage && "site-header--reference"]}>
   <div class="mx-auto flex min-h-20 max-w-[var(--al-content-width)] items-center justify-between gap-5 px-5 py-3 lg:px-8">
     <a href={sitePath("/")} class="flex min-w-0 items-center gap-3" aria-label="Alsafir, inicio">
       <img src={sitePath("/media/logotipo.jpg")} width="48" height="48" alt="" class="h-10 w-10 rounded-full object-cover ring-1 ring-alsafir-gold/60" />
       <span class="min-w-0 font-display text-2xl leading-none tracking-[0.04em]">
+        {homepage && <small class="site-header__brand-kicker">Restaurante</small>}
         Alsafir
         <span class="mt-1 block truncate font-body text-[0.55rem] uppercase tracking-[0.22em] text-alsafir-sand">Restaurante Árabe</span>
       </span>
@@ -18,7 +27,7 @@ const isCurrent = (path: string) => currentPath === sitePath(path) || currentPat
 
     <nav aria-label="Navegación principal" class="hidden xl:block">
       <ul class="flex items-center gap-4 text-[0.78rem] text-alsafir-sand 2xl:gap-5">
-        {navigation.map((item) => (
+        {headerNavigation.map((item) => (
           <li>
             <a href={sitePath(item.href)} class:list={["border-b border-transparent py-3 transition-colors duration-200 hover:border-alsafir-gold hover:text-alsafir-ivory", isCurrent(item.href) && "border-alsafir-gold text-alsafir-ivory"]} aria-current={isCurrent(item.href) ? "page" : undefined}>
               {item.label}
@@ -29,14 +38,14 @@ const isCurrent = (path: string) => currentPath === sitePath(path) || currentPat
     </nav>
 
     <a href={sitePath("/reservas/")} class="hidden border border-alsafir-gold px-4 py-2 text-xs uppercase tracking-[0.16em] text-alsafir-ivory transition-colors duration-200 hover:bg-alsafir-gold hover:text-alsafir-coffee xl:inline-flex">
-      Reservar
+      <ReferenceIcon name="calendar" /> Reservar mesa
     </a>
 
     <details class="relative xl:hidden">
       <summary class="cursor-pointer list-none border border-alsafir-gold/70 px-3 py-2 text-xs uppercase tracking-[0.16em] text-alsafir-sand marker:hidden">Menú</summary>
       <nav aria-label="Navegación móvil" class="absolute right-0 top-[calc(100%+0.75rem)] z-30 w-[min(19rem,calc(100vw-2.5rem))] border border-alsafir-gold/50 bg-alsafir-coffee p-3 shadow-2xl">
         <ul class="grid gap-1 text-sm text-alsafir-sand">
-          {navigation.map((item) => (
+          {headerNavigation.map((item) => (
             <li>
               <a href={sitePath(item.href)} class:list={["block border-l-2 border-transparent px-3 py-3 transition-colors hover:border-alsafir-gold hover:bg-alsafir-terracotta/30 hover:text-alsafir-ivory", isCurrent(item.href) && "border-alsafir-gold text-alsafir-ivory"]} aria-current={isCurrent(item.href) ? "page" : undefined}>
                 {item.label}

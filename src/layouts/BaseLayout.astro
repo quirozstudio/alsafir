@@ -48,7 +48,7 @@ const structuredDataJson = structuredData ? JSON.stringify(structuredData) : und
   </head>
   <body>
     <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-alsafir-gold focus:px-4 focus:py-3 focus:text-alsafir-coffee">Saltar al contenido</a>
-    <SiteHeader />
+    <SiteHeader homepage={homepage} />
     <main id="main-content">
       <slot />
     </main>
