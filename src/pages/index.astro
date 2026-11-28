@@ -1,0 +1,117 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import GeometricOrnament from "../components/GeometricOrnament.astro";
+import { seasonalCampaign } from "../data/campaign";
+import { homeSpecialties, homeValues } from "../data/home";
+import { site } from "../data/site";
+import { restaurantSchema } from "../data/structured";
+import { sitePath } from "../data/urls";
+---
+
+<BaseLayout
+  title="Alsafir | Restaurante árabe en Pamplona desde 1995"
+  homepage
+  description="Alsafir, restaurante de cocina árabe tradicional en Pamplona desde 1995. Descubre su carta, su historia y el Solete Guía Repsol."
+  image="/media/photos/hero-tajin.webp"
+  structuredData={restaurantSchema()}
+>
+  <section class="hero hero--gastronomic" aria-labelledby="hero-title">
+    <div class="hero__photo" aria-hidden="true"><img src={sitePath("/media/photos/hero-tajin.webp")} alt="" width="1800" height="2400" fetchpriority="high" /></div>
+    <div class="hero__wash" aria-hidden="true"></div>
+    <GeometricOrnament class="hero__ornament hero__ornament--top" />
+    <div class="hero__inner">
+      <div class="hero__copy">
+        <p class="eyebrow">ALSAFIR · PAMPLONA · DESDE 1995</p>
+        <h1 id="hero-title">Hay sabores que cuentan una historia.</h1>
+        <p class="hero__lede">Más de 30 años acercando la auténtica cocina árabe a Pamplona.</p>
+        <div class="hero__actions">
+          <a class="button button--primary" href={sitePath("/carta/")}>Descubrir la carta <span aria-hidden="true">→</span></a>
+          <a class="button button--secondary" href={sitePath("/reservas/")}>Reservar mesa <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="recognition" aria-label="Reconocimiento público pendiente de validación final">
+          <span class="recognition__mark" aria-hidden="true">✦</span>
+          <span><small>Reconocimiento documentado</small><strong>{site.recognition.label}</strong></span>
+        </div>
+      </div>
+      <div class="hero__photo-caption">Una mesa, una conversación, un ritual.</div>
+    </div>
+    <span class="hero__scroll" aria-hidden="true">Desliza para descubrir <span>↓</span></span>
+  </section>
+
+  <section class="value-strip" aria-label="Valores de Alsafir">
+    <div class="content-width value-strip__grid">
+      {homeValues.map((value) => (
+        <div class="value-item">
+          <span class:list={["value-item__icon", `value-item__icon--${value.icon}`]} aria-hidden="true">
+            {value.icon === "leaf" && "◌"}
+            {value.icon === "bowl" && "⌁"}
+            {value.icon === "people" && "○"}
+          </span>
+          <span><strong>{value.label}</strong><small>{value.detail}</small></span>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="intro-section content-width" aria-labelledby="intro-title">
+    <div class="intro-section__rule" aria-hidden="true"></div>
+    <div>
+      <p class="eyebrow eyebrow--light">Una mesa con memoria</p>
+      <h2 id="intro-title">Cocina árabe tradicional, hecha para compartir.</h2>
+    </div>
+    <div class="intro-section__copy">
+      <p>En Alsafir, cada plato llega con el tiempo de las recetas familiares y el carácter de una casa que forma parte de Pamplona desde 1995.</p>
+      <a class="text-link" href={sitePath("/nuestra-historia/")}>Conocer nuestra historia <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
+  <section class="specialties-section" aria-labelledby="specialties-title">
+    <div class="content-width">
+      <div class="section-heading">
+        <div><p class="eyebrow eyebrow--light">De nuestra carta</p><h2 id="specialties-title">Sabores para quedarse un poco más.</h2></div>
+        <a class="text-link" href={sitePath("/carta/")}>Ver la carta completa <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="specialties-grid">
+        {homeSpecialties.map((specialty, index) => (
+          <a class:list={["specialty-card", index === 1 && "specialty-card--offset"]} href={sitePath(index === 1 ? "/restaurante/" : "/carta/")}>
+            <div class="specialty-card__image-wrap"><img src={sitePath(specialty.image)} alt={specialty.alt} width="900" height="1100" loading="lazy" /></div>
+            <div class="specialty-card__body"><h3>{specialty.name}</h3><p>{specialty.description}</p><span aria-hidden="true">↗</span></div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="story-section content-width" aria-labelledby="story-title">
+    <div class="story-section__image"><img src={sitePath("/media/photos/premios.webp")} alt="Interior de Alsafir con reconocimientos gastronómicos" width="900" height="1200" loading="lazy" /><GeometricOrnament class="story-section__ornament" /></div>
+    <div class="story-section__copy">
+      <p class="eyebrow eyebrow--light">Una casa reconocida</p>
+      <h2 id="story-title">La tradición también se construye con los años.</h2>
+      <p>Una trayectoria familiar, una cocina reconocible y un lugar que sigue recibiendo a Pamplona alrededor de la mesa.</p>
+      <div class="story-section__links"><a class="button button--dark" href={sitePath("/nuestra-historia/")}>Nuestra historia</a><a class="text-link" href={sitePath("/reconocimientos/")}>Ver reconocimientos <span aria-hidden="true">→</span></a></div>
+    </div>
+  </section>
+
+  {seasonalCampaign.previewVisible && (
+    <section class="campaign-section content-width" aria-labelledby="campaign-title" data-campaign-status={seasonalCampaign.publishable ? "active" : "preview-only"}>
+      <div class="campaign-section__image"><img src={sitePath("/media/photos/comedor-alsafir.webp")} alt="Comedor de Alsafir preparado para recibir a sus visitantes" width="1600" height="1067" loading="lazy" /></div>
+      <div class="campaign-section__copy">
+        <p class="eyebrow">{seasonalCampaign.label}</p>
+        <h2 id="campaign-title">{seasonalCampaign.title}</h2>
+        <p>{seasonalCampaign.description}</p>
+        <a class="button button--primary" href={sitePath("/celebraciones/")}>{seasonalCampaign.ctaLabel} <span aria-hidden="true">→</span></a>
+        <small class="campaign-section__note">{seasonalCampaign.note}</small>
+      </div>
+    </section>
+  )}
+
+  <section class="booking-section" aria-labelledby="booking-title">
+    <GeometricOrnament class="booking-section__ornament" />
+    <div class="content-width booking-section__inner">
+      <p class="eyebrow">Tu mesa te espera</p>
+      <h2 id="booking-title">Ven a descubrir Alsafir.</h2>
+      <p>Consulta la carta, conoce nuestra historia y elige el momento de venir.</p>
+      <a class="button button--primary" href={sitePath("/reservas/")}>Reservar mesa <span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+</BaseLayout>

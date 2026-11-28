@@ -1,0 +1,28 @@
+---
+import type { MenuSection as MenuSectionData } from "../data/menu";
+
+interface Props {
+  section: MenuSectionData;
+}
+
+const { section } = Astro.props;
+const formatPrice = (price?: number, priceLabel?: string) => price !== undefined ? `${price.toFixed(2).replace(".", ",")} €` : priceLabel ?? "Consultar";
+---
+
+<details class="menu-section" open>
+  <summary>
+    <span>{section.title}</span>
+    <small>{section.items.length} propuestas <span aria-hidden="true">＋</span></small>
+  </summary>
+  <div class="menu-section__items">
+    {section.items.map((item) => (
+      <article class="menu-item">
+        <div>
+          <h3>{item.name}</h3>
+          {item.description && <p>{item.description}</p>}
+        </div>
+        <strong>{formatPrice(item.price, item.priceLabel)}</strong>
+      </article>
+    ))}
+  </div>
+</details>

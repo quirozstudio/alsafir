@@ -1,0 +1,47 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import InnerHero from "../../components/InnerHero.astro";
+import MenuSection from "../../components/MenuSection.astro";
+import { menuSections, menuSources } from "../../data/menu";
+import { pageMeta } from "../../data/seo";
+import { breadcrumbSchema, menuSchema } from "../../data/structured";
+
+const interior = menuSections.filter((section) => section.source === "interior");
+const exterior = menuSections.filter((section) => section.source === "exterior");
+const desserts = menuSections.filter((section) => section.source === "postres");
+---
+
+<BaseLayout title={pageMeta.menu.title} description={pageMeta.menu.description} image={pageMeta.menu.image} structuredData={[menuSchema(), breadcrumbSchema([{ name: "Inicio", path: "/" }, { name: "La carta", path: "/carta/" }])]}>
+  <Breadcrumbs items={[{ name: "Inicio", href: "/" }, { name: "La carta" }]} />
+  <InnerHero eyebrow="La carta" title="Una mesa para consultar sin prisa." intro="Tres cartas, una misma cocina: descubre la propuesta de sala, la carta exterior y los postres de Alsafir." image="/media/photos/hummus.webp" alt="Hummus con tomate y aceituna servido en Alsafir" />
+
+  <section class="page-section" aria-labelledby="menu-title">
+    <div class="content-width">
+      <div class="page-section__heading">
+        <p class="eyebrow eyebrow--light">Carta digital</p>
+        <h2 id="menu-title">Elige cómo quieres sentarte a la mesa.</h2>
+        <p>La información se mantiene separada por origen para respetar las diferencias entre carta interior, exterior y postres. Los precios proceden de los PDF aportados y deben confirmarse antes de publicar.</p>
+      </div>
+      <nav class="source-tabs" aria-label="Tipos de carta">
+        <a href="#carta-interior">Carta interior</a>
+        <a href="#carta-exterior">Carta exterior</a>
+        <a href="#carta-postres">Postres y café</a>
+      </nav>
+      <aside class="menu-note"><strong>Nota de cocina</strong><span>Los alérgenos aparecen como iconos en los documentos originales, pero todavía no se han convertido en afirmaciones estructuradas. La validación de cocina queda pendiente.</span></aside>
+
+      <section class="menu-source" id="carta-interior" aria-labelledby="carta-interior-title">
+        <header><h2 id="carta-interior-title">Carta interior</h2><small>{menuSources.interior.note} · {menuSources.interior.pages} páginas</small></header>
+        {interior.map((section) => <MenuSection section={section} />)}
+      </section>
+      <section class="menu-source" id="carta-exterior" aria-labelledby="carta-exterior-title">
+        <header><h2 id="carta-exterior-title">Carta exterior</h2><small>{menuSources.exterior.note} · {menuSources.exterior.pages} páginas</small></header>
+        {exterior.map((section) => <MenuSection section={section} />)}
+      </section>
+      <section class="menu-source" id="carta-postres" aria-labelledby="carta-postres-title">
+        <header><h2 id="carta-postres-title">Postres y café</h2><small>{menuSources.postres.note} · {menuSources.postres.pages} páginas</small></header>
+        {desserts.map((section) => <MenuSection section={section} />)}
+      </section>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,23 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import InnerHero from "../../components/InnerHero.astro";
+import { pressReferences } from "../../data/press";
+import { pageMeta } from "../../data/seo";
+import { breadcrumbSchema } from "../../data/structured";
+import { sitePath } from "../../data/urls";
+---
+
+<BaseLayout title={pageMeta.recognition.title} description={pageMeta.recognition.description} image={pageMeta.recognition.image} structuredData={breadcrumbSchema([{ name: "Inicio", path: "/" }, { name: "Reconocimientos", path: "/reconocimientos/" }])}>
+  <Breadcrumbs items={[{ name: "Inicio", href: "/" }, { name: "Reconocimientos" }]} />
+  <InnerHero eyebrow="Reconocimientos y prensa" title="La reputación también cuenta una historia." intro="Una selección de referencias públicas que ayudan a entender la trayectoria de Alsafir, sin sustituir la experiencia de visitarlo." image="/media/photos/premios.webp" alt="Reconocimientos y prensa expuestos en el interior de Alsafir" />
+
+  <section class="page-section" aria-labelledby="recognition-title">
+    <div class="content-width editorial-grid">
+      <div class="editorial-copy"><p class="eyebrow eyebrow--light">Solete Guía Repsol</p><h2 id="recognition-title">Un reconocimiento documentado, pendiente de recurso gráfico autorizado.</h2><p>Alsafir aparece en la ficha pública de Guía Repsol y fue documentado con un Solete en la investigación previa. Mientras no se confirme el uso del distintivo oficial, la web utiliza una referencia textual.</p><a class="button button--dark" href="https://www.guiarepsol.com/es/fichas/solete/alsafir-332337/" rel="noreferrer">Ver ficha en Guía Repsol <span aria-hidden="true">↗</span></a></div>
+      <figure class="editorial-image"><img src={sitePath("/media/photos/certificado.webp")} alt="Certificado Solete Guía Repsol enmarcado en Alsafir" width="1400" height="1100" loading="eager" /><figcaption>Recurso local aportado para revisión; el permiso de reproducción debe confirmarse.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="page-section page-section--sand" aria-labelledby="press-title"><div class="content-width"><div class="page-section__heading"><p class="eyebrow eyebrow--light">Referencias externas</p><h2 id="press-title">Lo que se ha contado sobre Alsafir.</h2><p>Enlaces originales, fechas y descripciones breves. No se reproducen artículos completos ni fotografías de terceros.</p></div><div class="press-grid">{pressReferences.map((reference) => <article class="press-card"><div class="press-card__meta"><span>{reference.medium}</span><span>{reference.date}</span></div><h3>{reference.title}</h3><p>{reference.description}</p><a href={reference.href} target="_blank" rel="noreferrer">Leer la referencia original ↗</a></article>)}</div></div></section>
+</BaseLayout>

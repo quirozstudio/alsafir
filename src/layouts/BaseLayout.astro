@@ -1,0 +1,57 @@
+---
+import "../styles/global.css";
+import SiteFooter from "../components/SiteFooter.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import { absoluteUrl, publicSiteUrl } from "../data/seo";
+import { siteBase, sitePath } from "../data/urls";
+
+interface Props {
+  title: string;
+  description?: string;
+  homepage?: boolean;
+  image?: string;
+  robots?: string;
+  structuredData?: Record<string, unknown> | Record<string, unknown>[];
+}
+
+const {
+  title,
+  description = "Alsafir, restaurante de cocina árabe tradicional en Pamplona.",
+  homepage = false,
+  image = "/media/photos/hero-tajin.webp",
+  robots = publicSiteUrl ? "index,follow" : "noindex,nofollow",
+  structuredData,
+} = Astro.props;
+const documentTitle = homepage ? "Alsafir | Restaurante árabe en Pamplona desde 1995" : title;
+const canonicalPath = siteBase && Astro.url.pathname.startsWith(`${siteBase}/`) ? Astro.url.pathname.slice(siteBase.length) : Astro.url.pathname;
+const canonicalUrl = absoluteUrl(canonicalPath || "/");
+const socialImage = absoluteUrl(image) ?? image;
+const structuredDataJson = structuredData ? JSON.stringify(structuredData) : undefined;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="description" content={description} />
+    <meta name="robots" content={robots} />
+    <meta property="og:title" content={documentTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:image" content={socialImage} />
+    <link rel="icon" href={sitePath("/media/logotipo.jpg")} type="image/jpeg" />
+    {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
+    {structuredDataJson && <script type="application/ld+json" set:html={structuredDataJson} />}
+    <title>{documentTitle}</title>
+  </head>
+  <body>
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-alsafir-gold focus:px-4 focus:py-3 focus:text-alsafir-coffee">Saltar al contenido</a>
+    <SiteHeader />
+    <main id="main-content">
+      <slot />
+    </main>
+    <SiteFooter />
+  </body>
+</html>

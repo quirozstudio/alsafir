@@ -1,0 +1,15 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import InnerHero from "../../components/InnerHero.astro";
+import { pageMeta } from "../../data/seo";
+import { site } from "../../data/site";
+import { breadcrumbSchema } from "../../data/structured";
+import { sitePath } from "../../data/urls";
+---
+
+<BaseLayout title={pageMeta.reservations.title} description={pageMeta.reservations.description} image={pageMeta.reservations.image} structuredData={breadcrumbSchema([{ name: "Inicio", path: "/" }, { name: "Reservas", path: "/reservas/" }])}>
+  <Breadcrumbs items={[{ name: "Inicio", href: "/" }, { name: "Reservas" }]} />
+  <InnerHero eyebrow="Reservas" title="Hablemos de tu mesa." intro="Mientras se confirma el canal definitivo, la vía prioritaria es contactar por teléfono con el restaurante." image="/media/photos/mesa.webp" alt="Mesa preparada para una visita a Alsafir" />
+  <section class="page-section" aria-labelledby="booking-page-title"><div class="content-width contact-layout"><div class="editorial-copy"><p class="eyebrow eyebrow--light">Contacto directo</p><h2 id="booking-page-title">Una reserva empieza con una conversación.</h2><p>Este primer desarrollo no simula confirmaciones automáticas ni incorpora WhatsApp sin autorización. Llama al número identificado en las fuentes y confirma disponibilidad, horario y condiciones directamente con Alsafir.</p><span class="pending-label">Teléfono pendiente de validación final</span></div><aside class="contact-panel"><p class="eyebrow eyebrow--light">Canal prioritario</p><h2>{site.phone.value}</h2><p>Teléfono localizado en varias fuentes públicas. Debe confirmarse antes de publicar.</p><div class="contact-panel__actions"><a class="button button--dark" href={`tel:+34${site.phone.value.replaceAll(" ", "")}`}>Llamar al restaurante <span aria-hidden="true">↗</span></a><a class="button button--secondary" href={sitePath("/contacto/")}>Ver contacto</a></div></aside></div></section>
+</BaseLayout>

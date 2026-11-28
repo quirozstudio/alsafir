@@ -1,0 +1,16 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import InnerHero from "../../components/InnerHero.astro";
+import { seasonalCampaign } from "../../data/campaign";
+import { pageMeta } from "../../data/seo";
+import { breadcrumbSchema } from "../../data/structured";
+import { sitePath } from "../../data/urls";
+---
+
+<BaseLayout title={pageMeta.celebrations.title} description={pageMeta.celebrations.description} image={pageMeta.celebrations.image} structuredData={breadcrumbSchema([{ name: "Inicio", path: "/" }, { name: "Celebraciones", path: "/celebraciones/" }])}>
+  <Breadcrumbs items={[{ name: "Inicio", href: "/" }, { name: "Celebraciones" }]} />
+  <InnerHero eyebrow={seasonalCampaign.label} title={seasonalCampaign.title} intro={seasonalCampaign.description} image="/media/photos/mesa.webp" alt="Mesa preparada en Alsafir" tone="dark" />
+  <section class="page-section" aria-labelledby="celebrations-title"><div class="content-width editorial-grid"><div class="editorial-copy"><p class="eyebrow eyebrow--light">Una página permanente</p><h2 id="celebrations-title">Un lugar para encontrarse, cuando esté confirmado.</h2><p>Esta página queda preparada para futuras temporadas y reuniones de grupo. La intención es ofrecer información útil y clara cuando el restaurante confirme qué servicios quiere comunicar.</p><p>No se publican todavía menús especiales, precios, capacidad, disponibilidad, horarios festivos ni apertura en Nochevieja o Año Nuevo.</p><span class="pending-label">Preview local · no publicable todavía</span></div><figure class="editorial-image"><img src={sitePath("/media/photos/mesa.webp")} alt="Mesa elegante preparada con flores y cubiertos" width="1600" height="1100" loading="eager" /><figcaption>Fotografía propia del espacio; no implica disponibilidad de grupos.</figcaption></figure></div></section>
+  <section class="page-section page-section--sand" aria-labelledby="campaign-intents"><div class="content-width"><div class="page-section__heading"><p class="eyebrow eyebrow--light">Preparación SEO</p><h2 id="campaign-intents">Una intención, una página útil.</h2><p>Las búsquedas estacionales son objetivos estratégicos iniciales, no volúmenes validados. La página evitará crear destinos repetidos para cada palabra clave.</p></div><div class="source-tabs">{seasonalCampaign.searchIntents.map((intent) => <span>{intent}</span>)}</div><a class="button button--dark" href={sitePath("/reservas/")}>Consultar una celebración <span aria-hidden="true">→</span></a></div></section>
+</BaseLayout>

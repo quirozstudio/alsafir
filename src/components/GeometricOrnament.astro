@@ -1,0 +1,15 @@
+---
+interface Props {
+  class?: string;
+  label?: string;
+}
+
+const { class: className = "", label } = Astro.props;
+---
+
+<svg class={className} viewBox="0 0 120 120" fill="none" aria-hidden={label ? undefined : "true"} aria-label={label} role={label ? "img" : undefined}>
+  <path d="M60 4 76 20 60 36 44 20 60 4Z M60 84 76 100 60 116 44 100 60 84Z M4 60 20 44 36 60 20 76 4 60Z M84 60 100 44 116 60 100 76 84 60Z" stroke="currentColor" stroke-width="1.2" />
+  <path d="m60 20 20 20-20 20-20-20 20-20Zm0 40 20 20-20 20-20-20 20-20Zm-40 0 20-20 20 20-20 20-20-20Zm40 0 20-20 20 20-20 20-20-20Z" stroke="currentColor" stroke-width="1.2" />
+  <path d="m60 34 26 26-26 26-26-26 26-26Z" stroke="currentColor" stroke-width="1.2" />
+  <circle cx="60" cy="60" r="5" stroke="currentColor" stroke-width="1.2" />
+</svg>

@@ -1,0 +1,20 @@
+---
+import { sitePath } from "../data/urls";
+---
+
+<footer class="border-t border-alsafir-gold/35 bg-alsafir-coffee text-alsafir-sand">
+  <div class="mx-auto grid max-w-[var(--al-content-width)] gap-8 px-5 py-10 text-sm lg:grid-cols-[1fr_auto] lg:px-8">
+    <div>
+      <p class="m-0 font-display text-2xl text-alsafir-ivory">Alsafir</p>
+      <p class="mt-2 max-w-sm leading-6">Restaurante de cocina árabe tradicional en Pamplona desde 1995.</p>
+    </div>
+    <div class="flex flex-col gap-3 lg:items-end">
+      <nav aria-label="Enlaces legales" class="flex flex-wrap gap-x-5 gap-y-2 text-xs text-alsafir-sand">
+        <a class="underline decoration-alsafir-gold/60 underline-offset-4" href={sitePath("/aviso-legal/")}>Aviso legal</a>
+        <a class="underline decoration-alsafir-gold/60 underline-offset-4" href={sitePath("/privacidad/")}>Privacidad</a>
+        <a class="underline decoration-alsafir-gold/60 underline-offset-4" href={sitePath("/cookies/")}>Cookies</a>
+      </nav>
+      <p class="m-0">Diseño y desarrollo por <a class="text-alsafir-ivory underline decoration-alsafir-gold underline-offset-4" href="https://quirozstudio.es/">Quiroz Studio</a></p>
+    </div>
+  </div>
+</footer>

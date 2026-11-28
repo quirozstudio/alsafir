@@ -1,0 +1,36 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import InnerHero from "../../components/InnerHero.astro";
+import { pageMeta } from "../../data/seo";
+import { breadcrumbSchema } from "../../data/structured";
+import { sitePath } from "../../data/urls";
+---
+
+<BaseLayout title={pageMeta.history.title} description={pageMeta.history.description} image={pageMeta.history.image} structuredData={breadcrumbSchema([{ name: "Inicio", path: "/" }, { name: "Nuestra historia", path: "/nuestra-historia/" }])}>
+  <Breadcrumbs items={[{ name: "Inicio", href: "/" }, { name: "Nuestra historia" }]} />
+  <InnerHero eyebrow="Nuestra historia" title="Una casa que aprendió a quedarse." intro="La historia de Alsafir se escribe alrededor de una mesa y de una familia que lleva más de tres décadas acercando la cocina árabe a Pamplona." image="/media/photos/patrimonio.webp" alt="Detalle patrimonial del interior de Alsafir" tone="dark" />
+
+  <section class="page-section" aria-labelledby="history-title">
+    <div class="content-width editorial-grid">
+      <div class="editorial-copy">
+        <p class="eyebrow eyebrow--light">Desde 1995</p>
+        <h2 id="history-title">Treinta años de oficio, memoria y hospitalidad.</h2>
+        <p>Alsafir abrió sus puertas el 24 de abril de 1995 en la calle Castillo de Maya, 39, en Pamplona. Desde entonces, la familia ha mantenido una forma de cocinar y de recibir que no necesita artificios: platos para compartir, conversación y una atención cercana.</p>
+        <p>Las referencias periodísticas consultadas sitúan a Souad y a Mfaddal/Fidel en el origen del proyecto y describen una trayectoria familiar vinculada a la cocina árabe en la ciudad.</p>
+        <p>La historia completa de la familia y los detalles que quieran conservarse en la versión definitiva quedan sujetos a revisión editorial del restaurante.</p>
+      </div>
+      <figure class="editorial-image"><img src={sitePath("/media/photos/pilar-antiguo.webp")} alt="Decoración y recuerdos del interior de Alsafir" width="1400" height="1200" loading="lazy" /><figcaption>Objetos, recuerdos y cultura material del restaurante.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="page-section page-section--sand" aria-labelledby="continuity-title">
+    <div class="content-width">
+      <div class="page-section__heading"><p class="eyebrow eyebrow--light">Continuidad</p><h2 id="continuity-title">La tradición no es una decoración: es una forma de trabajar.</h2></div>
+      <div class="editorial-grid">
+        <div class="editorial-copy"><p>La cocina de Alsafir reúne recetas, técnicas y sabores que forman parte de su identidad. El visitante no llega solo a comer: llega a reconocer una casa, un ambiente y una manera de entender la mesa.</p></div>
+        <div class="quote-panel"><p>“Una historia que sigue pasando de mano en mano alrededor de la mesa.”</p></div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

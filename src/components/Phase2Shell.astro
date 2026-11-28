@@ -1,0 +1,18 @@
+---
+interface Props {
+  eyebrow: string;
+  title: string;
+  route: string;
+}
+
+const { eyebrow, title, route } = Astro.props;
+---
+
+<section class="mx-auto flex min-h-[55vh] max-w-[var(--al-content-width)] flex-col justify-center px-5 py-24 lg:px-8">
+  <p class="mb-5 text-xs uppercase tracking-[0.24em] text-alsafir-terracotta">{eyebrow}</p>
+  <h1 class="max-w-3xl font-display text-5xl leading-[0.98] text-alsafir-coffee md:text-7xl">{title}</h1>
+  <p class="mt-8 max-w-xl border-l border-alsafir-gold pl-5 text-sm leading-7 text-alsafir-terracotta">
+    Ruta preparada en la FASE 2. El contenido editorial y la composición definitiva se desarrollarán en la fase correspondiente.
+  </p>
+  <code class="mt-10 text-xs text-alsafir-terracotta/70">{route}</code>
+</section>

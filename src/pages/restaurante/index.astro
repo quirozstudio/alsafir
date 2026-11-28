@@ -1,0 +1,25 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import InnerHero from "../../components/InnerHero.astro";
+import { restaurantGallery } from "../../data/restaurant";
+import { pageMeta } from "../../data/seo";
+import { breadcrumbSchema } from "../../data/structured";
+import { sitePath } from "../../data/urls";
+---
+
+<BaseLayout title={pageMeta.restaurant.title} description={pageMeta.restaurant.description} image={pageMeta.restaurant.image} structuredData={breadcrumbSchema([{ name: "Inicio", path: "/" }, { name: "El restaurante", path: "/restaurante/" }])}>
+  <Breadcrumbs items={[{ name: "Inicio", href: "/" }, { name: "El restaurante" }]} />
+  <InnerHero eyebrow="El restaurante" title="La experiencia empieza antes de sentarse." intro="Una casa cálida, una mesa preparada y detalles que cuentan quiénes somos." image="/media/photos/comedor-alsafir.webp" alt="Comedor de Alsafir con mesas preparadas" tone="dark" />
+
+  <section class="page-section" aria-labelledby="restaurant-title">
+    <div class="content-width editorial-grid">
+      <div class="editorial-copy"><p class="eyebrow eyebrow--light">Una visita completa</p><h2 id="restaurant-title">Entrar en Alsafir es cambiar el ritmo.</h2><p>La experiencia se construye con luz cálida, cerámica, textiles, mesas preparadas y una atención que busca que el visitante se sienta cómodo desde el primer momento.</p><p>La selección de imágenes muestra espacios y detalles reales del restaurante. No es una galería exhaustiva: es una invitación a imaginar la visita.</p><a class="button button--dark" href={sitePath("/reservas/")}>Planificar una visita <span aria-hidden="true">↗</span></a></div>
+      <figure class="editorial-image"><img src={sitePath("/media/photos/fachada-noche.webp")} alt="Fachada iluminada de Alsafir al anochecer" width="1600" height="1200" loading="eager" /><figcaption>Castillo de Maya, Pamplona.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="page-section page-section--sand" aria-labelledby="gallery-title">
+    <div class="content-width"><div class="page-section__heading"><p class="eyebrow eyebrow--light">El espacio</p><h2 id="gallery-title">Una casa hecha de capas.</h2></div><div class="gallery-mosaic">{restaurantGallery.map((item) => <figure><img src={sitePath(item.src)} alt={item.alt} width="1200" height="900" loading="lazy" /><figcaption>{item.label}</figcaption></figure>)}</div></div>
+  </section>
+</BaseLayout>

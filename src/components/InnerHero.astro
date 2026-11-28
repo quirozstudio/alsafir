@@ -1,0 +1,25 @@
+---
+interface Props {
+  eyebrow: string;
+  title: string;
+  intro: string;
+  image?: string;
+  alt?: string;
+  tone?: "dark" | "sand";
+}
+
+import { sitePath } from "../data/urls";
+
+const { eyebrow, title, intro, image, alt = "", tone = "sand" } = Astro.props;
+---
+
+<section class:list={["inner-hero", `inner-hero--${tone}`]}>
+  <div class="content-width inner-hero__inner">
+    <div class="inner-hero__copy">
+      <p class="eyebrow">{eyebrow}</p>
+      <h1>{title}</h1>
+      <p>{intro}</p>
+    </div>
+    {image && <div class="inner-hero__image"><img src={sitePath(image)} alt={alt} width="1400" height="1000" /></div>}
+  </div>
+</section>
