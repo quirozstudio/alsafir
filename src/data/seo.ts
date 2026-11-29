@@ -8,7 +8,7 @@ export const pageMeta = {
   home: {
     title: "Alsafir | Restaurante árabe en Pamplona desde 1995",
     description: "Alsafir, restaurante de cocina árabe tradicional en Pamplona desde 1995. Descubre su carta, su historia y el Solete Guía Repsol.",
-    image: "/media/photos/hero-tajin.webp",
+    image: "/media/photos/fachada-dia.webp",
   },
   menu: {
     title: "La carta | Cocina árabe tradicional en Pamplona | Alsafir",
@@ -32,12 +32,12 @@ export const pageMeta = {
   },
   celebrations: {
     title: "Celebraciones y grupos | Alsafir, Pamplona",
-    description: "Una página permanente para consultar celebraciones y reuniones en Alsafir. Condiciones pendientes de confirmación.",
+    description: "Cenas de empresa, grupos y celebraciones en Alsafir, con la carta habitual y disponibilidad bajo reserva.",
     image: "/media/photos/mesa.webp",
   },
   reservations: {
     title: "Reservas | Alsafir, Pamplona",
-    description: "Consulta cómo contactar con Alsafir para reservar mesa. El teléfono está pendiente de validación comercial final.",
+    description: "Solicita tu reserva en Alsafir por WhatsApp. Indica nombre, personas, fecha y hora para consultar disponibilidad.",
     image: "/media/photos/mesa.webp",
   },
   contact: {

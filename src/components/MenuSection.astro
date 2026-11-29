@@ -19,7 +19,7 @@ const formatPrice = (price?: number, priceLabel?: string) => price !== undefined
       <article class="menu-item">
         <div>
           <h3>{item.name}</h3>
-          {item.description && <p>{item.description}</p>}
+          {item.description && <p class="menu-item__description"><span>Información del plato</span>{item.description}</p>}
         </div>
         <strong>{formatPrice(item.price, item.priceLabel)}</strong>
       </article>

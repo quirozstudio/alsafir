@@ -24,3 +24,11 @@ export const homeSpecialties = [
     alt: "Postre de dátiles con caramelo y sésamo",
   },
 ] as const;
+
+export const homeGallery = [
+  { src: "/media/photos/terraza.webp", alt: "Terraza exterior de Alsafir bajo los árboles", label: "La terraza" },
+  { src: "/media/photos/samosas.webp", alt: "Samosas doradas servidas con salsa", label: "Para compartir" },
+  { src: "/media/photos/dips.webp", alt: "Dips árabes servidos en vajilla decorada", label: "Sabores de la mesa" },
+  { src: "/media/photos/pastel-datiles.webp", alt: "Pastel de dátiles con caramelo y sésamo", label: "El dulce final" },
+  { src: "/media/photos/vinos.webp", alt: "Vinos marroquíes junto al menú de Alsafir", label: "La sobremesa" },
+] as const;

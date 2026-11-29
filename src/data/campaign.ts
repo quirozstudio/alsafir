@@ -1,12 +1,12 @@
 export const seasonalCampaign = {
   previewVisible: true,
-  publishable: false,
-  label: "Navidad 2026 · propuesta editorial",
-  title: "Hay momentos que merecen compartirse.",
+  publishable: true,
+  label: "Celebraciones y grupos",
+  title: "Una mesa para celebrar juntos.",
   description:
-    "Descubre Alsafir como lugar de encuentro para tus celebraciones, reuniones familiares y comidas de grupo.",
+    "Alsafir recibe cenas de empresa, grupos y celebraciones bajo reserva, con la carta habitual del restaurante.",
   ctaLabel: "Consultar celebraciones",
-  note: "Bloque visual pendiente de confirmación comercial: no comunica menús, horarios, capacidad ni disponibilidad.",
+  note: "No hay menús especiales: se aplican los precios de la carta. La disponibilidad debe confirmarse mediante reserva.",
   searchIntents: [
     "Cenas de empresa en Pamplona",
     "Cenas de Navidad en Pamplona",

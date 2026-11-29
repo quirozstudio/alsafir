@@ -26,14 +26,15 @@ export const site = {
     status: "pending" as const,
   },
   reservation: {
-    primaryChannel: "phone" as const,
-    status: "pending" as const,
-    note: "No se integrará WhatsApp ni una reserva automática sin confirmación.",
+    primaryChannel: "whatsapp" as const,
+    number: "680 604 263",
+    status: "confirmed" as const,
+    note: "Las solicitudes de reserva se envían por WhatsApp con un mensaje previamente rellenado.",
   },
   recognition: {
     label: "Solete Guía Repsol",
     status: "publicly-documented" as const,
-    note: "La vigencia y el recurso gráfico final se validarán antes de la publicación.",
+    note: "El uso gráfico del distintivo queda autorizado por el restaurante; debe utilizarse el recurso oficial correspondiente.",
   },
   logo: {
     source: "/media/logotipo.jpg",

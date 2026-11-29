@@ -2,6 +2,7 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import GeometricOrnament from "../components/GeometricOrnament.astro";
 import ReferenceIcon from "../components/ReferenceIcon.astro";
+import { homeGallery } from "../data/home";
 import { restaurantSchema } from "../data/structured";
 import { sitePath } from "../data/urls";
 ---
@@ -49,6 +50,23 @@ import { sitePath } from "../data/urls";
         <p>Cuscús, tajines, platos al vapor y una selección de recetas que nos conectan con nuestras raíces.</p>
         <a class="reference-text-link" href={sitePath("/carta/")}>Descubrir la carta <ReferenceIcon name="arrow" /></a>
         <GeometricOrnament class="reference-kitchen__ornament" />
+      </div>
+    </section>
+
+    <section class="reference-gallery" aria-labelledby="gallery-title">
+      <div class="reference-gallery__intro">
+        <p class="reference-kicker reference-kicker--gold">Una mesa para compartir <span aria-hidden="true"></span></p>
+        <h2 id="gallery-title">Sabores, detalles<br /><em>y encuentros.</em></h2>
+        <p>La experiencia de Alsafir también está en la terraza, en la vajilla y en ese momento que se alarga después de comer.</p>
+        <a class="reference-text-link" href={sitePath("/restaurante/")}>Descubrir el restaurante <ReferenceIcon name="arrow" /></a>
+      </div>
+      <div class="reference-gallery__grid">
+        {homeGallery.map((item, index) => (
+          <figure class:list={["reference-gallery__item", index === 0 && "reference-gallery__item--feature"]}>
+            <img src={sitePath(item.src)} alt={item.alt} width="1200" height="900" loading="lazy" />
+            <figcaption>{item.label}</figcaption>
+          </figure>
+        ))}
       </div>
     </section>
 
