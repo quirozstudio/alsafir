@@ -42,7 +42,7 @@ export const pageMeta = {
   },
   contact: {
     title: "Contacto y ubicación | Alsafir, Pamplona",
-    description: "Encuentra Alsafir en la calle Castillo de Maya 39, Pamplona. Horarios y datos comerciales pendientes de confirmación.",
+    description: "Encuentra Alsafir en la calle Castillo de Maya 39, Pamplona. Consulta los horarios visibles en Google Maps y reserva por WhatsApp.",
     image: "/media/photos/fachada-dia.webp",
   },
 } as const;

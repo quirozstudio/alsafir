@@ -2223,6 +2223,54 @@ a {
   line-height: 1.5;
 }
 
+.hours-list {
+  display: grid;
+  gap: 0.3rem;
+  margin: 0.45rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+.hours-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.hours-list li span:last-child {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.review-summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(14rem, 0.6fr);
+  gap: clamp(2rem, 8vw, 8rem);
+  align-items: center;
+}
+
+.review-summary__score {
+  display: grid;
+  gap: 0.6rem;
+  padding: 2rem;
+  background: var(--al-ivory);
+}
+
+.review-summary__score strong {
+  font-family: var(--font-display);
+  font-size: clamp(4rem, 8vw, 7rem);
+  font-weight: 400;
+  line-height: 0.9;
+}
+
+.review-summary__score span {
+  color: var(--al-terracotta);
+  font-size: 0.78rem;
+}
+
 .contact-panel__actions {
   display: flex;
   flex-wrap: wrap;
@@ -2390,13 +2438,25 @@ a {
 
   .inner-hero__inner,
   .editorial-grid,
-  .contact-layout {
+  .contact-layout,
+  .review-summary {
     grid-template-columns: 1fr;
   }
 
   .inner-hero__image {
     height: 20rem;
     margin-inline: 1rem;
+  }
+}
+
+@media (max-width: 720px) {
+  .hours-list li {
+    display: grid;
+    gap: 0.15rem;
+  }
+
+  .hours-list li span:last-child {
+    text-align: left;
   }
 }
 

@@ -4,6 +4,7 @@ import Breadcrumbs from "../../components/Breadcrumbs.astro";
 import InnerHero from "../../components/InnerHero.astro";
 import { pressReferences } from "../../data/press";
 import { pageMeta } from "../../data/seo";
+import { site } from "../../data/site";
 import { breadcrumbSchema } from "../../data/structured";
 import { sitePath } from "../../data/urls";
 ---
@@ -16,6 +17,13 @@ import { sitePath } from "../../data/urls";
     <div class="content-width editorial-grid">
       <div class="editorial-copy"><p class="eyebrow eyebrow--light">Solete Guía Repsol</p><h2 id="recognition-title">Un reconocimiento que ya forma parte de la casa.</h2><p>Alsafir aparece en la ficha pública de Guía Repsol y cuenta con autorización del restaurante para utilizar gráficamente el distintivo Solete. En producción deberá incorporarse el recurso oficial, respetando sus condiciones de uso.</p><a class="button button--dark" href="https://www.guiarepsol.com/es/fichas/solete/alsafir-332337/" rel="noreferrer">Ver ficha en Guía Repsol <span aria-hidden="true">↗</span></a></div>
       <figure class="editorial-image"><img src={sitePath("/media/photos/certificado.webp")} alt="Certificado Solete Guía Repsol enmarcado en Alsafir" width="1400" height="1100" loading="eager" /><figcaption>Reconocimiento documentado en el interior de Alsafir.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="page-section page-section--sand" aria-labelledby="reviews-title">
+    <div class="content-width review-summary">
+      <div class="page-section__heading"><p class="eyebrow eyebrow--light">Opiniones de Google</p><h2 id="reviews-title">La experiencia también se cuenta en la mesa.</h2><p>La ficha de Google Maps reúne la valoración y las opiniones de quienes han visitado Alsafir. Puedes leerlas directamente en la fuente original.</p></div>
+      <aside class="review-summary__score"><strong>{site.reviews.rating}</strong><span>sobre 5 · {site.reviews.count} reseñas</span><a class="button button--dark" href={site.reviews.url} target="_blank" rel="noreferrer">Leer las reseñas en Google <span aria-hidden="true">↗</span></a></aside>
     </div>
   </section>
 
