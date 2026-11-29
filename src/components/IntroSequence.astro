@@ -1,0 +1,66 @@
+---
+import { sitePath } from "../data/urls";
+---
+
+<div class="site-intro" data-site-intro hidden aria-label="Introducción de Alsafir">
+  <video class="site-intro__media" autoplay muted playsinline preload="auto" poster={sitePath("/media/alsafir-web-intro-poster.jpg")} aria-hidden="true">
+    <source src={sitePath("/media/alsafir-web-intro.mp4")} type="video/mp4" />
+  </video>
+  <div class="site-intro__veil" aria-hidden="true"></div>
+  <div class="site-intro__grain" aria-hidden="true"></div>
+
+  <div class="site-intro__content">
+    <p class="site-intro__eyebrow">Restaurante árabe · Pamplona</p>
+    <span class="site-intro__rule" aria-hidden="true"></span>
+    <div class="site-intro__logo-wrap"><img class="site-intro__logo" src={sitePath("/media/alsafir-logo-intro.png")} alt="" width="390" height="390" /></div>
+    <p class="site-intro__wordmark">Alsafir</p>
+    <p class="site-intro__tagline">Más de 30 años contigo</p>
+  </div>
+
+  <button class="site-intro__skip" type="button" data-intro-skip>Saltar intro</button>
+  <span class="site-intro__progress" aria-hidden="true"></span>
+</div>
+
+<script>
+  const intro = document.querySelector<HTMLElement>("[data-site-intro]");
+
+  if (intro) {
+    const skipButton = intro.querySelector<HTMLButtonElement>("[data-intro-skip]");
+    const media = intro.querySelector<HTMLVideoElement>("video");
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const seenKey = "alsafir-intro-2026-seen";
+    let hasSeenIntro = false;
+
+    try {
+      hasSeenIntro = window.sessionStorage.getItem(seenKey) === "true";
+    } catch {
+      hasSeenIntro = false;
+    }
+
+    const closeIntro = () => {
+      intro.classList.add("is-leaving");
+      document.body.classList.remove("intro-is-active");
+
+      try {
+        window.sessionStorage.setItem(seenKey, "true");
+      } catch {
+        // La intro sigue funcionando aunque el navegador bloquee sessionStorage.
+      }
+
+      window.setTimeout(() => intro.remove(), 700);
+    };
+
+    if (hasSeenIntro || reducedMotion) {
+      intro.remove();
+    } else {
+      intro.hidden = false;
+      document.body.classList.add("intro-is-active");
+      skipButton?.addEventListener("click", closeIntro, { once: true });
+      media?.addEventListener("ended", closeIntro, { once: true });
+      window.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") closeIntro();
+      }, { once: true });
+      window.setTimeout(closeIntro, 5200);
+    }
+  }
+</script>

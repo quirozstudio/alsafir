@@ -8,8 +8,6 @@ img/
 docs/
 public/media/alsafir-tea-*.mp4
 public/media/alsafir-tea-*.jpg
-!public/media/alsafir-tea-intro.mp4
-!public/media/alsafir-tea-intro-poster.jpg
 .env
 .env.*
 !.env.example
