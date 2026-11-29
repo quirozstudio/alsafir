@@ -2,7 +2,7 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import GeometricOrnament from "../components/GeometricOrnament.astro";
 import ReferenceIcon from "../components/ReferenceIcon.astro";
-import { homeGallery } from "../data/home";
+import { homeGallery, homeSpecialties } from "../data/home";
 import { restaurantSchema } from "../data/structured";
 import { sitePath } from "../data/urls";
 ---
@@ -27,7 +27,7 @@ import { sitePath } from "../data/urls";
           <p class="reference-hero__lede">Cocina árabe tradicional desde 1995,<br />con la hospitalidad de siempre.</p>
           <div class="reference-actions">
             <a class="reference-button reference-button--gold" href={sitePath("/carta/")}><ReferenceIcon name="cutlery" /> Ver la carta</a>
-            <a class="reference-button reference-button--outline" href={sitePath("/reservas/")}><ReferenceIcon name="calendar" /> Reservar mesa</a>
+            <a class="reference-button reference-button--outline" href={sitePath("/reservas/")}><ReferenceIcon name="calendar" /> Reservar</a>
           </div>
         </div>
       </div>
@@ -43,7 +43,21 @@ import { sitePath } from "../data/urls";
     </section>
 
     <section class="reference-kitchen" aria-labelledby="kitchen-title">
-      <div class="reference-kitchen__image"><img src={sitePath("/media/photos/cuscus.webp")} alt="Cuscús servido en un tajín de Alsafir" width="1200" height="1600" loading="lazy" /></div>
+      <div class="reference-kitchen__image reference-kitchen__carousel" data-kitchen-carousel aria-label="Platos de Alsafir">
+        <div class="reference-kitchen__slides">
+          {homeSpecialties.map((item, index) => (
+            <figure class:list={["reference-kitchen__slide", index === 0 && "is-active"]} data-kitchen-slide data-kitchen-label={item.name} aria-hidden={index === 0 ? undefined : "true"}>
+              <img src={sitePath(item.image)} alt={item.alt} width="1200" height="1600" loading={index === 0 ? "eager" : "lazy"} />
+              <figcaption><span>{String(index + 1).padStart(2, "0")} / {String(homeSpecialties.length).padStart(2, "0")}</span><strong>{item.name}</strong></figcaption>
+            </figure>
+          ))}
+        </div>
+        <p class="reference-kitchen__status" data-kitchen-status aria-live="polite">01 / {String(homeSpecialties.length).padStart(2, "0")} · {homeSpecialties[0].name}</p>
+        <div class="reference-kitchen__controls" aria-label="Controles de platos">
+          <button class="reference-kitchen__control" type="button" data-kitchen-prev aria-label="Plato anterior">←</button>
+          <button class="reference-kitchen__control" type="button" data-kitchen-next aria-label="Siguiente plato">→</button>
+        </div>
+      </div>
       <div class="reference-kitchen__copy">
         <p class="reference-kicker reference-kicker--gold">Nuestra cocina <span aria-hidden="true"></span></p>
         <h2 id="kitchen-title">Tradición,<br /><em>aromas y cultura.</em></h2>
@@ -87,3 +101,57 @@ import { sitePath } from "../data/urls";
     </section>
   </div>
 </BaseLayout>
+
+<script>
+  const kitchenCarousel = document.querySelector<HTMLElement>("[data-kitchen-carousel]");
+
+  if (kitchenCarousel) {
+    const slides = Array.from(kitchenCarousel.querySelectorAll<HTMLElement>("[data-kitchen-slide]"));
+    const previousButton = kitchenCarousel.querySelector<HTMLButtonElement>("[data-kitchen-prev]");
+    const nextButton = kitchenCarousel.querySelector<HTMLButtonElement>("[data-kitchen-next]");
+    const status = kitchenCarousel.querySelector<HTMLElement>("[data-kitchen-status]");
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let activeIndex = 0;
+    let autoplayId: number | undefined;
+
+    const setActive = (nextIndex: number) => {
+      activeIndex = (nextIndex + slides.length) % slides.length;
+      slides.forEach((slide, index) => {
+        const isActive = index === activeIndex;
+        slide.classList.toggle("is-active", isActive);
+        slide.setAttribute("aria-hidden", String(!isActive));
+      });
+
+      const currentLabel = slides[activeIndex]?.dataset.kitchenLabel;
+      if (status && currentLabel) {
+        status.textContent = `${String(activeIndex + 1).padStart(2, "0")} / ${String(slides.length).padStart(2, "0")} · ${currentLabel}`;
+      }
+    };
+
+    const stopAutoplay = () => {
+      if (autoplayId !== undefined) window.clearInterval(autoplayId);
+      autoplayId = undefined;
+    };
+
+    const startAutoplay = () => {
+      if (reducedMotion || slides.length < 2) return;
+      stopAutoplay();
+      autoplayId = window.setInterval(() => setActive(activeIndex + 1), 5200);
+    };
+
+    previousButton?.addEventListener("click", () => {
+      setActive(activeIndex - 1);
+      startAutoplay();
+    });
+    nextButton?.addEventListener("click", () => {
+      setActive(activeIndex + 1);
+      startAutoplay();
+    });
+    kitchenCarousel.addEventListener("mouseenter", stopAutoplay);
+    kitchenCarousel.addEventListener("mouseleave", startAutoplay);
+    kitchenCarousel.addEventListener("focusin", stopAutoplay);
+    kitchenCarousel.addEventListener("focusout", startAutoplay);
+
+    startAutoplay();
+  }
+</script>

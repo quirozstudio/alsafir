@@ -6,7 +6,6 @@ import { pageMeta } from "../../data/seo";
 import { site } from "../../data/site";
 import { breadcrumbSchema } from "../../data/structured";
 
-const whatsappNumber = site.reservation.number.replaceAll(" ", "");
 ---
 
 <BaseLayout title={pageMeta.reservations.title} description={pageMeta.reservations.description} image={pageMeta.reservations.image} structuredData={breadcrumbSchema([{ name: "Inicio", path: "/" }, { name: "Reservas", path: "/reservas/" }])}>
@@ -16,11 +15,10 @@ const whatsappNumber = site.reservation.number.replaceAll(" ", "");
   <section class="page-section" aria-labelledby="booking-page-title">
     <div class="content-width reservation-layout">
       <div class="editorial-copy">
-        <p class="eyebrow eyebrow--light">Reserva directa</p>
+        <p class="eyebrow eyebrow--light">Reservas</p>
         <h2 id="booking-page-title">Una reserva empieza con una conversación.</h2>
-        <p>Rellena los datos básicos y continuaremos la conversación en WhatsApp. La solicitud no confirma automáticamente la mesa: Alsafir tendrá que validar la disponibilidad.</p>
+        <p>Rellena los datos básicos y pulsa «Reservar» para enviar la solicitud con el mensaje preparado. La solicitud no confirma automáticamente la mesa: Alsafir tendrá que validar la disponibilidad.</p>
         <p class="reservation-number">WhatsApp · {site.reservation.number}</p>
-        <a class="button button--whatsapp" href={`https://wa.me/${whatsappNumber}`} target="_blank" rel="noreferrer">Abrir WhatsApp directamente <span aria-hidden="true">↗</span></a>
       </div>
 
       <form class="reservation-form" id="reservation-form">
@@ -54,7 +52,7 @@ const whatsappNumber = site.reservation.number.replaceAll(" ", "");
           <span>Observaciones <small>(opcional)</small></span>
           <textarea name="notes" rows="4" placeholder="Cuéntanos si es una ocasión especial o si necesitas añadir algo."></textarea>
         </label>
-        <button class="button button--whatsapp" type="submit">Continuar en WhatsApp <span aria-hidden="true">↗</span></button>
+        <button class="button button--whatsapp" type="submit">Reservar <span aria-hidden="true">↗</span></button>
         <p class="reservation-form__note" id="reservation-form-note" aria-live="polite">Se abrirá WhatsApp con el mensaje preparado para Alsafir.</p>
       </form>
     </div>

@@ -1224,6 +1224,101 @@ a {
   object-position: center 58%;
 }
 
+.reference-kitchen__carousel {
+  position: relative;
+  background: var(--reference-ink);
+}
+
+.reference-kitchen__slides,
+.reference-kitchen__slide {
+  position: absolute;
+  inset: 0;
+}
+
+.reference-kitchen__slide {
+  z-index: 0;
+  margin: 0;
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(1.025);
+  transition: opacity 650ms ease, transform 1200ms ease, visibility 650ms ease;
+}
+
+.reference-kitchen__slide.is-active {
+  z-index: 1;
+  opacity: 1;
+  visibility: visible;
+  transform: scale(1);
+}
+
+.reference-kitchen__slide::after {
+  position: absolute;
+  inset: 45% 0 0;
+  background: linear-gradient(transparent, rgb(20 10 6 / 0.86));
+  content: "";
+}
+
+.reference-kitchen__slide figcaption {
+  position: absolute;
+  right: 1.5rem;
+  bottom: 4.5rem;
+  left: 1.5rem;
+  z-index: 2;
+  display: grid;
+  gap: 0.35rem;
+  color: #fff8e9;
+}
+
+.reference-kitchen__slide figcaption span,
+.reference-kitchen__status {
+  color: #f1c86e;
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.reference-kitchen__slide figcaption strong {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 3vw, 2.6rem);
+  font-weight: 400;
+}
+
+.reference-kitchen__status {
+  position: absolute;
+  right: 6.8rem;
+  bottom: 1.45rem;
+  z-index: 3;
+  margin: 0;
+}
+
+.reference-kitchen__controls {
+  position: absolute;
+  right: 1.5rem;
+  bottom: 1rem;
+  z-index: 3;
+  display: flex;
+  gap: 0.45rem;
+}
+
+.reference-kitchen__control {
+  display: grid;
+  width: 2.7rem;
+  height: 2.7rem;
+  place-items: center;
+  border: 1px solid rgb(255 248 233 / 0.68);
+  color: #fff8e9;
+  font-size: 1.15rem;
+  line-height: 1;
+  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+}
+
+.reference-kitchen__control:hover,
+.reference-kitchen__control:focus-visible {
+  border-color: var(--reference-gold);
+  background: var(--reference-gold);
+  color: var(--reference-ink);
+}
+
 .reference-kitchen__copy {
   position: relative;
   display: flex;
@@ -1666,7 +1761,9 @@ a {
 
   .button,
   .specialty-card img,
-  .text-link span {
+  .text-link span,
+  .reference-kitchen__slide,
+  .reference-kitchen__control {
     transition: none;
   }
 }

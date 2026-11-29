@@ -6,22 +6,34 @@ export const homeValues = [
 
 export const homeSpecialties = [
   {
-    name: "Cuscús y tajines",
-    description: "Sémolas, guisos y especias de nuestra carta.",
+    name: "Cuscús tradicional",
+    description: "Sémola, verduras y especias en una receta para compartir.",
     image: "/media/photos/cuscus.webp",
     alt: "Cuscús servido en un tajín en Alsafir",
   },
   {
-    name: "Sabores que reúnen",
-    description: "Una mesa pensada para compartir sin prisa.",
-    image: "/media/photos/comedor-alsafir.webp",
-    alt: "Comedor de Alsafir preparado con mesas y flores",
+    name: "Tajín de la casa",
+    description: "Cocina árabe presentada con calma y carácter.",
+    image: "/media/photos/hero-tajin.webp",
+    alt: "Tajín de cocina árabe servido en Alsafir",
   },
   {
-    name: "Dulce final",
-    description: "Postres árabes y sobremesas con carácter.",
-    image: "/media/photos/postre-datiles.webp",
-    alt: "Postre de dátiles con caramelo y sésamo",
+    name: "Hummus",
+    description: "Crema de garbanzos y sésamo para empezar la mesa.",
+    image: "/media/photos/hummus.webp",
+    alt: "Hummus servido en un plato de Alsafir",
+  },
+  {
+    name: "Pan árabe",
+    description: "La bienvenida de la casa, recién servida en la mesa.",
+    image: "/media/photos/pan.webp",
+    alt: "Pan árabe servido en una cesta en Alsafir",
+  },
+  {
+    name: "Bocaditos para compartir",
+    description: "Pequeños platos para abrir la conversación.",
+    image: "/media/photos/bocaditos.webp",
+    alt: "Bocaditos de queso con tomate y aceitunas en Alsafir",
   },
 ] as const;
 
