@@ -3,9 +3,10 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import Breadcrumbs from "../../components/Breadcrumbs.astro";
 import InnerHero from "../../components/InnerHero.astro";
 import MenuSection from "../../components/MenuSection.astro";
-import { menuSections, menuSources } from "../../data/menu";
+import { allergenCatalog, menuSections, menuSources } from "../../data/menu";
 import { pageMeta } from "../../data/seo";
 import { breadcrumbSchema, menuSchema } from "../../data/structured";
+import { sitePath } from "../../data/urls";
 
 const interior = menuSections.filter((section) => section.source === "interior");
 const exterior = menuSections.filter((section) => section.source === "exterior");
@@ -28,19 +29,45 @@ const desserts = menuSections.filter((section) => section.source === "postres");
         <a href="#carta-exterior">Carta exterior</a>
         <a href="#carta-postres">Postres y café</a>
       </nav>
-      <aside class="menu-note"><strong>Alérgenos</strong><span>Se mantienen los alérgenos indicados mediante iconos en las cartas originales. La siguiente mejora será trasladar esa información a cada plato sin reinterpretarla.</span></aside>
+      <aside class="menu-note"><strong>Alérgenos</strong><span>Los iconos de cada plato reproducen la información de las cartas originales. Consulta la leyenda para ver el nombre completo de cada alérgeno.</span></aside>
+      <details class="allergen-legend">
+        <summary>Ver leyenda de alérgenos</summary>
+        <ul>
+          {allergenCatalog.map((allergen) => (
+            <li class={`menu-allergen menu-allergen--${allergen.id}`}>
+              <span aria-hidden="true">{allergen.short}</span>
+              <span>{allergen.label}</span>
+            </li>
+          ))}
+        </ul>
+      </details>
 
       <section class="menu-source" id="carta-interior" aria-labelledby="carta-interior-title">
         <header><h2 id="carta-interior-title">Carta interior</h2><small>{menuSources.interior.note} · {menuSources.interior.pages} páginas</small></header>
-        {interior.map((section) => <MenuSection section={section} />)}
+        {interior.map((section, index) => <MenuSection section={section} open={index === 0} />)}
       </section>
       <section class="menu-source" id="carta-exterior" aria-labelledby="carta-exterior-title">
         <header><h2 id="carta-exterior-title">Carta exterior</h2><small>{menuSources.exterior.note} · {menuSources.exterior.pages} páginas</small></header>
-        {exterior.map((section) => <MenuSection section={section} />)}
+        {exterior.map((section, index) => <MenuSection section={section} open={index === 0} />)}
       </section>
       <section class="menu-source" id="carta-postres" aria-labelledby="carta-postres-title">
         <header><h2 id="carta-postres-title">Postres y café</h2><small>{menuSources.postres.note} · {menuSources.postres.pages} páginas</small></header>
-        {desserts.map((section) => <MenuSection section={section} />)}
+        {desserts.map((section, index) => <MenuSection section={section} open={index === 0} />)}
+      </section>
+
+      <section class="tea-feature" aria-labelledby="tea-feature-title">
+        <div class="tea-feature__copy">
+          <p class="eyebrow eyebrow--light">Ritual del té</p>
+          <h2 id="tea-feature-title">Un final servido con calma.</h2>
+          <p>Después de la mesa, el té mantiene vivo el aroma de la conversación. Descubre este gesto de la casa antes de elegir tu postre.</p>
+        </div>
+        <figure class="tea-feature__media">
+          <video controls playsinline preload="metadata" poster={sitePath("/media/alsafir-tea-poster.jpg")} aria-describedby="tea-feature-caption">
+            <source src={sitePath("/media/alsafir-tea-web.mp4")} type="video/mp4" />
+            Tu navegador no puede reproducir este vídeo.
+          </video>
+          <figcaption id="tea-feature-caption">El ritual del té en Alsafir.</figcaption>
+        </figure>
       </section>
 
     </div>

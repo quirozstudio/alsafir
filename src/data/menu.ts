@@ -1,5 +1,38 @@
 export type MenuSource = "interior" | "exterior" | "postres";
-export type AllergenEvidence = "icons-in-source-not-mapped" | "not-shown";
+export type Allergen =
+  | "lupin"
+  | "dairy"
+  | "celery"
+  | "molluscs"
+  | "gluten"
+  | "mustard"
+  | "nuts"
+  | "fish"
+  | "sesame"
+  | "peanuts"
+  | "crustaceans"
+  | "soy"
+  | "eggs"
+  | "sulfites";
+
+export type AllergenEvidence = "icons-in-source-mapped" | "none-in-source" | "not-shown";
+
+export const allergenCatalog: readonly { id: Allergen; label: string; short: string }[] = [
+  { id: "lupin", label: "Altramuces", short: "Alt" },
+  { id: "dairy", label: "Lácteos", short: "Lác" },
+  { id: "celery", label: "Apio", short: "Api" },
+  { id: "molluscs", label: "Moluscos", short: "Mol" },
+  { id: "gluten", label: "Gluten", short: "Glu" },
+  { id: "mustard", label: "Mostaza", short: "Mos" },
+  { id: "nuts", label: "Frutos de cáscara", short: "FrC" },
+  { id: "fish", label: "Pescados", short: "Pes" },
+  { id: "sesame", label: "Granos de sésamo", short: "Sés" },
+  { id: "peanuts", label: "Cacahuetes", short: "Cac" },
+  { id: "crustaceans", label: "Crustáceos", short: "Cru" },
+  { id: "soy", label: "Soja", short: "Soj" },
+  { id: "eggs", label: "Huevos", short: "Hue" },
+  { id: "sulfites", label: "Sulfitos, dióxido de azufre", short: "Sul" },
+] as const;
 
 export type MenuItem = {
   id: string;
@@ -10,7 +43,7 @@ export type MenuItem = {
   source: MenuSource;
   sourcePage: number;
   allergenEvidence: AllergenEvidence;
-  allergens: readonly string[];
+  allergens: readonly Allergen[];
   allergenStatus: "confirmed-in-source";
 };
 
@@ -29,7 +62,7 @@ const food = (
   sourcePage: number,
   price: number | undefined,
   description?: string,
-  allergenEvidence: AllergenEvidence = "icons-in-source-not-mapped",
+  allergenEvidence: AllergenEvidence = "none-in-source",
 ): MenuItem => ({
   id,
   name,
@@ -70,7 +103,7 @@ export const menuSources = {
   },
 } as const;
 
-export const menuSections: readonly MenuSection[] = [
+const menuSectionsBase: readonly MenuSection[] = [
   {
     id: "entremeses",
     title: "Entremeses",
@@ -102,12 +135,12 @@ export const menuSections: readonly MenuSection[] = [
       food("ensalada-lebna", "Ensalada de Lebna", "interior", 4, 13, "Lechuga, queso, pepino y tomate"),
       food("ensalada-alsafir", "Ensalada Alsafir", "interior", 4, 15, "Mezcla de las ensaladas anteriores"),
       food("tabule", "Tabulé", "interior", 4, 13, "Lechuga, sémola, limón, perejil, tomate y hierbabuena"),
-      food("ensalada-naranja", "Ensalada de naranja", "interior", 4, 15, "Lechuga, remolacha y naranjas"),
-      food("ensalada-fatuch", "Ensalada Fatuch", "interior", 4, 12, "Lechuga, pepino, sumak, rábanos, tomate, cebolla y pan árabe frito"),
+      food("ensalada-naranja", "Ensalada de naranja", "interior", 4, 13, "Lechuga, remolacha y naranjas"),
+      food("ensalada-fatuch", "Ensalada Fatuch", "interior", 4, 15, "Lechuga, pepino, sumak, rábanos, tomate, cebolla y pan árabe frito"),
       food("ensalada-mixta", "Ensalada mixta", "interior", 4, 12, "Selección de ensalada con verduras variadas"),
       food("sopa-harira", "Sopa Harira", "interior", 4, 12, "Sopa marroquí con cordero y huevo"),
-      food("sopa-tripolina", "Sopa Tripolina", "interior", 4, 10, "Sopa de cordero y hierbabuena"),
-      food("sopa-garbanzos-pollo", "Sopa de garbanzos y pollo", "interior", 4, 13, "Sopa de garbanzos con pollo"),
+      food("sopa-tripolina", "Sopa Tripolina", "interior", 4, 12, "Sopa de cordero y hierbabuena"),
+      food("sopa-garbanzos-pollo", "Sopa de garbanzos y pollo", "interior", 4, 10, "Sopa de garbanzos con pollo"),
     ],
   },
   {
@@ -140,9 +173,9 @@ export const menuSections: readonly MenuSection[] = [
       food("cus-cus-vegetal", "Cus-cus Vegetal", "interior", 6, 18.5, "Sémola de trigo con verduras"),
       food("cus-cus-alsafir", "Cus-cus Alsafir", "interior", 6, 21, "Sémola de trigo con cordero y verduras"),
       food("cus-cus-royal", "Cus-cus Royal", "interior", 6, 24, "Sémola de trigo, brocheta de cordero, kefta, pollo, verduras y almendras"),
-      food("cus-cus-agadir", "Cus-cus Agadir", "interior", 6, 16.5, "Sémola de trigo con verduras y pescados"),
-      food("arroz-embajar", "Arroz Embajar", "interior", 6, 17.5, "Arroz con pollo, pasas y almendras"),
-      food("fideos-embajar", "Fideos Embajar", "interior", 6, 20.5, "Fideos con cordero, piñones y almendras"),
+      food("cus-cus-agadir", "Cus-cus Agadir", "interior", 6, 20.5, "Sémola de trigo con verduras y pescados"),
+      food("arroz-embajar", "Arroz Embajar", "interior", 6, 16.5, "Arroz con pollo, pasas y almendras"),
+      food("fideos-embajar", "Fideos Embajar", "interior", 6, 17.5, "Fideos con cordero, piñones y almendras"),
     ],
   },
   {
@@ -155,9 +188,9 @@ export const menuSections: readonly MenuSection[] = [
       food("dajaj", "Dajaj (3 und)", "interior", 7, 18, "Brocheta de pollo con verdura a la parrilla y arroz"),
       food("kefta", "Kefta (3 und)", "interior", 7, 16.5, "Brocheta de carne picada a la parrilla con arroz"),
       food("kabab-variado", "Kabab variado", "interior", 7, 18.5, "Brocheta de cordero, ternera y pollo con arroz"),
-      food("chuleton", "Chuletón (600 gr. aprox.)", "interior", 7, 26, "Chuletón de buey a la parrilla con o sin especias"),
-      food("solomillo", "Solomillo", "interior", 7, 23, "Ternera a la parrilla con o sin especias"),
-      food("dloo", "Dloo", "interior", 7, 29, "Costillas de cordero con o sin especias"),
+      food("chuleton", "Chuletón (600 gr. aprox.)", "interior", 7, 29, "Chuletón de buey a la parrilla con o sin especias"),
+      food("solomillo", "Solomillo", "interior", 7, 26, "Ternera a la parrilla con o sin especias"),
+      food("dloo", "Dloo", "interior", 7, 23, "Costillas de cordero con o sin especias"),
     ],
   },
   {
@@ -170,13 +203,13 @@ export const menuSections: readonly MenuSection[] = [
       food("tajin-cordero-limon", "Tajín de cordero al limón", "interior", 8, 21, "Guiso típico con salsa de tomate y limón"),
       food("tajin-cordero-ciruela-pinones", "Tajín de cordero con ciruela y piñones", "interior", 8, 21.8, "Guiso típico con salsa de ciruelas"),
       food("tajin-cordero-datiles-nueces", "Tajín de cordero con dátiles y nueces", "interior", 8, 21.8, "Guiso típico con carne picada, tomate y huevos"),
-      food("tajin-kefta", "Tajín de kefta", "interior", 8, 17, "Guiso típico con salsa y ciruelas"),
-      food("tajin-ternera-ciruelas", "Tajín de ternera y ciruelas", "interior", 8, 17, "Guiso típico con salsa de limón al horno"),
-      food("tajin-pollo-limon-pasas", "Tajín de pollo al limón y pasas", "interior", 8, 17, "Guiso típico con salsa de perejil y cebolla"),
-      food("tajin-pollo-mecharmel", "Tajín de pollo Mecharmel", "interior", 8, 16, "Tajín de pollo con salsa Mecharmel"),
-      food("pastela-individual", "Pastela individual", "interior", 8, 20, "Hojaldre relleno de pollo con almendras y canela al horno"),
-      food("langostinos-harisa", "Langostinos en salsa de harisa (8 und)", "interior", 8, 19, "Salsa de tomate y limón, con o sin picante"),
-      food("langostinos-plancha", "Langostinos a la plancha (8 und)", "interior", 8, 18.5, "Langostinos cocinados a la plancha"),
+      food("tajin-kefta", "Tajín de kefta", "interior", 8, 17, "Guiso típico con carne picada, tomate y huevos"),
+      food("tajin-ternera-ciruelas", "Tajín de ternera y ciruelas", "interior", 8, 18.5, "Guiso típico con salsa de ciruelas"),
+      food("tajin-pollo-limon-pasas", "Tajín de pollo al limón y pasas", "interior", 8, 17, "Guiso típico con salsa de limón al horno"),
+      food("tajin-pollo-mecharmel", "Tajín de pollo Mecharmel", "interior", 8, 17, "Guiso típico con salsa de perejil y cebolla"),
+      food("pastela-individual", "Pastela individual", "interior", 8, 16, "Hojaldre relleno de pollo con almendras y canela al horno"),
+      food("langostinos-harisa", "Langostinos en salsa de harisa (8 und)", "interior", 8, 20, "Salsa de tomate y limón, con o sin picante"),
+      food("langostinos-plancha", "Langostinos a la plancha (8 und)", "interior", 8, 19, "Langostinos cocinados a la plancha"),
     ],
   },
   {
@@ -261,7 +294,7 @@ export const menuSections: readonly MenuSection[] = [
       food("bravas-arabe", "Bravas estilo árabe", "exterior", 2, 7.4, "Con salsa de sésamo picante"),
       food("rabas", "Rabas", "exterior", 2, 11.5, "Rabas de calamar fritas"),
       food("kananet-exterior", "Kananet", "exterior", 2, 5, "Brik relleno de carne, piñones y arroz con salsa de yogurt y almendras"),
-      food("brik-queso-exterior", "Brik relleno de queso", "exterior", 2, 5, "Queso y mejillón"),
+      food("brik-queso-exterior", "Brik relleno de queso", "exterior", 2, 5, "Brik relleno de queso"),
       food("buruk-exterior", "Buruk", "exterior", 2, 4, "Brik relleno de pollo con salsa de yogurt y almendras"),
     ],
   },
@@ -327,8 +360,8 @@ export const menuSections: readonly MenuSection[] = [
       food("tarta-queso", "Tarta de queso Gourmet con helado", "postres", 2, 6, "Cremosa tarta de queso, con nata, huevos y queso fresco horneado con helado", "not-shown"),
       food("fondant", "Fondant de chocolate belga con helado", "postres", 2, 6, "Fondant de chocolate belga con corazón líquido con helado", "not-shown"),
       food("trufas", "Trufas", "postres", 2, 6, "Trufas aromatizadas con brandy y recubiertas de fideos de chocolate", "not-shown"),
-      food("copa-tricolor", "Copa tricolor", "postres", 2, 6, "Brioche de leche y canela, tostada con azúcar y yema, acompañado de helado", "not-shown"),
-      food("torrija", "Torrija caramelizada con helado", "postres", 2, 6.8, "Brioche de leche y canela, tostada con azúcar y yema, acompañado de helado", "not-shown"),
+      food("copa-tricolor", "Copa tricolor", "postres", 2, 6.8, "Brioche de leche y canela, tostada con azúcar y yema, acompañado de helado", "not-shown"),
+      food("torrija", "Torrija caramelizada con helado", "postres", 2, 6, "Brioche de leche y canela, tostada con azúcar y yema, acompañado de helado", "not-shown"),
       food("cafe-postres", "Café", "postres", 3, 1.8, "Café preparado al estilo tradicional", "not-shown"),
       food("te-arabe-postres", "Té árabe", "postres", 3, 2, "Infusión de té árabe", "not-shown"),
       food("cafe-arabe-postres", "Café árabe", "postres", 3, 2, "Café preparado al estilo árabe", "not-shown"),
@@ -336,13 +369,13 @@ export const menuSections: readonly MenuSection[] = [
       food("cafe-irlandes", "Irlandés", "postres", 3, 6, "Café, whisky y helado de nata", "not-shown"),
       food("cafe-valenciano", "Valenciano", "postres", 3, 6.5, "Zumo de naranja, helado de vainilla y licor", "not-shown"),
       food("tarta-datiles-postres", "Tarta de dátiles", "postres", 3, 6, "Bizcocho con almendra y dátiles", "not-shown"),
-      food("pasteles-arabes", "Pasteles árabes variados", "postres", 3, 6, "Hojaldres rellenos de frutos secos y miel", "not-shown"),
+      food("pasteles-arabes", "Pasteles árabes variados", "postres", 3, 6.8, "Hojaldres rellenos de frutos secos y miel", "not-shown"),
       food("datiles-rellenos", "Dátiles rellenos (3 piezas)", "postres", 3, 6, "Dátil relleno de almendra y canela molida", "not-shown"),
       food("nueces-rellenas", "Nueces rellenas de almendras (3 piezas)", "postres", 3, 6, "Nueces rellenas de almendras", "not-shown"),
       food("layali-lubnan", "Layali Lubnan (3 piezas)", "postres", 3, 6, "Noches de Líbano", "not-shown"),
-      food("mahalabia", "Mahalabia", "postres", 3, 6, "Sémola, leche y coco, zumo de naranja y almendra", "not-shown"),
-      food("crema-arroz-menta", "Crema de arroz con menta", "postres", 3, 6, "Crema de arroz con leche y gelatina de limón", "not-shown"),
-      food("crema-yogur-almendras", "Crema de yogur con almendras y caramelo", "postres", 3, 6.8, "Crema de arroz, menta y gelatina de naranja", "not-shown"),
+      food("mahalabia", "Mahalabia", "postres", 3, 6, "Crema de arroz con leche y gelatina de limón", "not-shown"),
+      food("crema-arroz-menta", "Crema de arroz con menta", "postres", 3, 6, "Crema de arroz, menta y gelatina de naranja", "not-shown"),
+      food("crema-yogur-almendras", "Crema de yogur con almendras y caramelo", "postres", 3, 6, undefined, "not-shown"),
       food("naranja-canela", "Naranja con canela", "postres", 3, 6, "Naranja aromatizada con canela", "not-shown"),
       food("sorbete-frutas", "Sorbete de limón / mango / mandarina", "postres", 3, 6, "Sorbete a elegir entre limón, mango o mandarina", "not-shown"),
       food("sorbete-mojito", "Sorbete de mojito", "postres", 3, 6.8, "Sorbete con sabor a mojito", "not-shown"),
@@ -350,9 +383,99 @@ export const menuSections: readonly MenuSection[] = [
   },
 ] as const;
 
+const allergensByItem: Readonly<Record<string, readonly Allergen[]>> = {
+  "pan-arabe-interior": ["gluten"],
+  shanclish: ["dairy", "sesame"],
+  lebna: ["dairy"],
+  "lebna-sesamo-negro": ["dairy", "sesame"],
+  "surtido-tres-quesos": ["dairy", "sesame"],
+  hummus: ["dairy", "sesame"],
+  "hummus-cordero": ["dairy", "nuts"],
+  "baba-ganush": ["sesame"],
+  "crema-variada": ["dairy", "sesame"],
+  mohamara: ["nuts"],
+  "variacion-tres-cremas": ["dairy", "sesame", "nuts"],
+  "ensalada-lebna": ["dairy"],
+  "ensalada-alsafir": ["dairy", "eggs"],
+  tabule: ["gluten"],
+  "ensalada-fatuch": ["gluten"],
+  "ensalada-mixta": ["eggs", "fish"],
+  "sopa-harira": ["celery", "gluten"],
+  "sopa-tripolina": ["celery"],
+  "falafel-interior": ["gluten", "sesame"],
+  kebba: ["gluten", "sesame", "nuts"],
+  "buruk-interior": ["gluten", "eggs", "nuts"],
+  "briwat-queso": ["gluten", "eggs", "dairy"],
+  "kananet-interior": ["gluten", "eggs", "nuts"],
+  "brick-pescado": ["gluten", "fish", "molluscs"],
+  dybinjal: ["dairy", "molluscs"],
+  asdaf: ["gluten", "molluscs"],
+  embaten: ["gluten", "eggs"],
+  "full-mudamas": ["lupin"],
+  "cus-cus-bidajaj": ["gluten", "nuts"],
+  "cus-cus-zabibe": ["gluten", "nuts"],
+  "cus-cus-vegetal": ["gluten", "nuts"],
+  "cus-cus-alsafir": ["gluten", "nuts"],
+  "cus-cus-royal": ["gluten", "nuts"],
+  "cus-cus-agadir": ["gluten", "fish", "molluscs", "crustaceans"],
+  "arroz-embajar": ["nuts"],
+  "fideos-embajar": ["gluten", "nuts"],
+  kabab: ["gluten", "nuts"],
+  dajaj: ["gluten", "nuts"],
+  kefta: ["gluten", "nuts"],
+  "kabab-variado": ["gluten", "nuts"],
+  "tajin-cordero-almendras": ["mustard", "nuts"],
+  "tajin-cordero-ciruela-pinones": ["nuts", "sesame"],
+  "tajin-cordero-datiles-nueces": ["nuts"],
+  "tajin-ternera-ciruelas": ["nuts", "sesame"],
+  "tajin-pollo-mecharmel": ["eggs"],
+  "pastela-individual": ["eggs", "nuts", "gluten"],
+  "langostinos-harisa": ["crustaceans"],
+  "langostinos-plancha": ["crustaceans"],
+  "cordero-asado-arabe": ["sesame"],
+  "cordero-asado-relleno": ["sesame", "nuts"],
+  musaka: ["dairy", "nuts"],
+  "kebba-exterior": ["gluten"],
+  "falafel-exterior": ["gluten"],
+  "langostino-exterior": ["gluten", "fish"],
+  "croqueta-bacalao": ["gluten", "fish", "eggs"],
+  "croqueta-queso": ["gluten"],
+  "berenjena-rellena-exterior": ["gluten", "fish", "eggs"],
+  "patata-rellena-exterior": ["gluten"],
+  rabas: ["gluten", "fish", "eggs"],
+  "kananet-exterior": ["gluten"],
+  "brik-queso-exterior": ["gluten"],
+  "buruk-exterior": ["gluten"],
+  "bocadillo-falafel": ["gluten"],
+  "bocadillo-chawarma": ["gluten"],
+  "bocadillo-kefta": ["gluten"],
+  "bocadillo-dajaj": ["gluten"],
+  "ensalada-mixta-exterior": ["eggs", "fish"],
+  "queso-arabe-exterior": ["dairy", "sesame"],
+  "shanklish-exterior": ["dairy"],
+  "lebna-exterior": ["dairy"],
+  "hummus-exterior": ["dairy"],
+  "hummus-cordero-exterior": ["dairy"],
+  "variacion-dos-cremas-exterior": ["dairy"],
+  "variacion-tres-cremas-exterior": ["dairy"],
+  "pan-arabe-exterior": ["gluten"],
+} as const;
+
+export const menuSections: readonly MenuSection[] = menuSectionsBase.map((section) => ({
+  ...section,
+  items: section.items.map((item) => {
+    const allergens = allergensByItem[item.id] ?? [];
+    return {
+      ...item,
+      allergens,
+      allergenEvidence: allergens.length > 0 ? "icons-in-source-mapped" : "none-in-source",
+    };
+  }),
+}));
+
 export const menuNotes = [
   "Los precios corresponden a las tres cartas actuales confirmadas por el restaurante.",
-  "Los alérgenos son los indicados mediante iconos en las cartas originales y quedan validados como fuente. Falta trasladarlos a la interfaz plato a plato sin reinterpretarlos.",
+  "Los alérgenos son los indicados mediante iconos en las cartas originales y se muestran plato a plato en la carta digital.",
   "Todos los elementos mantienen la fuente y la página de origen para conservar las diferencias entre cartas.",
   "La carta exterior no es una versión abreviada idéntica de la carta interior: incluye fritos, brochetas, bocadillos y consumiciones con precios propios.",
 ] as const;

@@ -18,8 +18,8 @@ export const site = {
   },
   phone: {
     value: "948 244 584",
-    status: "pending" as const,
-    note: "Número repetido en las fuentes, pendiente de confirmación comercial.",
+    status: "confirmed" as const,
+    note: "Número contrastado el 1 de diciembre de 2026 en Guía Repsol, la web antigua del restaurante y varios directorios públicos.",
   },
   email: {
     value: null as string | null,
@@ -35,8 +35,8 @@ export const site = {
     instagram: "https://www.instagram.com/restaurantealsafirpamplona/",
   },
   hours: {
-    checkedAt: "2026-11-29",
-    note: "Horario de apertura visible en Google Maps; los festivos pueden variar.",
+    checkedAt: "2026-12-01",
+    note: "Horario contrastado con fuentes públicas actualizadas; los festivos pueden variar y conviene confirmarlos antes de venir.",
     week: [
       { day: "Lunes", hours: "11:30–17:00 · 19:30–01:00" },
       { day: "Martes", hours: "11:30–17:00 · 19:00–01:00" },

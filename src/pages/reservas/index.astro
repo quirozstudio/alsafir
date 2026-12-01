@@ -5,6 +5,7 @@ import InnerHero from "../../components/InnerHero.astro";
 import { pageMeta } from "../../data/seo";
 import { site } from "../../data/site";
 import { breadcrumbSchema } from "../../data/structured";
+import { sitePath } from "../../data/urls";
 
 ---
 
@@ -53,7 +54,7 @@ import { breadcrumbSchema } from "../../data/structured";
           <textarea name="notes" rows="4" placeholder="Cuéntanos si es una ocasión especial o si necesitas añadir algo."></textarea>
         </label>
         <button class="button button--whatsapp" type="submit">Reservar <span aria-hidden="true">↗</span></button>
-        <p class="reservation-form__note" id="reservation-form-note" aria-live="polite">Se abrirá WhatsApp con el mensaje preparado para Alsafir.</p>
+        <p class="reservation-form__note" id="reservation-form-note" aria-live="polite">Se abrirá WhatsApp con el mensaje preparado para Alsafir. Al continuar, los datos se compartirán con el restaurante para gestionar tu solicitud. <a href={sitePath("/privacidad/")}>Consulta la privacidad.</a></p>
       </form>
     </div>
   </section>
