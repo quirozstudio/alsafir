@@ -946,6 +946,15 @@ a {
   text-underline-offset: 0.25rem;
 }
 
+.site-header details > nav {
+  max-height: min(32rem, calc(100dvh - 6rem));
+  overflow-y: auto;
+}
+
+.site-header details > nav ul {
+  display: grid;
+}
+
 .site-header--reference .language-switcher {
   color: #fffaf0;
 }
