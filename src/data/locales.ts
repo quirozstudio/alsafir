@@ -1,3 +1,5 @@
+import { sitePath } from "./urls";
+
 export type SiteLocale = "en" | "fr";
 export type LocalePage = "home" | "menu" | "story" | "restaurant" | "recognition" | "celebrations" | "reservations" | "contact" | "legal" | "privacy" | "cookies";
 
@@ -6,7 +8,7 @@ export const localeMeta = {
   fr: { language: "fr", label: "Français", short: "FR" },
 } as const;
 
-export const localizedPath = (locale: SiteLocale, page: LocalePage = "home") => page === "home" ? `/${locale}/` : `/${locale}/${page}/`;
+export const localizedPath = (locale: SiteLocale, page: LocalePage = "home") => sitePath(page === "home" ? `/${locale}/` : `/${locale}/${page}/`);
 
 export const localizedNavigation = {
   en: [
