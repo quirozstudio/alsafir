@@ -6,8 +6,6 @@ DIAPOSITIVAS/
 cartas/
 img/
 docs/
-public/media/alsafir-tea-*.mp4
-public/media/alsafir-tea-*.jpg
 .env
 .env.*
 !.env.example
