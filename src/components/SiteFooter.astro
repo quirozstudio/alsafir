@@ -1,23 +1,31 @@
 ---
 import { site } from "../data/site";
 import { sitePath } from "../data/urls";
+import { localizedPath, type SiteLocale } from "../data/locales";
+
+interface Props { locale?: "es" | SiteLocale; }
+const { locale = "es" } = Astro.props;
+const copy = locale === "en" ? { intro: "Traditional Arabic restaurant in Pamplona since 1995.", replay: "Watch the intro again", legal: "Legal notice", privacy: "Privacy", cookies: "Cookies", designed: "Design and development by" } : locale === "fr" ? { intro: "Restaurant de cuisine arabe traditionnelle à Pampelune depuis 1995.", replay: "Revoir l'introduction", legal: "Mentions légales", privacy: "Confidentialité", cookies: "Cookies", designed: "Design et développement par" } : { intro: "Restaurante de cocina árabe tradicional en Pamplona desde 1995.", replay: "Volver a ver la intro", legal: "Aviso legal", privacy: "Privacidad", cookies: "Cookies", designed: "Diseño y desarrollo por" };
+const localeBooking = locale === "es" ? sitePath("/reservas/") : localizedPath(locale, "reservations");
+const localeHome = locale === "es" ? sitePath("/?intro=play") : localizedPath(locale);
 ---
 
 <footer class="border-t border-alsafir-gold/35 bg-alsafir-coffee text-alsafir-sand">
   <div class="mx-auto grid max-w-[var(--al-content-width)] gap-8 px-5 py-10 text-sm lg:grid-cols-[1fr_auto] lg:px-8">
     <div>
       <p class="m-0 font-display text-2xl text-alsafir-ivory">Alsafir</p>
-      <p class="mt-2 max-w-sm leading-6">Restaurante de cocina árabe tradicional en Pamplona desde 1995.</p>
+      <p class="mt-2 max-w-sm leading-6">{copy.intro}</p>
     </div>
     <div class="flex flex-col gap-3 lg:items-end">
-      <nav aria-label="Enlaces legales" class="flex flex-wrap gap-x-5 gap-y-2 text-xs text-alsafir-sand">
-        <a class="underline decoration-alsafir-gold/60 underline-offset-4" href={sitePath("/?intro=play")}>Volver a ver la intro</a>
+      <nav aria-label={locale === "en" ? "Legal links" : locale === "fr" ? "Liens légaux" : "Enlaces legales"} class="flex flex-wrap gap-x-5 gap-y-2 text-xs text-alsafir-sand">
+        <a class="underline decoration-alsafir-gold/60 underline-offset-4" href={localeHome}>{copy.replay}</a>
+        <a class="underline decoration-alsafir-gold/60 underline-offset-4" href={localeBooking}>{locale === "en" ? "Book" : locale === "fr" ? "Réserver" : "Reservar"}</a>
         <a class="underline decoration-alsafir-gold/60 underline-offset-4" href={site.social.instagram} target="_blank" rel="noreferrer">Instagram</a>
-        <a class="underline decoration-alsafir-gold/60 underline-offset-4" href={sitePath("/aviso-legal/")}>Aviso legal</a>
-        <a class="underline decoration-alsafir-gold/60 underline-offset-4" href={sitePath("/privacidad/")}>Privacidad</a>
-        <a class="underline decoration-alsafir-gold/60 underline-offset-4" href={sitePath("/cookies/")}>Cookies</a>
+        <a class="underline decoration-alsafir-gold/60 underline-offset-4" href={locale === "es" ? sitePath("/aviso-legal/") : localizedPath(locale, "legal")}>{copy.legal}</a>
+        <a class="underline decoration-alsafir-gold/60 underline-offset-4" href={locale === "es" ? sitePath("/privacidad/") : localizedPath(locale, "privacy")}>{copy.privacy}</a>
+        <a class="underline decoration-alsafir-gold/60 underline-offset-4" href={locale === "es" ? sitePath("/cookies/") : localizedPath(locale, "cookies")}>{copy.cookies}</a>
       </nav>
-      <p class="m-0">Diseño y desarrollo por <a class="text-alsafir-ivory underline decoration-alsafir-gold underline-offset-4" href="https://quirozstudio.es/">Quiroz Studio</a></p>
+      <p class="m-0">{copy.designed} <a class="text-alsafir-ivory underline decoration-alsafir-gold underline-offset-4" href="https://quirozstudio.es/">Quiroz Studio</a></p>
     </div>
   </div>
 </footer>

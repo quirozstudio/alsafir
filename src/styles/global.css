@@ -918,6 +918,38 @@ a {
   text-transform: uppercase;
 }
 
+.language-switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--al-sand);
+  font-size: 0.64rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.language-switcher span {
+  opacity: 0.58;
+}
+
+.language-switcher a {
+  padding: 0.25rem 0.15rem;
+  color: inherit;
+  text-decoration: none;
+}
+
+.language-switcher a:hover,
+.language-switcher a:focus-visible {
+  color: var(--al-ivory);
+  text-decoration: underline;
+  text-decoration-color: var(--al-gold);
+  text-underline-offset: 0.25rem;
+}
+
+.site-header--reference .language-switcher {
+  color: #fffaf0;
+}
+
 .site-header--reference nav[aria-label="Navegación principal"] {
   display: block !important;
 }

@@ -2,16 +2,22 @@
 import { navigation } from "../data/navigation";
 import { sitePath } from "../data/urls";
 import ReferenceIcon from "./ReferenceIcon.astro";
+import { localeMeta, localizedNavigation, localizedPath, type LocalePage, type SiteLocale } from "../data/locales";
 
 interface Props {
   homepage?: boolean;
+  locale?: "es" | SiteLocale;
 }
 
-const { homepage = false } = Astro.props;
+const { homepage = false, locale = "es" } = Astro.props;
 
 const currentPath = Astro.url.pathname;
 const isCurrent = (path: string) => currentPath === sitePath(path) || currentPath === sitePath(path).replace(/\/$/, "");
-const headerNavigation = homepage ? navigation.filter((item) => ["/", "/carta/", "/nuestra-historia/", "/contacto/"].includes(item.href)) : navigation;
+const translatedNavigation: { label: string; href: string; page: string }[] = locale === "es" ? navigation.map((item) => ({ label: item.label, href: item.href, page: item.href === "/" ? "home" : item.href.replace(/^\//, "").replace(/\/$/, "") })) : localizedNavigation[locale].map(([label, page]) => ({ label, href: localizedPath(locale, page as LocalePage), page }));
+const headerNavigation = homepage ? translatedNavigation.filter((item) => ["/", "home", "carta", "story", "contact", "nuestra-historia"].includes(item.href ?? item.page)) : translatedNavigation;
+const languageLinks = locale === "es" ? [{ label: "EN", href: localizedPath("en") }, { label: "FR", href: localizedPath("fr") }] : [{ label: "ES", href: sitePath("/") }, { label: locale === "en" ? "FR" : "EN", href: localizedPath(locale === "en" ? "fr" : "en") }];
+const brandDescriptor = locale === "en" ? "Arabic · Since 1995" : locale === "fr" ? "Arabe · Depuis 1995" : "Árabe · Desde 1995";
+const menuLabel = locale === "en" || locale === "fr" ? "Menu" : "Menú";
 ---
 
 <header class:list={["site-header border-b border-alsafir-gold/35 bg-alsafir-coffee text-alsafir-ivory", homepage && "site-header--reference"]}>
@@ -21,15 +27,15 @@ const headerNavigation = homepage ? navigation.filter((item) => ["/", "/carta/",
       <span class="site-header__brand-copy min-w-0">
         <small class="site-header__brand-kicker">Restaurante</small>
         <span class="site-header__brand-name">Alsafir</span>
-        <span class="site-header__brand-descriptor">Árabe · Desde 1995</span>
+        <span class="site-header__brand-descriptor">{brandDescriptor}</span>
       </span>
     </a>
 
     <nav aria-label="Navegación principal" class="hidden xl:block">
       <ul class="flex items-center gap-4 text-[0.78rem] text-alsafir-sand 2xl:gap-5">
-        {headerNavigation.map((item) => (
+          {headerNavigation.map((item) => (
           <li>
-            <a href={sitePath(item.href)} class:list={["border-b border-transparent py-3 transition-colors duration-200 hover:border-alsafir-gold hover:text-alsafir-ivory", isCurrent(item.href) && "border-alsafir-gold text-alsafir-ivory"]} aria-current={isCurrent(item.href) ? "page" : undefined}>
+            <a href={locale === "es" ? sitePath(item.href) : item.href} class:list={["border-b border-transparent py-3 transition-colors duration-200 hover:border-alsafir-gold hover:text-alsafir-ivory", locale === "es" && isCurrent(item.href) && "border-alsafir-gold text-alsafir-ivory"]} aria-current={locale === "es" && isCurrent(item.href) ? "page" : undefined}>
               {item.label}
             </a>
           </li>
@@ -37,17 +43,22 @@ const headerNavigation = homepage ? navigation.filter((item) => ["/", "/carta/",
       </ul>
     </nav>
 
-    <a href={sitePath("/reservas/")} class="hidden border border-alsafir-gold px-4 py-2 text-xs uppercase tracking-[0.16em] text-alsafir-ivory transition-colors duration-200 hover:bg-alsafir-gold hover:text-alsafir-coffee xl:inline-flex">
-      <ReferenceIcon name="calendar" /> Reservar
+    <a href={locale === "es" ? sitePath("/reservas/") : localizedPath(locale, "reservations")} class="hidden border border-alsafir-gold px-4 py-2 text-xs uppercase tracking-[0.16em] text-alsafir-ivory transition-colors duration-200 hover:bg-alsafir-gold hover:text-alsafir-coffee xl:inline-flex">
+      <ReferenceIcon name="calendar" /> {locale === "en" ? "Book" : locale === "fr" ? "Réserver" : "Reservar"}
     </a>
 
+    <nav class="language-switcher" aria-label={locale === "es" ? "Idiomas" : localeMeta[locale].label}>
+      <span>{locale === "es" ? "Idioma" : localeMeta[locale].short}</span>
+      {languageLinks.map((language) => <a href={language.href}>{language.label}</a>)}
+    </nav>
+
     <details class="relative xl:hidden">
-      <summary class="cursor-pointer list-none border border-alsafir-gold/70 px-3 py-2 text-xs uppercase tracking-[0.16em] text-alsafir-sand marker:hidden">Menú</summary>
-      <nav aria-label="Navegación móvil" class="absolute right-0 top-[calc(100%+0.75rem)] z-30 w-[min(19rem,calc(100vw-2.5rem))] border border-alsafir-gold/50 bg-alsafir-coffee p-3 shadow-2xl">
+      <summary class="cursor-pointer list-none border border-alsafir-gold/70 px-3 py-2 text-xs uppercase tracking-[0.16em] text-alsafir-sand marker:hidden">{menuLabel}</summary>
+      <nav aria-label={locale === "en" ? "Mobile navigation" : locale === "fr" ? "Navigation mobile" : "Navegación móvil"} class="absolute right-0 top-[calc(100%+0.75rem)] z-30 w-[min(19rem,calc(100vw-2.5rem))] border border-alsafir-gold/50 bg-alsafir-coffee p-3 shadow-2xl">
         <ul class="grid gap-1 text-sm text-alsafir-sand">
           {headerNavigation.map((item) => (
             <li>
-              <a href={sitePath(item.href)} class:list={["block border-l-2 border-transparent px-3 py-3 transition-colors hover:border-alsafir-gold hover:bg-alsafir-terracotta/30 hover:text-alsafir-ivory", isCurrent(item.href) && "border-alsafir-gold text-alsafir-ivory"]} aria-current={isCurrent(item.href) ? "page" : undefined}>
+              <a href={locale === "es" ? sitePath(item.href) : item.href} class:list={["block border-l-2 border-transparent px-3 py-3 transition-colors hover:border-alsafir-gold hover:bg-alsafir-terracotta/30 hover:text-alsafir-ivory", locale === "es" && isCurrent(item.href) && "border-alsafir-gold text-alsafir-ivory"]} aria-current={locale === "es" && isCurrent(item.href) ? "page" : undefined}>
                 {item.label}
               </a>
             </li>

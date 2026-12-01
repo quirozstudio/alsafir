@@ -5,6 +5,7 @@ import SiteFooter from "../components/SiteFooter.astro";
 import SiteHeader from "../components/SiteHeader.astro";
 import { absoluteUrl, publicSiteUrl } from "../data/seo";
 import { siteBase, sitePath } from "../data/urls";
+import type { SiteLocale } from "../data/locales";
 
 interface Props {
   title: string;
@@ -13,6 +14,7 @@ interface Props {
   image?: string;
   robots?: string;
   structuredData?: Record<string, unknown> | Record<string, unknown>[];
+  locale?: "es" | SiteLocale;
 }
 
 const {
@@ -22,6 +24,7 @@ const {
   image = "/media/photos/hero-tajin.webp",
   robots = publicSiteUrl ? "index,follow" : "noindex,nofollow",
   structuredData,
+  locale = "es",
 } = Astro.props;
 const documentTitle = homepage ? "Alsafir | Restaurante árabe en Pamplona desde 1995" : title;
 const canonicalPath = siteBase && Astro.url.pathname.startsWith(`${siteBase}/`) ? Astro.url.pathname.slice(siteBase.length) : Astro.url.pathname;
@@ -31,7 +34,7 @@ const structuredDataJson = structuredData ? JSON.stringify(structuredData) : und
 ---
 
 <!doctype html>
-<html lang="es">
+<html lang={locale}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
@@ -40,7 +43,7 @@ const structuredDataJson = structuredData ? JSON.stringify(structuredData) : und
     <meta property="og:title" content={documentTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
-    <meta property="og:locale" content="es_ES" />
+    <meta property="og:locale" content={locale === "fr" ? "fr_FR" : locale === "en" ? "en_GB" : "es_ES"} />
     <meta property="og:image" content={socialImage} />
     <link rel="icon" href={sitePath("/media/logotipo.jpg")} type="image/jpeg" />
     {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
@@ -50,10 +53,10 @@ const structuredDataJson = structuredData ? JSON.stringify(structuredData) : und
   <body>
     <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-alsafir-gold focus:px-4 focus:py-3 focus:text-alsafir-coffee">Saltar al contenido</a>
     {homepage && <IntroSequence />}
-    <SiteHeader homepage={homepage} />
+    <SiteHeader homepage={homepage} locale={locale} />
     <main id="main-content">
       <slot />
     </main>
-    <SiteFooter />
+    <SiteFooter locale={locale} />
   </body>
 </html>

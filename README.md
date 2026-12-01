@@ -16,7 +16,7 @@ La portada usa una fotografía gastronómica propia seleccionada para reconstrui
 
 ## Rutas implementadas
 
-`/`, `/carta/`, `/nuestra-historia/`, `/restaurante/`, `/reconocimientos/`, `/celebraciones/`, `/reservas/`, `/contacto/`, `/aviso-legal/`, `/privacidad/`, `/cookies/` y `404`.
+`/`, `/carta/`, `/nuestra-historia/`, `/restaurante/`, `/reconocimientos/`, `/celebraciones/`, `/reservas/`, `/contacto/`, `/aviso-legal/`, `/privacidad/`, `/cookies/`, además de las versiones equivalentes en `/en/` y `/fr/`.
 
 ## Estado SEO
 
@@ -24,4 +24,4 @@ En local se sirven `robots.txt` y `sitemap.xml` en modo no indexable. El desplie
 
 ## Datos pendientes de cliente
 
-El teléfono general `948 244 584` y el canal de reservas por WhatsApp `680 604 263` están confirmados para esta versión. El código postal aparece con valores distintos en fuentes públicas y el correo antiguo no se ha podido validar como canal actual; ambos permanecen sin publicar. También queda pendiente completar la titularidad jurídica, NIF, domicilio legal y contacto para una versión legal definitiva. Las versiones completas en inglés y francés todavía requieren traducción y revisión de la carta, por lo que no se anuncia un selector de idioma incompleto.
+El teléfono general `948 244 584` y el canal de reservas por WhatsApp `680 604 263` están confirmados para esta versión. El código postal aparece con valores distintos en fuentes públicas y el correo antiguo no se ha podido validar como canal actual; ambos permanecen sin publicar. También queda pendiente completar la titularidad jurídica, NIF, domicilio legal y contacto para una versión legal definitiva. Las versiones en inglés y francés incluyen navegación, páginas editoriales, reservas, contacto, celebraciones, legales y carta con categorías, platos principales, descripciones visibles y alérgenos traducidos; los nombres culturales o propios de algunos platos se conservan cuando es lo más claro para el cliente.

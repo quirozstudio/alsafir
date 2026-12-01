@@ -1,7 +1,10 @@
 import type { APIRoute } from "astro";
 import { absoluteUrl, publicSiteUrl } from "../data/seo";
 
-const routes = ["/", "/carta/", "/nuestra-historia/", "/restaurante/", "/reconocimientos/", "/celebraciones/", "/reservas/", "/contacto/", "/aviso-legal/", "/privacidad/", "/cookies/"];
+const spanishRoutes = ["/", "/carta/", "/nuestra-historia/", "/restaurante/", "/reconocimientos/", "/celebraciones/", "/reservas/", "/contacto/", "/aviso-legal/", "/privacidad/", "/cookies/"];
+const localizedPages = ["", "menu", "story", "restaurant", "recognition", "celebrations", "reservations", "contact", "legal", "privacy", "cookies"];
+const localizedRoutes = ["en", "fr"].flatMap((locale) => localizedPages.map((page) => `/${locale}/${page ? `${page}/` : ""}`));
+const routes = [...spanishRoutes, ...localizedRoutes];
 
 export const GET: APIRoute = () => {
   if (!publicSiteUrl) {
