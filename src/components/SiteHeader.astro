@@ -14,7 +14,7 @@ const { homepage = false, locale = "es" } = Astro.props;
 const currentPath = Astro.url.pathname;
 const isCurrent = (path: string) => currentPath === sitePath(path) || currentPath === sitePath(path).replace(/\/$/, "");
 const translatedNavigation: { label: string; href: string; page: string }[] = locale === "es" ? navigation.map((item) => ({ label: item.label, href: item.href, page: item.href === "/" ? "home" : item.href.replace(/^\//, "").replace(/\/$/, "") })) : localizedNavigation[locale].map(([label, page]) => ({ label, href: localizedPath(locale, page as LocalePage), page }));
-const headerNavigation = homepage ? translatedNavigation.filter((item) => ["/", "home", "carta", "story", "contact", "nuestra-historia"].includes(item.href ?? item.page)) : translatedNavigation;
+const headerNavigation = translatedNavigation;
 const languageLinks = locale === "es" ? [{ label: "EN", href: localizedPath("en") }, { label: "FR", href: localizedPath("fr") }] : [{ label: "ES", href: sitePath("/") }, { label: locale === "en" ? "FR" : "EN", href: localizedPath(locale === "en" ? "fr" : "en") }];
 const brandDescriptor = locale === "en" ? "Arabic · Since 1995" : locale === "fr" ? "Arabe · Depuis 1995" : "Árabe · Desde 1995";
 const menuLabel = locale === "en" || locale === "fr" ? "Menu" : "Menú";
