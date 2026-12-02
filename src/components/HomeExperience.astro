@@ -81,10 +81,13 @@ const openingSchedule = site.hours.week.map((entry) => entry.hours);
     <div class="reference-shell reference-welcome__inner">
       <div>
         <p class="reference-kicker reference-kicker--gold">{copy.openingEyebrow} <span aria-hidden="true"></span></p>
-        <h2 id="opening-status-title" data-opening-status>{copy.openingClosed}</h2>
+        <h2 id="opening-status-title" class="reference-opening-status"><span class="reference-opening-indicator" data-opening-indicator aria-hidden="true"></span><span data-opening-status>{copy.openingClosed}</span></h2>
         <p class="reference-welcome__message">{copy.openingWelcome}</p>
       </div>
-      <a class="reference-button reference-button--gold" href={mapHref} target="_blank" rel="noreferrer"><ReferenceIcon name="arrow" /> {copy.mapCta}</a>
+      <div class="reference-welcome__actions">
+        <a class="reference-button reference-button--gold" href={mapHref} target="_blank" rel="noreferrer"><ReferenceIcon name="arrow" /> {copy.mapCta}</a>
+        <a class="reference-button reference-button--outline" href={reservationHref}><ReferenceIcon name="calendar" /> {copy.reserveCta}</a>
+      </div>
     </div>
   </section>
 
@@ -193,6 +196,7 @@ const openingSchedule = site.hours.week.map((entry) => entry.hours);
 
 <script define:vars={{ openingSchedule, openingOpen: copy.openingOpen, openingClosed: copy.openingClosed }}>
   const openingStatus = document.querySelector("[data-opening-status]");
+  const openingIndicator = document.querySelector("[data-opening-indicator]");
   const weekdayIndexes = { Mon: 0, Tue: 1, Wed: 2, Thu: 3, Fri: 4, Sat: 5, Sun: 6 };
 
   const toMinutes = (value) => {
@@ -219,7 +223,10 @@ const openingSchedule = site.hours.week.map((entry) => entry.hours);
   };
 
   const updateOpeningStatus = () => {
-    if (openingStatus) openingStatus.textContent = isOpenNow() ? openingOpen : openingClosed;
+    const open = isOpenNow();
+    if (openingStatus) openingStatus.textContent = open ? openingOpen : openingClosed;
+    openingIndicator?.classList.toggle("is-open", open);
+    openingIndicator?.classList.toggle("is-closed", !open);
   };
 
   updateOpeningStatus();
