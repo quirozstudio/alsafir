@@ -3,11 +3,10 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import InnerHero from "./InnerHero.astro";
 import LegalDocument from "./LegalDocument.astro";
 import HomeExperience from "./HomeExperience.astro";
-import LocalizedMenuSection from "./LocalizedMenuSection.astro";
+import MenuCatalog from "./MenuCatalog.astro";
 import { homeGallery, homeSpecialties } from "../data/home";
 import { restaurantGallery } from "../data/restaurant";
-import { menuGroups, menuSections, menuSources, type MenuSection, type MenuSource } from "../data/menu";
-import { localeCopy, localizedAllergens, localizedGalleryAlts, localizedGalleryLabels, localizedPath, localizedRestaurantAlts, localizedSpecialtyAlts, localizedSpecialtyNames, localizedWeekdays, menuGrillCopy, menuGroupLabels, type LocalePage, type SiteLocale } from "../data/locales";
+import { localeCopy, localizedGalleryAlts, localizedGalleryLabels, localizedPath, localizedRestaurantAlts, localizedSpecialtyAlts, localizedSpecialtyNames, localizedWeekdays, menuVariantCopy, type LocalePage, type SiteLocale } from "../data/locales";
 import { legalDocuments, type LegalPage } from "../data/legal";
 import { site, whatsappUrl } from "../data/site";
 import { sitePath } from "../data/urls";
@@ -16,24 +15,16 @@ import { breadcrumbSchema, menuSchema, restaurantSchema } from "../data/structur
 interface Props { locale: SiteLocale; page: LocalePage; }
 const { locale, page } = Astro.props;
 const text = localeCopy[locale];
-const copy = text[page] as Record<string, string>;
+const isMenuPage = ["menu", "menuInterior", "menuExterior", "menuDesserts"].includes(page);
+const menuVariant = page === "menuInterior" ? "interior" : page === "menuExterior" ? "exterior" : page === "menuDesserts" ? "desserts" : "overview";
+const copyPage = (isMenuPage ? "menu" : page) as Exclude<LocalePage, "menuInterior" | "menuExterior" | "menuDesserts">;
+const copy = text[copyPage] as Record<string, string>;
+const menuCopy = menuVariantCopy[locale][menuVariant as "overview" | "interior" | "exterior" | "desserts"];
 const legalPage = ["legal", "privacy", "cookies"].includes(page) ? page as LegalPage : undefined;
 const legalDocument = legalPage ? legalDocuments[locale][legalPage] : undefined;
 const path = (target: LocalePage) => localizedPath(locale, target);
-const sectionById = new Map(menuSections.map((section) => [section.id, section] as const));
-const groupedSections = (source: MenuSource) => menuGroups[source].map((group) => ({
-  ...group,
-  sections: group.sectionIds.flatMap((id) => {
-    const section = sectionById.get(id);
-    return section ? [section] : [];
-  }) as MenuSection[],
-}));
-const groupedInterior = groupedSections("interior");
-const groupedExterior = groupedSections("exterior");
-const groupedDesserts = groupedSections("postres");
-const grillCopy = menuGrillCopy[locale];
-const pageTitle = legalDocument?.title ?? copy.title;
-const pageDescription = legalDocument?.description ?? copy.description ?? copy.heroIntro ?? copy.intro ?? "Alsafir, traditional Arabic cuisine in Pamplona since 1995.";
+const pageTitle = legalDocument?.title ?? (isMenuPage ? menuCopy.title : copy.title);
+const pageDescription = legalDocument?.description ?? (isMenuPage ? menuCopy.intro : copy.description ?? copy.heroIntro ?? copy.intro ?? "Alsafir, traditional Arabic cuisine in Pamplona since 1995.");
 const mapUrl = "https://www.google.com/maps/search/?api=1&query=Calle+Castillo+de+Maya+39+Pamplona";
 const localeDays = localizedWeekdays[locale];
 const translatedHours = site.hours.week.map((entry, index) => ({ day: localeDays[index], hours: entry.hours }));
@@ -70,29 +61,14 @@ const homeCopy = {
   closingLead: copy.closingLead,
   closingEmphasis: copy.closingEmphasis,
 };
-const breadcrumb = page === "home" ? undefined : breadcrumbSchema([{ name: locale === "en" ? "Home" : "Accueil", path: localizedPath(locale) }, { name: copy.eyebrow ?? copy.heading ?? copy.title, path: localizedPath(locale, page) }]);
-const structuredData = page === "home" ? restaurantSchema() : page === "menu" ? [breadcrumbSchema([{ name: locale === "en" ? "Home" : "Accueil", path: localizedPath(locale) }, { name: copy.eyebrow, path: localizedPath(locale, "menu") }]), menuSchema(locale)] : breadcrumb;
+const breadcrumb = page === "home" ? undefined : breadcrumbSchema([{ name: locale === "en" ? "Home" : "Accueil", path: localizedPath(locale) }, { name: isMenuPage ? menuCopy.eyebrow : copy.eyebrow ?? copy.heading ?? copy.title, path: localizedPath(locale, page) }]);
+const structuredData = page === "home" ? restaurantSchema() : isMenuPage ? [breadcrumb as Record<string, unknown>, menuSchema(locale, menuVariant === "overview" ? undefined : menuVariant === "desserts" ? "postres" : menuVariant)] : breadcrumb;
 ---
 
-<BaseLayout title={pageTitle} description={pageDescription} image={page === "menu" ? "/media/photos/hummus.webp" : "/media/photos/fachada-dia.webp"} locale={locale} homepage={page === "home"} structuredData={structuredData}>
+<BaseLayout title={pageTitle} description={pageDescription} image={isMenuPage ? "/media/photos/hummus.webp" : "/media/photos/fachada-dia.webp"} locale={locale} homepage={page === "home"} structuredData={structuredData}>
   {page === "home" && <HomeExperience copy={homeCopy} specialties={localizedSpecialties} gallery={localizedGallery} historyImageAlt={locale === "en" ? "Alsafir dining room with lamps and recognition" : "Salle d'Alsafir avec lampes et distinctions"} menuHref={path("menu")} reservationHref={path("reservations")} introHref={`${path("home")}?intro=play`} restaurantHref={path("restaurant")} historyHref={path("story")} />}
 
-  {page === "menu" && <>
-    <InnerHero eyebrow={copy.eyebrow} title={copy.heroTitle} intro={copy.heroIntro} image="/media/photos/hummus.webp" alt={locale === "en" ? "Hummus served at Alsafir" : "Houmous servi chez Alsafir"} />
-    <section class="page-section" aria-labelledby="localized-menu-title">
-      <div class="content-width">
-        <div class="page-section__heading"><p class="eyebrow eyebrow--light">{copy.sectionEyebrow}</p><h2 id="localized-menu-title">{copy.sectionTitle}</h2><p>{copy.sectionText}</p></div>
-        <nav class="source-tabs" aria-label={locale === "en" ? "Menu types" : "Types de carte"}><a href="#menu-interior">{copy.interior}</a><a href="#menu-exterior">{copy.exterior}</a><a href="#menu-desserts">{copy.desserts}</a></nav>
-        <aside class="menu-grill-callout" aria-labelledby="localized-menu-grill-title"><div><p class="eyebrow eyebrow--light">{grillCopy.eyebrow}</p><h2 id="localized-menu-grill-title">{grillCopy.title}</h2><p>{grillCopy.text}</p></div><nav aria-label={locale === "en" ? "Grilled specialties" : "Spécialités à la braise"}><a href="#menu-section-brasa">{grillCopy.interiorCta}</a><a href="#menu-section-brochetas-exterior">{grillCopy.exteriorCta}</a></nav></aside>
-        <aside class="menu-note"><strong>{copy.allergens}</strong><span>{copy.allergensText}</span></aside>
-        <details class="allergen-legend"><summary>{copy.legend}</summary><ul>{Object.entries(localizedAllergens[locale]).map(([id, label]) => <li class={`menu-allergen menu-allergen--${id}`}><span aria-hidden="true">{id.slice(0, 3)}</span><span>{label}</span></li>)}</ul></details>
-        <section class="menu-source" id="menu-interior"><header><h2>{copy.interior}</h2><small>{menuSources.interior.pages} pages</small></header>{groupedInterior.map((group) => <section class:list={["menu-group", group.id === "grill" && "menu-group--feature"]} aria-labelledby={`menu-group-${group.id}-title`}><header class="menu-group__header">{group.id === "grill" && <p class="eyebrow eyebrow--light">{grillCopy.eyebrow}</p>}<h3 id={`menu-group-${group.id}-title`}>{menuGroupLabels[locale][group.id]}</h3></header>{group.sections.map((section) => <LocalizedMenuSection section={section} locale={locale} open={section.id === "brasa"} featured={group.id === "grill"} />)}</section>)}</section>
-        <section class="menu-source" id="menu-exterior"><header><h2>{copy.exterior}</h2><small>{menuSources.exterior.pages} pages</small></header>{groupedExterior.map((group) => <section class:list={["menu-group", group.id === "outdoor-grill" && "menu-group--feature"]} aria-labelledby={`menu-group-${group.id}-title`}><header class="menu-group__header">{group.id === "outdoor-grill" && <p class="eyebrow eyebrow--light">{grillCopy.eyebrow}</p>}<h3 id={`menu-group-${group.id}-title`}>{menuGroupLabels[locale][group.id]}</h3></header>{group.sections.map((section) => <LocalizedMenuSection section={section} locale={locale} open={group.id === "outdoor-grill"} featured={group.id === "outdoor-grill"} />)}</section>)}</section>
-        <section class="menu-source" id="menu-desserts"><header><h2>{copy.desserts}</h2><small>{menuSources.postres.pages} pages</small></header>{groupedDesserts.map((group) => <section class="menu-group" aria-labelledby={`menu-group-${group.id}-title`}><header class="menu-group__header"><h3 id={`menu-group-${group.id}-title`}>{menuGroupLabels[locale][group.id]}</h3></header>{group.sections.map((section) => <LocalizedMenuSection section={section} locale={locale} />)}</section>)}</section>
-        <section class="tea-feature" aria-labelledby="localized-tea-title"><div class="tea-feature__copy"><p class="eyebrow eyebrow--light">{copy.teaEyebrow}</p><h2 id="localized-tea-title">{copy.teaTitle}</h2><p>{copy.teaText}</p></div><figure class="tea-feature__media"><video controls playsinline preload="metadata" poster={sitePath("/media/alsafir-tea-poster.jpg")} aria-describedby="localized-tea-caption"><source src={sitePath("/media/alsafir-tea-web.mp4")} type="video/mp4" /></video><figcaption id="localized-tea-caption">{copy.teaCaption}</figcaption></figure></section>
-      </div>
-    </section>
-  </>}
+  {isMenuPage && <><InnerHero eyebrow={menuCopy.eyebrow} title={menuCopy.title} intro={menuCopy.intro} image={menuVariant === "desserts" ? "/media/photos/pastel-datiles.webp" : "/media/photos/hummus.webp"} alt={locale === "en" ? "Hummus served at Alsafir" : "Houmous servi chez Alsafir"} /><MenuCatalog locale={locale} variant={menuVariant} /></>}
 
   {page === "story" && <><InnerHero eyebrow={copy.eyebrow} title={copy.heroTitle} intro={copy.heroIntro} image="/media/photos/patrimonio.webp" alt={locale === "en" ? "Details from Alsafir's story" : "Détails liés à l'histoire d'Alsafir"} /><section class="page-section" aria-labelledby="localized-story-title"><div class="content-width editorial-grid"><div class="editorial-copy"><p class="eyebrow eyebrow--light">{copy.firstEyebrow}</p><h2 id="localized-story-title">{copy.firstTitle}</h2><p>{copy.firstText}</p></div><figure class="editorial-image"><img src={sitePath("/media/photos/patrimonio.webp")} alt={locale === "en" ? "A detail connected with Alsafir's history" : "Un détail lié à l'histoire d'Alsafir"} width="1400" height="1100" loading="lazy" /></figure></div></section><section class="page-section page-section--dark"><div class="content-width editorial-copy"><p class="eyebrow">{copy.secondEyebrow}</p><h2>{copy.secondTitle}</h2><p>{copy.secondText}</p><a class="button button--outline-light" href={path("menu")}>{copy.cta}</a></div></section></>}
 

@@ -1,4 +1,4 @@
-import { menuSections } from "./menu";
+import { menuSections, type MenuSource } from "./menu";
 import { localizedMenuItems, localizedSectionTitles, type SiteLocale } from "./locales";
 import { absoluteUrl, publicSiteUrl } from "./seo";
 import { site } from "./site";
@@ -38,12 +38,12 @@ export const breadcrumbSchema = (items: Array<{ name: string; path: string }>) =
   })),
 });
 
-export const menuSchema = (locale: "es" | SiteLocale = "es") => ({
+export const menuSchema = (locale: "es" | SiteLocale = "es", source?: MenuSource) => ({
   "@context": "https://schema.org",
   "@type": "Menu",
   name: locale === "en" ? "Alsafir menu" : locale === "fr" ? "Carte d'Alsafir" : "Carta de Alsafir",
   inLanguage: locale,
-  hasMenuSection: menuSections.map((section) => ({
+  hasMenuSection: menuSections.filter((section) => !source || section.source === source).map((section) => ({
     "@type": "MenuSection",
     name: locale === "es" ? section.title : localizedSectionTitles[locale][section.id as keyof typeof localizedSectionTitles[SiteLocale]] ?? section.title,
     hasMenuItem: section.items.map((item) => ({

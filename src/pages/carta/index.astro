@@ -1,96 +1,13 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import Breadcrumbs from "../../components/Breadcrumbs.astro";
 import InnerHero from "../../components/InnerHero.astro";
-import MenuSection from "../../components/MenuSection.astro";
-import { allergenCatalog, menuGroups, menuSections, menuSources, type MenuSection as MenuSectionData, type MenuSource } from "../../data/menu";
-import { menuGrillCopy, menuGroupLabels } from "../../data/locales";
+import MenuCatalog from "../../components/MenuCatalog.astro";
+import { menuVariantCopy } from "../../data/locales";
+import { breadcrumbSchema } from "../../data/structured";
 import { pageMeta } from "../../data/seo";
-import { breadcrumbSchema, menuSchema } from "../../data/structured";
-import { sitePath } from "../../data/urls";
-
-const sectionById = new Map(menuSections.map((section) => [section.id, section] as const));
-const groupedSections = (source: MenuSource) => menuGroups[source].map((group) => ({
-  ...group,
-  sections: group.sectionIds.flatMap((id) => {
-    const section = sectionById.get(id);
-    return section ? [section] : [];
-  }) as MenuSectionData[],
-}));
-const groupedInterior = groupedSections("interior");
-const groupedExterior = groupedSections("exterior");
-const groupedDesserts = groupedSections("postres");
-const grillCopy = menuGrillCopy.es;
 ---
 
-<BaseLayout title={pageMeta.menu.title} description={pageMeta.menu.description} image={pageMeta.menu.image} structuredData={[menuSchema(), breadcrumbSchema([{ name: "Inicio", path: "/" }, { name: "La carta", path: "/carta/" }])]}>
-  <Breadcrumbs items={[{ name: "Inicio", href: "/" }, { name: "La carta" }]} />
-  <InnerHero eyebrow="La carta" title="Tres cartas, una misma cocina." intro="Consulta la propuesta de sala, la carta exterior y los postres de Alsafir desde el móvil o el ordenador." image="/media/photos/hummus.webp" alt="Hummus con tomate y aceituna servido en Alsafir" variant="menu" />
-
-  <section class="page-section" aria-labelledby="menu-title">
-    <div class="content-width">
-      <div class="page-section__heading">
-        <p class="eyebrow eyebrow--light">Carta digital</p>
-        <h2 id="menu-title">Elige cómo quieres sentarte a la mesa.</h2>
-        <p>La información se mantiene separada por origen para respetar las diferencias entre carta interior, exterior y postres. Los precios corresponden a las cartas actuales confirmadas por el restaurante.</p>
-      </div>
-      <nav class="source-tabs" aria-label="Tipos de carta">
-        <a href="#carta-interior">Carta interior</a>
-        <a href="#carta-exterior">Carta exterior</a>
-        <a href="#carta-postres">Postres y café</a>
-      </nav>
-      <aside class="menu-grill-callout" aria-labelledby="menu-grill-title">
-        <div>
-          <p class="eyebrow eyebrow--light">{grillCopy.eyebrow}</p>
-          <h2 id="menu-grill-title">{grillCopy.title}</h2>
-          <p>{grillCopy.text}</p>
-        </div>
-        <nav aria-label="Especialidades a la brasa">
-          <a href="#menu-section-brasa">{grillCopy.interiorCta}</a>
-          <a href="#menu-section-brochetas-exterior">{grillCopy.exteriorCta}</a>
-        </nav>
-      </aside>
-      <aside class="menu-note"><strong>Alérgenos</strong><span>Los iconos de cada plato reproducen la información de las cartas originales. Consulta la leyenda para ver el nombre completo de cada alérgeno.</span></aside>
-      <details class="allergen-legend">
-        <summary>Ver leyenda de alérgenos</summary>
-        <ul>
-          {allergenCatalog.map((allergen) => (
-            <li class={`menu-allergen menu-allergen--${allergen.id}`}>
-              <span aria-hidden="true">{allergen.short}</span>
-              <span>{allergen.label}</span>
-            </li>
-          ))}
-        </ul>
-      </details>
-
-      <section class="menu-source" id="carta-interior" aria-labelledby="carta-interior-title">
-        <header><h2 id="carta-interior-title">Carta interior</h2><small>{menuSources.interior.note} · {menuSources.interior.pages} páginas</small></header>
-        {groupedInterior.map((group) => <section class:list={["menu-group", group.id === "grill" && "menu-group--feature"]} aria-labelledby={`menu-group-${group.id}-title`}><header class="menu-group__header"><p class="eyebrow eyebrow--light">{group.id === "grill" ? "Especialidad" : "Apartado"}</p><h3 id={`menu-group-${group.id}-title`}>{menuGroupLabels.es[group.id]}</h3></header>{group.sections.map((section) => <MenuSection section={section} open={section.id === "brasa"} featured={group.id === "grill"} />)}</section>)}
-      </section>
-      <section class="menu-source" id="carta-exterior" aria-labelledby="carta-exterior-title">
-        <header><h2 id="carta-exterior-title">Carta exterior</h2><small>{menuSources.exterior.note} · {menuSources.exterior.pages} páginas</small></header>
-        {groupedExterior.map((group) => <section class:list={["menu-group", group.id === "outdoor-grill" && "menu-group--feature"]} aria-labelledby={`menu-group-${group.id}-title`}><header class="menu-group__header"><p class="eyebrow eyebrow--light">{group.id === "outdoor-grill" ? "Especialidad" : "Apartado"}</p><h3 id={`menu-group-${group.id}-title`}>{menuGroupLabels.es[group.id]}</h3></header>{group.sections.map((section) => <MenuSection section={section} open={group.id === "outdoor-grill"} featured={group.id === "outdoor-grill"} />)}</section>)}
-      </section>
-      <section class="menu-source" id="carta-postres" aria-labelledby="carta-postres-title">
-        <header><h2 id="carta-postres-title">Postres y café</h2><small>{menuSources.postres.note} · {menuSources.postres.pages} páginas</small></header>
-        {groupedDesserts.map((group) => <section class="menu-group" aria-labelledby={`menu-group-${group.id}-title`}><header class="menu-group__header"><p class="eyebrow eyebrow--light">Apartado</p><h3 id={`menu-group-${group.id}-title`}>{menuGroupLabels.es[group.id]}</h3></header>{group.sections.map((section) => <MenuSection section={section} />)}</section>)}
-      </section>
-
-      <section class="tea-feature" aria-labelledby="tea-feature-title">
-        <div class="tea-feature__copy">
-          <p class="eyebrow eyebrow--light">Ritual del té</p>
-          <h2 id="tea-feature-title">Un final servido con calma.</h2>
-          <p>Después de la mesa, el té mantiene vivo el aroma de la conversación. Descubre este gesto de la casa antes de elegir tu postre.</p>
-        </div>
-        <figure class="tea-feature__media">
-          <video controls playsinline preload="metadata" poster={sitePath("/media/alsafir-tea-poster.jpg")} aria-describedby="tea-feature-caption">
-            <source src={sitePath("/media/alsafir-tea-web.mp4")} type="video/mp4" />
-            Tu navegador no puede reproducir este vídeo.
-          </video>
-          <figcaption id="tea-feature-caption">El ritual del té en Alsafir.</figcaption>
-        </figure>
-      </section>
-
-    </div>
-  </section>
+<BaseLayout title={pageMeta.menu.title} description={pageMeta.menu.description} image={pageMeta.menu.image} structuredData={breadcrumbSchema([{ name: "Inicio", path: "/" }, { name: "La carta", path: "/carta/" }])}>
+  <InnerHero eyebrow={menuVariantCopy.es.overview.eyebrow} title={menuVariantCopy.es.overview.title} intro={menuVariantCopy.es.overview.intro} image="/media/photos/hummus.webp" alt="Hummus con tomate y aceituna servido en Alsafir" variant="menu" />
+  <MenuCatalog locale="es" variant="overview" />
 </BaseLayout>

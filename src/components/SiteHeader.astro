@@ -1,6 +1,6 @@
 ---
 import { navigation } from "../data/navigation";
-import { sitePath } from "../data/urls";
+import { siteBase, sitePath } from "../data/urls";
 import ReferenceIcon from "./ReferenceIcon.astro";
 import { localeMeta, localizedNavigation, localizedPath, type LocalePage, type SiteLocale } from "../data/locales";
 
@@ -15,7 +15,11 @@ const currentPath = Astro.url.pathname;
 const isCurrent = (path: string) => currentPath === sitePath(path) || currentPath === sitePath(path).replace(/\/$/, "");
 const translatedNavigation: { label: string; href: string; page: string }[] = locale === "es" ? navigation.map((item) => ({ label: item.label, href: item.href, page: item.href === "/" ? "home" : item.href.replace(/^\//, "").replace(/\/$/, "") })) : localizedNavigation[locale].map(([label, page]) => ({ label, href: localizedPath(locale, page as LocalePage), page }));
 const headerNavigation = translatedNavigation;
-const languageLinks = locale === "es" ? [{ label: "EN", href: localizedPath("en") }, { label: "FR", href: localizedPath("fr") }] : [{ label: "ES", href: sitePath("/") }, { label: locale === "en" ? "FR" : "EN", href: localizedPath(locale === "en" ? "fr" : "en") }];
+const normalizedCurrentPath = siteBase && currentPath.startsWith(`${siteBase}/`) ? currentPath.slice(siteBase.length) : currentPath;
+const pageBySpanishPath: Record<string, LocalePage> = { "/": "home", "/carta/": "menu", "/carta/interior/": "menuInterior", "/carta/exterior/": "menuExterior", "/carta/postres/": "menuDesserts", "/nuestra-historia/": "story", "/restaurante/": "restaurant", "/reconocimientos/": "recognition", "/celebraciones/": "celebrations", "/reservas/": "reservations", "/contacto/": "contact", "/aviso-legal/": "legal", "/privacidad/": "privacy", "/cookies/": "cookies" };
+const localizedPathToPage: Record<string, LocalePage> = { "/": "home", "/menu/": "menu", "/menu/interior/": "menuInterior", "/menu/exterior/": "menuExterior", "/menu/desserts/": "menuDesserts", "/story/": "story", "/restaurant/": "restaurant", "/recognition/": "recognition", "/celebrations/": "celebrations", "/reservations/": "reservations", "/contact/": "contact", "/legal/": "legal", "/privacy/": "privacy", "/cookies/": "cookies" };
+const currentPage = locale === "es" ? pageBySpanishPath[normalizedCurrentPath] ?? "home" : localizedPathToPage[normalizedCurrentPath.replace(/^\/[^/]+/, "") || "/"] ?? "home";
+const languageLinks = locale === "es" ? [{ label: "EN", href: localizedPath("en", currentPage) }, { label: "FR", href: localizedPath("fr", currentPage) }] : [{ label: "ES", href: sitePath(pageBySpanishPath[currentPage] ? Object.entries(pageBySpanishPath).find(([, page]) => page === currentPage)?.[0] ?? "/" : "/") }, { label: locale === "en" ? "FR" : "EN", href: localizedPath(locale === "en" ? "fr" : "en", currentPage) }];
 const brandDescriptor = locale === "en" ? "Arabic · Since 1995" : locale === "fr" ? "Arabe · Depuis 1995" : "Árabe · Desde 1995";
 const menuLabel = locale === "en" || locale === "fr" ? "Menu" : "Menú";
 const restaurantLabel = locale === "en" ? "Restaurant" : locale === "fr" ? "Restaurant" : "Restaurante";

@@ -35,14 +35,16 @@ const structuredDataJson = structuredData ? JSON.stringify(structuredData) : und
 const normalizedPath = canonicalPath === "/" ? "/" : `${canonicalPath.replace(/\/$/, "")}/`;
 const spanishPages: Record<string, LocalePage> = {
   "/": "home", "/carta/": "menu", "/nuestra-historia/": "story", "/restaurante/": "restaurant",
+  "/carta/interior/": "menuInterior", "/carta/exterior/": "menuExterior", "/carta/postres/": "menuDesserts",
   "/reconocimientos/": "recognition", "/celebraciones/": "celebrations", "/reservas/": "reservations",
   "/contacto/": "contact", "/aviso-legal/": "legal", "/privacidad/": "privacy", "/cookies/": "cookies",
 };
 const localizedSegments: Record<string, LocalePage> = {
-  "": "home", menu: "menu", story: "story", restaurant: "restaurant", recognition: "recognition",
+  "": "home", menu: "menu", "menu/interior": "menuInterior", "menu/exterior": "menuExterior", "menu/desserts": "menuDesserts", story: "story", restaurant: "restaurant", recognition: "recognition",
   celebrations: "celebrations", reservations: "reservations", contact: "contact", legal: "legal", privacy: "privacy", cookies: "cookies",
 };
-const pageForAlternates = locale === "es" ? spanishPages[normalizedPath] : localizedSegments[normalizedPath.split("/")[2] ?? ""];
+const localizedKey = normalizedPath.split("/").slice(2).filter(Boolean).join("/");
+const pageForAlternates = locale === "es" ? spanishPages[normalizedPath] : localizedSegments[localizedKey];
 const spanishPath = pageForAlternates ? Object.entries(spanishPages).find(([, page]) => page === pageForAlternates)?.[0] ?? "/" : undefined;
 ---
 

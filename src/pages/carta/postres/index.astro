@@ -1,0 +1,13 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import InnerHero from "../../../components/InnerHero.astro";
+import MenuCatalog from "../../../components/MenuCatalog.astro";
+import { menuVariantCopy } from "../../../data/locales";
+import { breadcrumbSchema, menuSchema } from "../../../data/structured";
+import { pageMeta } from "../../../data/seo";
+---
+
+<BaseLayout title={`Postres y café | ${pageMeta.menu.title}`} description={menuVariantCopy.es.desserts.intro} image="/media/photos/pastel-datiles.webp" structuredData={[menuSchema("es", "postres"), breadcrumbSchema([{ name: "Inicio", path: "/" }, { name: "La carta", path: "/carta/" }, { name: "Postres y café", path: "/carta/postres/" }])]}>
+  <InnerHero eyebrow={menuVariantCopy.es.desserts.eyebrow} title={menuVariantCopy.es.desserts.title} intro={menuVariantCopy.es.desserts.intro} image="/media/photos/pastel-datiles.webp" alt="Pastel de dátiles servido en Alsafir" variant="menu" />
+  <MenuCatalog locale="es" variant="desserts" />
+</BaseLayout>

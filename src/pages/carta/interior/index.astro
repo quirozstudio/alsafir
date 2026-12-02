@@ -1,0 +1,13 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import InnerHero from "../../../components/InnerHero.astro";
+import MenuCatalog from "../../../components/MenuCatalog.astro";
+import { menuVariantCopy } from "../../../data/locales";
+import { breadcrumbSchema, menuSchema } from "../../../data/structured";
+import { pageMeta } from "../../../data/seo";
+---
+
+<BaseLayout title={`Carta interior | ${pageMeta.menu.title}`} description={menuVariantCopy.es.interior.intro} image={pageMeta.menu.image} structuredData={[menuSchema("es", "interior"), breadcrumbSchema([{ name: "Inicio", path: "/" }, { name: "La carta", path: "/carta/" }, { name: "Carta interior", path: "/carta/interior/" }])]}>
+  <InnerHero eyebrow={menuVariantCopy.es.interior.eyebrow} title={menuVariantCopy.es.interior.title} intro={menuVariantCopy.es.interior.intro} image="/media/photos/hummus.webp" alt="Hummus con tomate y aceituna servido en Alsafir" variant="menu" />
+  <MenuCatalog locale="es" variant="interior" />
+</BaseLayout>

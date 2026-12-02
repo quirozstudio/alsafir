@@ -1,0 +1,91 @@
+---
+import LocalizedMenuSection from "./LocalizedMenuSection.astro";
+import MenuSection from "./MenuSection.astro";
+import { allergenCatalog, menuGroups, menuSections, menuSources, type MenuSection as MenuSectionData, type MenuSource } from "../data/menu";
+import { localizedAllergens, localizedPath, menuGrillCopy, menuGroupLabels, menuVariantCopy, type LocalePage, type SiteLocale } from "../data/locales";
+import { sitePath } from "../data/urls";
+
+type MenuLocale = "es" | SiteLocale;
+type MenuVariant = "overview" | "interior" | "exterior" | "desserts";
+
+interface Props {
+  locale: MenuLocale;
+  variant: MenuVariant;
+}
+
+const { locale, variant } = Astro.props;
+const copy = menuVariantCopy[locale][variant];
+const sourceLabels = {
+  es: { interior: "Carta interior", exterior: "Carta exterior", desserts: "Postres y café" },
+  en: { interior: "Dining room menu", exterior: "Outdoor menu", desserts: "Desserts and coffee" },
+  fr: { interior: "Carte de salle", exterior: "Carte extérieure", desserts: "Desserts et café" },
+}[locale];
+const sourceForVariant: Partial<Record<MenuVariant, MenuSource>> = { interior: "interior", exterior: "exterior", desserts: "postres" };
+const source = sourceForVariant[variant];
+const selectedSource = source ?? "interior";
+const pageForVariant: Record<MenuVariant, LocalePage> = { overview: "menu", interior: "menuInterior", exterior: "menuExterior", desserts: "menuDesserts" };
+const menuPath = (target: MenuVariant) => locale === "es"
+  ? sitePath(target === "overview" ? "/carta/" : `/carta/${target === "desserts" ? "postres" : target}/`)
+  : localizedPath(locale, pageForVariant[target]);
+const sectionById = new Map(menuSections.map((section) => [section.id, section] as const));
+const groupedSections = menuGroups[selectedSource].map((group) => ({
+      ...group,
+      sections: group.sectionIds.flatMap((id) => {
+        const section = sectionById.get(id);
+        return section ? [section] : [];
+      }) as MenuSectionData[],
+    }));
+const grillCopy = menuGrillCopy[locale];
+const menuAllergens = locale === "es" ? Object.fromEntries(allergenCatalog.map((allergen) => [allergen.id, allergen.label])) : localizedAllergens[locale];
+const teaCopy = {
+  es: { eyebrow: "RITUAL DEL TÉ", title: "Un final servido con calma.", text: "Después de la mesa, el té mantiene vivo el aroma de la conversación. Descubre este gesto de la casa antes de elegir tu postre.", caption: "El ritual del té en Alsafir." },
+  en: { eyebrow: "TEA RITUAL", title: "A calm ending to the table.", text: "After the meal, tea keeps the aroma of the conversation alive. Discover this house ritual before choosing dessert.", caption: "The tea ritual at Alsafir." },
+  fr: { eyebrow: "RITUEL DU THÉ", title: "Une fin de repas tout en douceur.", text: "Après la table, le thé prolonge l'arôme de la conversation. Découvrez ce rituel de la maison avant de choisir votre dessert.", caption: "Le rituel du thé chez Alsafir." },
+}[locale];
+
+---
+
+{variant === "overview" ? (
+  <section class="page-section" aria-labelledby="menu-choice-title">
+    <div class="content-width">
+      <div class="page-section__heading">
+        <p class="eyebrow eyebrow--light">{copy.eyebrow}</p>
+        <h2 id="menu-choice-title">{copy.title}</h2>
+        <p>{copy.intro}</p>
+      </div>
+      <div class="menu-choice-grid">
+        {(["interior", "exterior", "desserts"] as const).map((choice) => (
+          <article class:list={["menu-choice", choice === "interior" && "menu-choice--featured"]}>
+            <p class="eyebrow eyebrow--light">{sourceLabels[choice]}</p>
+            <h3>{menuVariantCopy[locale][choice].title}</h3>
+            <p>{menuVariantCopy[locale][choice].intro}</p>
+            <a class="reference-text-link" href={menuPath(choice)}>{locale === "es" ? "Consultar carta" : locale === "en" ? "Explore this menu" : "Découvrir la carte"} <span aria-hidden="true">↗</span></a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+) : (
+  <section class="page-section" aria-labelledby="menu-catalog-title">
+    <div class="content-width">
+      <div class="page-section__heading">
+        <p class="eyebrow eyebrow--light">{copy.eyebrow}</p>
+        <h2 id="menu-catalog-title">{copy.title}</h2>
+        <p>{copy.intro}</p>
+      </div>
+      <nav class="source-tabs" aria-label={locale === "en" ? "Menu types" : locale === "fr" ? "Types de carte" : "Tipos de carta"}>
+        <a href={menuPath("interior")} aria-current={variant === "interior" ? "page" : undefined}>{sourceLabels.interior}</a>
+        <a href={menuPath("exterior")} aria-current={variant === "exterior" ? "page" : undefined}>{sourceLabels.exterior}</a>
+        <a href={menuPath("desserts")} aria-current={variant === "desserts" ? "page" : undefined}>{sourceLabels.desserts}</a>
+      </nav>
+      {(variant === "interior" || variant === "exterior") && <aside class="menu-grill-callout" aria-labelledby="menu-grill-title"><div><p class="eyebrow eyebrow--light">{grillCopy.eyebrow}</p><h2 id="menu-grill-title">{grillCopy.title}</h2><p>{grillCopy.text}</p></div><nav aria-label={locale === "en" ? "Grilled specialties" : locale === "fr" ? "Spécialités à la braise" : "Especialidades a la brasa"}>{variant === "interior" ? <><a href="#menu-section-brasa">{grillCopy.interiorCta}</a><a href={`${menuPath("exterior")}#menu-section-brochetas-exterior`}>{grillCopy.exteriorCta}</a></> : <><a href="#menu-section-brochetas-exterior">{grillCopy.exteriorCta}</a><a href={`${menuPath("interior")}#menu-section-brasa`}>{grillCopy.interiorCta}</a></>}</nav></aside>}
+      <aside class="menu-note"><strong>{locale === "en" ? "Allergens" : locale === "fr" ? "Allergènes" : "Alérgenos"}</strong><span>{locale === "en" ? "The icons beside each dish reproduce the information shown on the original menus. Open the legend for the full names." : locale === "fr" ? "Les icônes de chaque plat reprennent les informations des cartes originales. Ouvrez la légende pour voir les noms complets." : "Los iconos de cada plato reproducen la información de las cartas originales. Consulta la leyenda para ver el nombre completo de cada alérgeno."}</span></aside>
+      <details class="allergen-legend"><summary>{locale === "en" ? "View allergen legend" : locale === "fr" ? "Voir la légende des allergènes" : "Ver leyenda de alérgenos"}</summary><ul>{Object.entries(menuAllergens).map(([id, label]) => <li class={`menu-allergen menu-allergen--${id}`}><span aria-hidden="true">{id.slice(0, 3)}</span><span>{label}</span></li>)}</ul></details>
+      <section class="menu-source" id={`menu-${source}`} aria-labelledby={`menu-${source}-title`}>
+        <header><h2 id={`menu-${selectedSource}-title`}>{sourceLabels[variant === "desserts" ? "desserts" : variant]}</h2><small>{menuSources[selectedSource].note} · {menuSources[selectedSource].pages} {locale === "fr" ? "pages" : "pages"}</small></header>
+        {groupedSections.map((group) => <section class:list={["menu-group", (group.id === "grill" || group.id === "outdoor-grill") && "menu-group--feature"]} aria-labelledby={`menu-group-${group.id}-title`}><header class="menu-group__header">{(group.id === "grill" || group.id === "outdoor-grill") && <p class="eyebrow eyebrow--light">{grillCopy.eyebrow}</p>}<h3 id={`menu-group-${group.id}-title`}>{menuGroupLabels[locale][group.id]}</h3></header>{group.sections.map((section) => locale === "es" ? <MenuSection section={section} open={section.id === "brasa" || group.id === "outdoor-grill"} featured={group.id === "grill" || group.id === "outdoor-grill"} /> : <LocalizedMenuSection section={section} locale={locale} open={section.id === "brasa" || group.id === "outdoor-grill"} featured={group.id === "grill" || group.id === "outdoor-grill"} />)}</section>)}
+      </section>
+      {variant === "desserts" && <section class="tea-feature" aria-labelledby="tea-feature-title"><div class="tea-feature__copy"><p class="eyebrow eyebrow--light">{teaCopy.eyebrow}</p><h2 id="tea-feature-title">{teaCopy.title}</h2><p>{teaCopy.text}</p></div><figure class="tea-feature__media"><video controls playsinline preload="metadata" poster={sitePath("/media/alsafir-tea-poster.jpg")} aria-describedby="tea-feature-caption"><source src={sitePath("/media/alsafir-tea-web.mp4")} type="video/mp4" /></video><figcaption id="tea-feature-caption">{teaCopy.caption}</figcaption></figure></section>}
+    </div>
+  </section>
+)}

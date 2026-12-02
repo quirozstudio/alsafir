@@ -1,14 +1,31 @@
 import { sitePath } from "./urls";
 
 export type SiteLocale = "en" | "fr";
-export type LocalePage = "home" | "menu" | "story" | "restaurant" | "recognition" | "celebrations" | "reservations" | "contact" | "legal" | "privacy" | "cookies";
+export type LocalePage = "home" | "menu" | "menuInterior" | "menuExterior" | "menuDesserts" | "story" | "restaurant" | "recognition" | "celebrations" | "reservations" | "contact" | "legal" | "privacy" | "cookies";
 
 export const localeMeta = {
   en: { language: "en", label: "English", short: "EN" },
   fr: { language: "fr", label: "Français", short: "FR" },
 } as const;
 
-export const localizedPath = (locale: SiteLocale, page: LocalePage = "home") => sitePath(page === "home" ? `/${locale}/` : `/${locale}/${page}/`);
+const localizedPageSegments: Record<LocalePage, string> = {
+  home: "",
+  menu: "menu",
+  menuInterior: "menu/interior",
+  menuExterior: "menu/exterior",
+  menuDesserts: "menu/desserts",
+  story: "story",
+  restaurant: "restaurant",
+  recognition: "recognition",
+  celebrations: "celebrations",
+  reservations: "reservations",
+  contact: "contact",
+  legal: "legal",
+  privacy: "privacy",
+  cookies: "cookies",
+};
+
+export const localizedPath = (locale: SiteLocale, page: LocalePage = "home") => sitePath(`/${locale}/${localizedPageSegments[page] ? `${localizedPageSegments[page]}/` : ""}`);
 
 export const localizedNavigation = {
   en: [
@@ -101,6 +118,27 @@ export const menuGrillCopy = {
   es: { eyebrow: "ESPECIALIDAD DE LA CASA", title: "La brasa de Alsafir", text: "Brochetas a la brasa y chuletón: dos referencias para buscar en la carta.", interiorCta: "Ver platos a la brasa", exteriorCta: "Ver brochetas" },
   en: { eyebrow: "HOUSE SPECIALTY", title: "Alsafir over the embers", text: "Skewers cooked over the embers and bone-in beef steak: two references to look for on the menu.", interiorCta: "See grilled dishes", exteriorCta: "See skewers" },
   fr: { eyebrow: "SPÉCIALITÉ DE LA MAISON", title: "Alsafir à la braise", text: "Des brochettes à la braise et une côte de bœuf : deux références à découvrir sur la carte.", interiorCta: "Voir les plats à la braise", exteriorCta: "Voir les brochettes" },
+} as const;
+
+export const menuVariantCopy = {
+  es: {
+    overview: { eyebrow: "LA CARTA", title: "Tres cartas, una misma cocina.", intro: "Elige la carta que quieres consultar y accede directamente a sus platos, precios y alérgenos." },
+    interior: { eyebrow: "CARTA INTERIOR", title: "La cocina de la casa.", intro: "Consulta la carta de sala de Alsafir, con cocina, platos a la brasa, degustación y vinos." },
+    exterior: { eyebrow: "CARTA EXTERIOR", title: "Para sentarse fuera o picar algo.", intro: "Consulta la carta exterior de Alsafir, con fritos, brochetas, bocadillos y bebidas." },
+    desserts: { eyebrow: "POSTRES Y CAFÉ", title: "El final de la mesa.", intro: "Consulta la carta de postres, cafés, té árabe y dulces de Alsafir." },
+  },
+  en: {
+    overview: { eyebrow: "THE MENU", title: "One cuisine, three menus.", intro: "Choose the menu you want to explore and go straight to its dishes, prices and allergens." },
+    interior: { eyebrow: "DINING ROOM MENU", title: "The house kitchen.", intro: "Explore Alsafir's dining room menu, with dishes, grilled specialties, tasting menus and wine." },
+    exterior: { eyebrow: "OUTDOOR MENU", title: "For the terrace or a quick bite.", intro: "Explore Alsafir's outdoor menu, with fried bites, skewers, Arabic sandwiches and drinks." },
+    desserts: { eyebrow: "DESSERTS AND COFFEE", title: "The final course.", intro: "Explore Alsafir's desserts, coffee, Arabic tea and sweet dishes." },
+  },
+  fr: {
+    overview: { eyebrow: "LA CARTE", title: "Une cuisine, trois cartes.", intro: "Choisissez la carte à découvrir et accédez directement aux plats, aux prix et aux allergènes." },
+    interior: { eyebrow: "CARTE DE SALLE", title: "La cuisine de la maison.", intro: "Découvrez la carte de salle d'Alsafir, avec plats, spécialités à la braise, menus dégustation et vins." },
+    exterior: { eyebrow: "CARTE EXTÉRIEURE", title: "Pour la terrasse ou une petite faim.", intro: "Découvrez la carte extérieure d'Alsafir, avec fritures, brochettes, sandwichs arabes et boissons." },
+    desserts: { eyebrow: "DESSERTS ET CAFÉ", title: "La dernière note du repas.", intro: "Découvrez les desserts, cafés, thé arabe et douceurs d'Alsafir." },
+  },
 } as const;
 
 export const localizedMenuItems = {
