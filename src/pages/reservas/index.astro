@@ -3,23 +3,20 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import Breadcrumbs from "../../components/Breadcrumbs.astro";
 import InnerHero from "../../components/InnerHero.astro";
 import { pageMeta } from "../../data/seo";
-import { site, whatsappUrl } from "../../data/site";
 import { breadcrumbSchema } from "../../data/structured";
-import { sitePath } from "../../data/urls";
 
 ---
 
 <BaseLayout title={pageMeta.reservations.title} description={pageMeta.reservations.description} image={pageMeta.reservations.image} structuredData={breadcrumbSchema([{ name: "Inicio", path: "/" }, { name: "Reservas", path: "/reservas/" }])}>
   <Breadcrumbs items={[{ name: "Inicio", href: "/" }, { name: "Reservas" }]} />
-  <InnerHero eyebrow="Reservas" title="Consulta tu mesa por WhatsApp." intro="Indica cuándo quieres venir. La solicitud abre un mensaje preparado; la mesa queda pendiente de confirmación." image="/media/photos/comedor-alsafir.webp" alt="Comedor de Alsafir preparado para una visita" tone="dark" variant="reservations" />
+  <InnerHero eyebrow="Reservas" title="Reserva tu mesa." intro="Completa los datos y pulsa «Reservar»." image="/media/photos/comedor-alsafir.webp" alt="Comedor de Alsafir preparado para una visita" tone="dark" variant="reservations" />
 
   <section class="page-section" aria-labelledby="booking-page-title">
     <div class="content-width reservation-layout">
       <div class="editorial-copy">
         <p class="eyebrow eyebrow--light">Reservas</p>
-        <h2 id="booking-page-title">Una reserva empieza con una conversación.</h2>
-        <p>Rellena los datos básicos y pulsa «Reservar» para enviar la solicitud con el mensaje preparado. La solicitud no confirma automáticamente la mesa: Alsafir tendrá que validar la disponibilidad.</p>
-        <p class="reservation-number"><a href={whatsappUrl}>WhatsApp · {site.reservation.number}</a></p>
+        <h2 id="booking-page-title">Reserva tu mesa.</h2>
+        <p>Completa los datos y pulsa «Reservar».</p>
       </div>
 
       <form class="reservation-form" id="reservation-form">
@@ -54,7 +51,6 @@ import { sitePath } from "../../data/urls";
           <textarea name="notes" rows="4" placeholder="Cuéntanos si es una ocasión especial o si necesitas añadir algo."></textarea>
         </label>
         <button class="button button--whatsapp" type="submit">Reservar <span aria-hidden="true">↗</span></button>
-        <p class="reservation-form__note" id="reservation-form-note" aria-live="polite">Se abrirá WhatsApp con el mensaje preparado para Alsafir. Al continuar, los datos se compartirán con el restaurante para gestionar tu solicitud. <a href={sitePath("/privacidad/")}>Consulta la privacidad.</a></p>
       </form>
     </div>
   </section>
@@ -62,7 +58,6 @@ import { sitePath } from "../../data/urls";
 
 <script>
   const form = document.querySelector<HTMLFormElement>("#reservation-form");
-  const note = document.querySelector<HTMLElement>("#reservation-form-note");
   const whatsappNumber = "34680604263";
 
   form?.addEventListener("submit", (event) => {
@@ -82,7 +77,6 @@ import { sitePath } from "../../data/urls";
       values.get("notes") ? `Observaciones: ${values.get("notes")}` : "",
     ].filter(Boolean).join("\n");
 
-    if (note) note.textContent = "Abriendo WhatsApp con tu solicitud preparada…";
     window.open(`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
   });
 </script>
