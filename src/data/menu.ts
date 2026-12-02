@@ -103,6 +103,56 @@ export const menuSources = {
   },
 } as const;
 
+export type MenuGroupId =
+  | "share"
+  | "kitchen"
+  | "grill"
+  | "experiences"
+  | "drinks"
+  | "outdoor-share"
+  | "outdoor-grill"
+  | "sandwiches"
+  | "desserts";
+
+export type MenuGroup = {
+  id: MenuGroupId;
+  source: MenuSource;
+  sectionIds: readonly string[];
+};
+
+/**
+ * A second layer of navigation keeps the source menus faithful to the PDFs
+ * while giving visitors a shorter, more useful way to scan the offer.
+ */
+export const menuGroups: Readonly<Record<MenuSource, readonly MenuGroup[]>> = {
+  interior: [
+    { id: "share", source: "interior", sectionIds: ["entremeses", "ensaladas-sopas", "aperitivos"] },
+    { id: "kitchen", source: "interior", sectionIds: ["platos-vapor", "tajines"] },
+    { id: "grill", source: "interior", sectionIds: ["brasa"] },
+    { id: "experiences", source: "interior", sectionIds: ["por-encargo", "menus-degustacion"] },
+    { id: "drinks", source: "interior", sectionIds: ["vinos-y-bebidas"] },
+  ],
+  exterior: [
+    { id: "outdoor-share", source: "exterior", sectionIds: ["fritos-exterior", "para-picar-exterior"] },
+    { id: "outdoor-grill", source: "exterior", sectionIds: ["brochetas-exterior"] },
+    { id: "sandwiches", source: "exterior", sectionIds: ["bocadillos-exterior"] },
+  ],
+  postres: [{ id: "desserts", source: "postres", sectionIds: ["postres"] }],
+};
+
+export const grillItemIds = [
+  "kabab",
+  "dajaj",
+  "kefta",
+  "kabab-variado",
+  "chuleton",
+  "solomillo",
+  "dloo",
+  "brocheta-kabab",
+  "brocheta-dajaj",
+  "brocheta-kefta",
+] as const;
+
 const menuSectionsBase: readonly MenuSection[] = [
   {
     id: "entremeses",
@@ -184,13 +234,13 @@ const menuSectionsBase: readonly MenuSection[] = [
     source: "interior",
     sourcePages: [7],
     items: [
-      food("kabab", "Kabab (3 und)", "interior", 7, 19.5, "Brocheta de cordero con verdura a la parrilla y arroz"),
-      food("dajaj", "Dajaj (3 und)", "interior", 7, 18, "Brocheta de pollo con verdura a la parrilla y arroz"),
-      food("kefta", "Kefta (3 und)", "interior", 7, 16.5, "Brocheta de carne picada a la parrilla con arroz"),
-      food("kabab-variado", "Kabab variado", "interior", 7, 18.5, "Brocheta de cordero, ternera y pollo con arroz"),
-      food("chuleton", "Chuletón (600 gr. aprox.)", "interior", 7, 29, "Chuletón de buey a la parrilla con o sin especias"),
-      food("solomillo", "Solomillo", "interior", 7, 26, "Ternera a la parrilla con o sin especias"),
-      food("dloo", "Dloo", "interior", 7, 23, "Costillas de cordero con o sin especias"),
+      food("kabab", "Kabab (3 und)", "interior", 7, 19.5, "Brocheta de cordero a la brasa con verdura y arroz"),
+      food("dajaj", "Dajaj (3 und)", "interior", 7, 18, "Brocheta de pollo a la brasa con verdura y arroz"),
+      food("kefta", "Kefta (3 und)", "interior", 7, 16.5, "Brocheta de carne picada a la brasa con arroz"),
+      food("kabab-variado", "Kabab variado", "interior", 7, 18.5, "Brocheta de cordero, ternera y pollo a la brasa con arroz"),
+      food("chuleton", "Chuletón (600 gr. aprox.)", "interior", 7, 29, "Chuletón de buey a la brasa con o sin especias"),
+      food("solomillo", "Solomillo", "interior", 7, 26, "Ternera a la brasa con o sin especias"),
+      food("dloo", "Dloo", "interior", 7, 23, "Costillas de cordero a la brasa, con o sin especias"),
     ],
   },
   {

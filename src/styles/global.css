@@ -2145,6 +2145,57 @@ a {
   color: var(--al-ivory);
 }
 
+.menu-grill-callout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 2rem;
+  align-items: end;
+  margin: 0 0 3rem;
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  background: var(--al-coffee);
+  color: var(--al-ivory);
+}
+
+.menu-grill-callout h2 {
+  margin: 0.8rem 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3.4rem);
+  font-weight: 400;
+  letter-spacing: -0.04em;
+  line-height: 0.98;
+}
+
+.menu-grill-callout p:not(.eyebrow) {
+  max-width: 38rem;
+  margin: 1rem 0 0;
+  color: var(--al-sand);
+  line-height: 1.65;
+}
+
+.menu-grill-callout nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  justify-content: flex-end;
+}
+
+.menu-grill-callout nav a {
+  display: inline-block;
+  border-bottom: 1px solid var(--al-gold);
+  padding: 0.45rem 0;
+  color: var(--al-ivory);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.menu-grill-callout nav a:hover,
+.menu-grill-callout nav a:focus-visible {
+  color: var(--al-gold-light);
+}
+
 .menu-note {
   display: grid;
   grid-template-columns: auto 1fr;
@@ -2242,6 +2293,61 @@ a {
 .menu-source > header small {
   color: var(--al-terracotta);
   font-size: 0.72rem;
+}
+
+.menu-group {
+  margin-top: 3.5rem;
+}
+
+.menu-group__header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.35rem;
+  border-bottom: 1px solid rgb(120 62 44 / 0.18);
+  padding-bottom: 0.55rem;
+}
+
+.menu-group__header .eyebrow {
+  margin: 0;
+  color: var(--al-terracotta);
+}
+
+.menu-group__header h3 {
+  margin: 0;
+  color: var(--al-coffee);
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 3vw, 2.6rem);
+  font-weight: 400;
+  line-height: 1;
+}
+
+.menu-group--feature {
+  padding: clamp(1.25rem, 3vw, 2rem);
+  background: rgb(230 214 189 / 0.36);
+}
+
+.menu-group--feature .menu-group__header {
+  border-bottom-color: var(--al-gold);
+}
+
+.menu-section--featured {
+  border-bottom-color: var(--al-gold);
+}
+
+.menu-item--grill h3 {
+  color: var(--al-coffee);
+}
+
+.menu-item__feature-label {
+  display: inline-block;
+  margin-top: 0.45rem;
+  color: var(--al-terracotta);
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
 }
 
 .menu-section {
@@ -3029,6 +3135,31 @@ a {
   .menu-source > header small {
     display: block;
     margin-top: 0.75rem;
+  }
+
+  .menu-grill-callout {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .menu-grill-callout nav {
+    justify-content: flex-start;
+  }
+
+  .menu-group {
+    margin-top: 2.75rem;
+  }
+
+  .menu-group__header {
+    display: block;
+  }
+
+  .menu-group__header .eyebrow {
+    margin-bottom: 0.55rem;
+  }
+
+  .menu-group--feature {
+    padding-inline: 1rem;
   }
 
   .tea-feature {
