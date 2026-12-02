@@ -3122,6 +3122,7 @@ a {
   }
 
   .inner-hero__inner,
+  .inner-hero--restaurant .inner-hero__inner,
   .editorial-grid,
   .contact-layout,
   .review-summary {
