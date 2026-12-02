@@ -28,7 +28,6 @@ import { sitePath } from "../data/urls";
     const skipButton = intro.querySelector<HTMLButtonElement>("[data-intro-skip]");
     const media = intro.querySelector<HTMLVideoElement>("video");
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const replayIntro = new URLSearchParams(window.location.search).get("intro") === "play";
     let closing = false;
     const closeIntro = () => {
       if (closing) return;
@@ -39,7 +38,7 @@ import { sitePath } from "../data/urls";
       window.setTimeout(() => intro.remove(), 700);
     };
 
-    if (!replayIntro || reducedMotion) {
+    if (reducedMotion) {
       intro.remove();
     } else {
       intro.hidden = false;
