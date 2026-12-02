@@ -1065,12 +1065,9 @@ a {
 }
 
 .floating-action--call {
-  border-color: rgb(255 247 231 / 0.3);
-}
-
-.floating-action--reserve {
-  background: var(--reference-gold-bright);
-  color: var(--reference-ink);
+  background: #e0ad4a;
+  color: #2c170d;
+  border-color: #e0ad4a;
 }
 
 .floating-action:hover,
@@ -1080,12 +1077,6 @@ a {
 
 .floating-action--call:hover,
 .floating-action--call:focus-visible {
-  border-color: var(--reference-gold-bright);
-  background: rgb(224 173 74 / 0.16);
-}
-
-.floating-action--reserve:hover,
-.floating-action--reserve:focus-visible {
   background: #f1c86e;
 }
 
@@ -1866,13 +1857,11 @@ a {
 
   .floating-actions {
     right: 1rem;
-    left: 1rem;
+    left: auto;
     bottom: max(0.75rem, env(safe-area-inset-bottom));
-    justify-content: stretch;
   }
 
   .floating-action {
-    flex: 1 1 0;
     padding-inline: 0.7rem;
   }
 

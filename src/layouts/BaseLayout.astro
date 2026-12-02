@@ -48,8 +48,7 @@ const localizedSegments: Record<string, LocalePage> = {
 const localizedKey = normalizedPath.split("/").slice(2).filter(Boolean).join("/");
 const pageForAlternates = locale === "es" ? spanishPages[normalizedPath] : localizedSegments[localizedKey];
 const spanishPath = pageForAlternates ? Object.entries(spanishPages).find(([, page]) => page === pageForAlternates)?.[0] ?? "/" : undefined;
-const bookingPath = locale === "es" ? sitePath("/reservas/") : localizedPath(locale, "reservations");
-const floatingCopy = locale === "en" ? { label: "Quick actions", call: "Call", reserve: "Book" } : locale === "fr" ? { label: "Actions rapides", call: "Appeler", reserve: "Réserver" } : { label: "Acciones rápidas", call: "Llamar", reserve: "Reservar" };
+const floatingCopy = locale === "en" ? { label: "Quick action", call: "Call" } : locale === "fr" ? { label: "Action rapide", call: "Appeler" } : { label: "Acción rápida", call: "Llamar" };
 ---
 
 <!doctype html>
@@ -81,7 +80,6 @@ const floatingCopy = locale === "en" ? { label: "Quick actions", call: "Call", r
     <SiteHeader homepage={homepage} locale={locale} />
     <nav class="floating-actions" aria-label={floatingCopy.label}>
       <a class="floating-action floating-action--call" href={`tel:${site.phone.value.replace(/\s/g, "")}`}><ReferenceIcon name="phone" /> <span>{floatingCopy.call}</span></a>
-      <a class="floating-action floating-action--reserve" href={bookingPath}><ReferenceIcon name="calendar" /> <span>{floatingCopy.reserve}</span></a>
     </nav>
     <main id="main-content">
       <slot />
