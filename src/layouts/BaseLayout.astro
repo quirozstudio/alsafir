@@ -1,8 +1,10 @@
 ---
 import "../styles/global.css";
 import IntroSequence from "../components/IntroSequence.astro";
+import ReferenceIcon from "../components/ReferenceIcon.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import SiteHeader from "../components/SiteHeader.astro";
+import { site } from "../data/site";
 import { absoluteUrl, publicSiteUrl } from "../data/seo";
 import { siteBase, sitePath } from "../data/urls";
 import { localizedPath, type LocalePage, type SiteLocale } from "../data/locales";
@@ -46,6 +48,8 @@ const localizedSegments: Record<string, LocalePage> = {
 const localizedKey = normalizedPath.split("/").slice(2).filter(Boolean).join("/");
 const pageForAlternates = locale === "es" ? spanishPages[normalizedPath] : localizedSegments[localizedKey];
 const spanishPath = pageForAlternates ? Object.entries(spanishPages).find(([, page]) => page === pageForAlternates)?.[0] ?? "/" : undefined;
+const bookingPath = locale === "es" ? sitePath("/reservas/") : localizedPath(locale, "reservations");
+const floatingCopy = locale === "en" ? { label: "Quick actions", call: "Call", reserve: "Book" } : locale === "fr" ? { label: "Actions rapides", call: "Appeler", reserve: "Réserver" } : { label: "Acciones rápidas", call: "Llamar", reserve: "Reservar" };
 ---
 
 <!doctype html>
@@ -75,6 +79,10 @@ const spanishPath = pageForAlternates ? Object.entries(spanishPages).find(([, pa
     <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-alsafir-gold focus:px-4 focus:py-3 focus:text-alsafir-coffee">Saltar al contenido</a>
     {homepage && <IntroSequence />}
     <SiteHeader homepage={homepage} locale={locale} />
+    <nav class="floating-actions" aria-label={floatingCopy.label}>
+      <a class="floating-action floating-action--call" href={`tel:${site.phone.value.replace(/\s/g, "")}`}><ReferenceIcon name="phone" /> <span>{floatingCopy.call}</span></a>
+      <a class="floating-action floating-action--reserve" href={bookingPath}><ReferenceIcon name="calendar" /> <span>{floatingCopy.reserve}</span></a>
+    </nav>
     <main id="main-content">
       <slot />
     </main>

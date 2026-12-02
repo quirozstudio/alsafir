@@ -1026,6 +1026,69 @@ a {
   height: 2.7rem;
 }
 
+.floating-actions {
+  position: fixed;
+  right: 1.25rem;
+  bottom: max(1.25rem, env(safe-area-inset-bottom));
+  z-index: 30;
+  display: inline-flex;
+  gap: 0.35rem;
+  padding: 0.35rem;
+  border: 1px solid rgb(224 173 74 / 0.55);
+  border-radius: 999px;
+  background: rgb(44 23 13 / 0.94);
+  box-shadow: 0 0.8rem 2rem rgb(44 23 13 / 0.24);
+  backdrop-filter: blur(12px);
+}
+
+.floating-action {
+  display: inline-flex;
+  min-height: 2.8rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.65rem 0.9rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  color: #fff7e7;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  text-transform: uppercase;
+  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+
+.floating-action .reference-icon {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+.floating-action--call {
+  border-color: rgb(255 247 231 / 0.3);
+}
+
+.floating-action--reserve {
+  background: var(--reference-gold-bright);
+  color: var(--reference-ink);
+}
+
+.floating-action:hover,
+.floating-action:focus-visible {
+  transform: translateY(-2px);
+}
+
+.floating-action--call:hover,
+.floating-action--call:focus-visible {
+  border-color: var(--reference-gold-bright);
+  background: rgb(224 173 74 / 0.16);
+}
+
+.floating-action--reserve:hover,
+.floating-action--reserve:focus-visible {
+  background: #f1c86e;
+}
+
 .reference-hero {
   position: relative;
   min-height: clamp(40rem, 53vw, 50rem);
@@ -1799,6 +1862,18 @@ a {
   .reference-welcome__actions,
   .reference-welcome__actions .reference-button {
     width: 100%;
+  }
+
+  .floating-actions {
+    right: 1rem;
+    left: 1rem;
+    bottom: max(0.75rem, env(safe-area-inset-bottom));
+    justify-content: stretch;
+  }
+
+  .floating-action {
+    flex: 1 1 0;
+    padding-inline: 0.7rem;
   }
 
   .reference-stat {

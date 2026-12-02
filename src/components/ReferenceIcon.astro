@@ -1,6 +1,6 @@
 ---
 interface Props {
-  name: "calendar" | "star" | "sun" | "cloche" | "cutlery" | "arrow";
+  name: "calendar" | "star" | "sun" | "cloche" | "cutlery" | "arrow" | "phone";
   label?: string;
 }
 
@@ -15,4 +15,5 @@ const { name, label } = Astro.props;
   {name === "cloche" && <><path d="M8 34h32M12 34c0-10.5 5.38-17 12-17s12 6.5 12 17M5 39h38M21 12h6" stroke="currentColor" stroke-width="2" stroke-linecap="round" /><circle cx="24" cy="9" r="2" fill="currentColor" /></>}
   {name === "cutlery" && <><path d="M14 5v15M10 5v7c0 2.2 1.8 4 4 4s4-1.8 4-4V5M14 16v27M31 5c-4 5-4 12 0 16v18M31 5v38" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></>}
   {name === "arrow" && <path d="M7 24h32M27 12l12 12-12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />}
+  {name === "phone" && <path d="M15 7 9 10c-1.5.8-2.1 2.6-1.3 4.1 4.1 8.2 10.1 14.2 18.3 18.3 1.5.8 3.3.2 4.1-1.3l3-6-6.1-3.1-2.8 2.8a23.3 23.3 0 0 1-5.8-5.8l2.8-2.8L18 10l-3-3Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />}
 </svg>
