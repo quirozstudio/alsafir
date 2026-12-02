@@ -41,6 +41,11 @@ const homeCopy = {
   menuCta: copy.menuCta,
   reserveCta: copy.reserveCta,
   introCta: locale === "en" ? "Watch the intro" : "Revoir l'introduction",
+  openingEyebrow: locale === "en" ? "RIGHT NOW" : "EN CE MOMENT",
+  openingOpen: locale === "en" ? "We are open" : "Nous sommes ouverts",
+  openingClosed: locale === "en" ? "We are closed" : "Nous sommes fermés",
+  openingWelcome: locale === "en" ? "We look forward to welcoming you at Castillo de Maya, 39." : "Nous vous attendons au 39, Castillo de Maya.",
+  mapCta: locale === "en" ? "Get directions" : "Itinéraire",
   kitchenAriaLabel: locale === "en" ? "Alsafir dishes" : "Plats d'Alsafir",
   previousDishLabel: locale === "en" ? "Previous dish" : "Plat précédent",
   nextDishLabel: locale === "en" ? "Next dish" : "Plat suivant",
@@ -66,7 +71,7 @@ const structuredData = page === "home" ? restaurantSchema() : isMenuPage ? [brea
 ---
 
 <BaseLayout title={pageTitle} description={pageDescription} image={isMenuPage ? "/media/photos/hummus.webp" : "/media/photos/fachada-dia.webp"} locale={locale} homepage={page === "home"} structuredData={structuredData}>
-  {page === "home" && <HomeExperience copy={homeCopy} specialties={localizedSpecialties} gallery={localizedGallery} historyImageAlt={locale === "en" ? "Alsafir dining room with lamps and recognition" : "Salle d'Alsafir avec lampes et distinctions"} menuHref={path("menu")} reservationHref={path("reservations")} introHref={`${path("home")}?intro=play`} restaurantHref={path("restaurant")} historyHref={path("story")} />}
+  {page === "home" && <HomeExperience copy={homeCopy} specialties={localizedSpecialties} gallery={localizedGallery} historyImageAlt={locale === "en" ? "Alsafir dining room with lamps and recognition" : "Salle d'Alsafir avec lampes et distinctions"} menuHref={path("menu")} reservationHref={path("reservations")} introHref={`${path("home")}?intro=play`} restaurantHref={path("restaurant")} historyHref={path("story")} mapHref={mapUrl} />}
 
   {isMenuPage && <><InnerHero eyebrow={menuCopy.eyebrow} title={menuCopy.title} intro={menuCopy.intro} image={menuVariant === "desserts" ? "/media/photos/pastel-datiles.webp" : "/media/photos/hummus.webp"} alt={locale === "en" ? "Hummus served at Alsafir" : "Houmous servi chez Alsafir"} /><MenuCatalog locale={locale} variant={menuVariant} /></>}
 

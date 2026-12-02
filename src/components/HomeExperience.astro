@@ -1,6 +1,7 @@
 ---
 import GeometricOrnament from "./GeometricOrnament.astro";
 import ReferenceIcon from "./ReferenceIcon.astro";
+import { site } from "../data/site";
 import { sitePath } from "../data/urls";
 
 interface HomeCopy {
@@ -13,6 +14,11 @@ interface HomeCopy {
   menuCta: string;
   reserveCta: string;
   introCta?: string;
+  openingEyebrow: string;
+  openingOpen: string;
+  openingClosed: string;
+  openingWelcome: string;
+  mapCta: string;
   kitchenAriaLabel?: string;
   previousDishLabel?: string;
   nextDishLabel?: string;
@@ -36,9 +42,10 @@ interface HomeCopy {
 
 interface Specialty { name: string; image: string; alt: string; }
 interface GalleryItem { src: string; alt: string; label: string; }
-interface Props { copy: HomeCopy; specialties: readonly Specialty[]; gallery: readonly GalleryItem[]; historyImageAlt: string; menuHref: string; reservationHref: string; introHref: string; restaurantHref: string; historyHref: string; }
+interface Props { copy: HomeCopy; specialties: readonly Specialty[]; gallery: readonly GalleryItem[]; historyImageAlt: string; menuHref: string; reservationHref: string; introHref: string; restaurantHref: string; historyHref: string; mapHref: string; }
 
-const { copy, specialties, gallery, historyImageAlt, menuHref, reservationHref, introHref, restaurantHref, historyHref } = Astro.props;
+const { copy, specialties, gallery, historyImageAlt, menuHref, reservationHref, introHref, restaurantHref, historyHref, mapHref } = Astro.props;
+const openingSchedule = site.hours.week.map((entry) => entry.hours);
 ---
 
 <div class="reference-home">
@@ -67,6 +74,17 @@ const { copy, specialties, gallery, historyImageAlt, menuHref, reservationHref, 
       <div class="reference-stat"><ReferenceIcon name="star" /><span><strong>{copy.stats[1].title}</strong><small>{copy.stats[1].detail}</small></span></div>
       <div class="reference-stat reference-stat--sun"><ReferenceIcon name="sun" /><span><strong>{copy.stats[2].title}</strong><small>{copy.stats[2].detail}</small></span></div>
       <div class="reference-stat"><ReferenceIcon name="cloche" /><span><strong>{copy.stats[3].title}</strong><small>{copy.stats[3].detail}</small></span></div>
+    </div>
+  </section>
+
+  <section class="reference-welcome" aria-labelledby="opening-status-title">
+    <div class="reference-shell reference-welcome__inner">
+      <div>
+        <p class="reference-kicker reference-kicker--gold">{copy.openingEyebrow} <span aria-hidden="true"></span></p>
+        <h2 id="opening-status-title" data-opening-status>{copy.openingClosed}</h2>
+        <p class="reference-welcome__message">{copy.openingWelcome}</p>
+      </div>
+      <a class="reference-button reference-button--gold" href={mapHref} target="_blank" rel="noreferrer"><ReferenceIcon name="arrow" /> {copy.mapCta}</a>
     </div>
   </section>
 
@@ -171,4 +189,39 @@ const { copy, specialties, gallery, historyImageAlt, menuHref, reservationHref, 
     kitchenCarousel.addEventListener("focusout", startAutoplay);
     startAutoplay();
   }
+</script>
+
+<script define:vars={{ openingSchedule, openingOpen: copy.openingOpen, openingClosed: copy.openingClosed }}>
+  const openingStatus = document.querySelector("[data-opening-status]");
+  const weekdayIndexes = { Mon: 0, Tue: 1, Wed: 2, Thu: 3, Fri: 4, Sat: 5, Sun: 6 };
+
+  const toMinutes = (value) => {
+    const [hours, minutes] = value.split(":").map(Number);
+    return hours * 60 + minutes;
+  };
+
+  const intervalsFor = (dayIndex) => openingSchedule[dayIndex].split("·").map((interval) => {
+    const [start, end] = interval.trim().split("–");
+    return { start: toMinutes(start), end: toMinutes(end) };
+  });
+
+  const isOpenNow = () => {
+    const now = new Date();
+    const weekday = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Madrid", weekday: "short" }).format(now);
+    const time = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Madrid", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(now);
+    const [hours, minutes] = time.split(":").map(Number);
+    const dayIndex = weekdayIndexes[weekday];
+    const currentMinutes = hours * 60 + minutes;
+    const today = intervalsFor(dayIndex);
+    const previous = intervalsFor((dayIndex + 6) % 7);
+
+    return today.some(({ start, end }) => start <= end ? currentMinutes >= start && currentMinutes < end : currentMinutes >= start) || previous.some(({ start, end }) => start > end && currentMinutes < end);
+  };
+
+  const updateOpeningStatus = () => {
+    if (openingStatus) openingStatus.textContent = isOpenNow() ? openingOpen : openingClosed;
+  };
+
+  updateOpeningStatus();
+  window.setInterval(updateOpeningStatus, 60_000);
 </script>

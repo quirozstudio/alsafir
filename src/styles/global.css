@@ -1270,6 +1270,39 @@ a {
   text-transform: none;
 }
 
+.reference-welcome {
+  background: var(--reference-ink);
+  color: var(--reference-cream);
+}
+
+.reference-welcome__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 2rem;
+  padding-block: 2.4rem;
+}
+
+.reference-welcome h2 {
+  margin: 0.55rem 0 0;
+  color: #fff7e7;
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 5vw, 4.2rem);
+  font-weight: 400;
+  letter-spacing: -0.04em;
+  line-height: 0.95;
+}
+
+.reference-welcome__message {
+  margin: 0.8rem 0 0;
+  color: rgb(255 247 231 / 0.78);
+  font-size: 0.95rem;
+}
+
+.reference-welcome .reference-button {
+  min-width: 12rem;
+}
+
 .reference-kitchen,
 .reference-history {
   display: grid;
@@ -1728,6 +1761,16 @@ a {
   .reference-stats__grid {
     width: calc(100vw - 2rem);
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .reference-welcome__inner {
+    grid-template-columns: 1fr;
+    gap: 1.4rem;
+    padding-block: 2.5rem;
+  }
+
+  .reference-welcome .reference-button {
+    width: 100%;
   }
 
   .reference-stat {

@@ -2,6 +2,7 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import HomeExperience from "../components/HomeExperience.astro";
 import { homeGallery, homeSpecialties } from "../data/home";
+import { site } from "../data/site";
 import { restaurantSchema } from "../data/structured";
 import { sitePath } from "../data/urls";
 
@@ -15,6 +16,11 @@ const copy = {
   menuCta: "Ver la carta",
   reserveCta: "Reservar mesa",
   introCta: "Ver la intro",
+  openingEyebrow: "Ahora mismo",
+  openingOpen: "Estamos abiertos",
+  openingClosed: "Estamos cerrados",
+  openingWelcome: "Te esperamos en Castillo de Maya, 39.",
+  mapCta: "Cómo llegar",
   kitchenAriaLabel: "Platos de Alsafir",
   previousDishLabel: "Plato anterior",
   nextDishLabel: "Siguiente plato",
@@ -44,5 +50,5 @@ const copy = {
   image="/media/photos/fachada-dia.webp"
   structuredData={restaurantSchema()}
 >
-  <HomeExperience copy={copy} specialties={homeSpecialties} gallery={homeGallery} historyImageAlt="Comedor de Alsafir con lámparas y reconocimientos" menuHref={sitePath("/carta/")} reservationHref={sitePath("/reservas/")} introHref={sitePath("/?intro=play")} restaurantHref={sitePath("/restaurante/")} historyHref={sitePath("/nuestra-historia/")} />
+  <HomeExperience copy={copy} specialties={homeSpecialties} gallery={homeGallery} historyImageAlt="Comedor de Alsafir con lámparas y reconocimientos" menuHref={sitePath("/carta/")} reservationHref={sitePath("/reservas/")} introHref={sitePath("/?intro=play")} restaurantHref={sitePath("/restaurante/")} historyHref={sitePath("/nuestra-historia/")} mapHref={site.reviews.url} />
 </BaseLayout>
