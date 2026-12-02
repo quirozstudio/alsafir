@@ -5,7 +5,7 @@ import SiteFooter from "../components/SiteFooter.astro";
 import SiteHeader from "../components/SiteHeader.astro";
 import { absoluteUrl, publicSiteUrl } from "../data/seo";
 import { siteBase, sitePath } from "../data/urls";
-import type { SiteLocale } from "../data/locales";
+import { localizedPath, type LocalePage, type SiteLocale } from "../data/locales";
 
 interface Props {
   title: string;
@@ -26,11 +26,24 @@ const {
   structuredData,
   locale = "es",
 } = Astro.props;
-const documentTitle = homepage ? "Alsafir | Restaurante árabe en Pamplona desde 1995" : title;
+const documentTitle = title;
 const canonicalPath = siteBase && Astro.url.pathname.startsWith(`${siteBase}/`) ? Astro.url.pathname.slice(siteBase.length) : Astro.url.pathname;
 const canonicalUrl = absoluteUrl(canonicalPath || "/");
 const socialImage = absoluteUrl(image) ?? image;
+const absoluteSiteUrl = (path: string) => absoluteUrl(siteBase && path.startsWith(`${siteBase}/`) ? path.slice(siteBase.length) : path) ?? path;
 const structuredDataJson = structuredData ? JSON.stringify(structuredData) : undefined;
+const normalizedPath = canonicalPath === "/" ? "/" : `${canonicalPath.replace(/\/$/, "")}/`;
+const spanishPages: Record<string, LocalePage> = {
+  "/": "home", "/carta/": "menu", "/nuestra-historia/": "story", "/restaurante/": "restaurant",
+  "/reconocimientos/": "recognition", "/celebraciones/": "celebrations", "/reservas/": "reservations",
+  "/contacto/": "contact", "/aviso-legal/": "legal", "/privacidad/": "privacy", "/cookies/": "cookies",
+};
+const localizedSegments: Record<string, LocalePage> = {
+  "": "home", menu: "menu", story: "story", restaurant: "restaurant", recognition: "recognition",
+  celebrations: "celebrations", reservations: "reservations", contact: "contact", legal: "legal", privacy: "privacy", cookies: "cookies",
+};
+const pageForAlternates = locale === "es" ? spanishPages[normalizedPath] : localizedSegments[normalizedPath.split("/")[2] ?? ""];
+const spanishPath = pageForAlternates ? Object.entries(spanishPages).find(([, page]) => page === pageForAlternates)?.[0] ?? "/" : undefined;
 ---
 
 <!doctype html>
@@ -47,6 +60,12 @@ const structuredDataJson = structuredData ? JSON.stringify(structuredData) : und
     <meta property="og:image" content={socialImage} />
     <link rel="icon" href={sitePath("/media/logotipo.jpg")} type="image/jpeg" />
     {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
+    {pageForAlternates && spanishPath && <>
+      <link rel="alternate" hreflang="es" href={absoluteSiteUrl(spanishPath)} />
+      <link rel="alternate" hreflang="en" href={absoluteSiteUrl(localizedPath("en", pageForAlternates))} />
+      <link rel="alternate" hreflang="fr" href={absoluteSiteUrl(localizedPath("fr", pageForAlternates))} />
+      <link rel="alternate" hreflang="x-default" href={absoluteSiteUrl(spanishPath)} />
+    </>}
     {structuredDataJson && <script type="application/ld+json" set:html={structuredDataJson} />}
     <title>{documentTitle}</title>
   </head>

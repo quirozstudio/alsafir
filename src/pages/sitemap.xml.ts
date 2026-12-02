@@ -8,7 +8,7 @@ const routes = [...spanishRoutes, ...localizedRoutes];
 
 export const GET: APIRoute = () => {
   if (!publicSiteUrl) {
-    return new Response("Sitemap pendiente: configure PUBLIC_SITE_URL antes de publicar.", { status: 503, headers: { "Content-Type": "text/plain; charset=utf-8" } });
+    return new Response("Sitemap no disponible en este entorno.", { status: 503, headers: { "Content-Type": "text/plain; charset=utf-8" } });
   }
 
   const urls = routes.map((route) => `  <url><loc>${absoluteUrl(route)}</loc></url>`).join("\n");

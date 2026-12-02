@@ -3,7 +3,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import Breadcrumbs from "../../components/Breadcrumbs.astro";
 import InnerHero from "../../components/InnerHero.astro";
 import { pageMeta } from "../../data/seo";
-import { site } from "../../data/site";
+import { site, whatsappUrl } from "../../data/site";
 import { breadcrumbSchema } from "../../data/structured";
 import { sitePath } from "../../data/urls";
 
@@ -11,7 +11,7 @@ import { sitePath } from "../../data/urls";
 
 <BaseLayout title={pageMeta.reservations.title} description={pageMeta.reservations.description} image={pageMeta.reservations.image} structuredData={breadcrumbSchema([{ name: "Inicio", path: "/" }, { name: "Reservas", path: "/reservas/" }])}>
   <Breadcrumbs items={[{ name: "Inicio", href: "/" }, { name: "Reservas" }]} />
-  <InnerHero eyebrow="Reservas" title="Hablemos de tu mesa." intro="Cuéntanos cuándo quieres venir y te ayudaremos a consultar la disponibilidad por WhatsApp." image="/media/photos/mesa.webp" alt="Mesa preparada para una visita a Alsafir" />
+  <InnerHero eyebrow="Reservas" title="Consulta tu mesa por WhatsApp." intro="Indica cuándo quieres venir. La solicitud abre un mensaje preparado; la mesa queda pendiente de confirmación." image="/media/photos/comedor-alsafir.webp" alt="Comedor de Alsafir preparado para una visita" tone="dark" variant="reservations" />
 
   <section class="page-section" aria-labelledby="booking-page-title">
     <div class="content-width reservation-layout">
@@ -19,7 +19,7 @@ import { sitePath } from "../../data/urls";
         <p class="eyebrow eyebrow--light">Reservas</p>
         <h2 id="booking-page-title">Una reserva empieza con una conversación.</h2>
         <p>Rellena los datos básicos y pulsa «Reservar» para enviar la solicitud con el mensaje preparado. La solicitud no confirma automáticamente la mesa: Alsafir tendrá que validar la disponibilidad.</p>
-        <p class="reservation-number">WhatsApp · {site.reservation.number}</p>
+        <p class="reservation-number"><a href={whatsappUrl}>WhatsApp · {site.reservation.number}</a></p>
       </div>
 
       <form class="reservation-form" id="reservation-form">

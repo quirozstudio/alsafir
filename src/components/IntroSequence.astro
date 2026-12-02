@@ -3,7 +3,7 @@ import { sitePath } from "../data/urls";
 ---
 
 <div class="site-intro" data-site-intro hidden aria-label="Introducción de Alsafir">
-  <video class="site-intro__media" autoplay muted playsinline preload="auto" poster={sitePath("/media/alsafir-web-intro-poster.jpg")} aria-hidden="true">
+  <video class="site-intro__media" autoplay muted playsinline preload="metadata" poster={sitePath("/media/alsafir-web-intro-poster.jpg")} aria-hidden="true">
     <source src={sitePath("/media/alsafir-web-intro.mp4")} type="video/mp4" />
   </video>
   <div class="site-intro__veil" aria-hidden="true"></div>
@@ -29,29 +29,14 @@ import { sitePath } from "../data/urls";
     const media = intro.querySelector<HTMLVideoElement>("video");
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const replayIntro = new URLSearchParams(window.location.search).get("intro") === "play";
-    const seenKey = "alsafir-intro-2026-seen";
-    let hasSeenIntro = false;
-
-    try {
-      hasSeenIntro = window.sessionStorage.getItem(seenKey) === "true";
-    } catch {
-      hasSeenIntro = false;
-    }
-
     const closeIntro = () => {
       intro.classList.add("is-leaving");
       document.body.classList.remove("intro-is-active");
 
-      try {
-        window.sessionStorage.setItem(seenKey, "true");
-      } catch {
-        // La intro sigue funcionando aunque el navegador bloquee sessionStorage.
-      }
-
       window.setTimeout(() => intro.remove(), 700);
     };
 
-    if ((hasSeenIntro && !replayIntro) || reducedMotion) {
+    if (!replayIntro || reducedMotion) {
       intro.remove();
     } else {
       intro.hidden = false;
@@ -61,7 +46,7 @@ import { sitePath } from "../data/urls";
       window.addEventListener("keydown", (event) => {
         if (event.key === "Escape") closeIntro();
       }, { once: true });
-      window.setTimeout(closeIntro, 5200);
+      window.setTimeout(closeIntro, 2600);
     }
   }
 </script>

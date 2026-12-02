@@ -1,0 +1,41 @@
+---
+import { legalDocuments, type LegalPage } from "../data/legal";
+import { site } from "../data/site";
+import { localizedPath, type SiteLocale } from "../data/locales";
+import { publicSiteUrl } from "../data/seo";
+import { sitePath } from "../data/urls";
+
+interface Props {
+  locale: "es" | SiteLocale;
+  kind: LegalPage;
+}
+
+const { locale, kind } = Astro.props;
+const document = legalDocuments[locale][kind];
+const publicUrl = publicSiteUrl ?? "https://quirozstudio.github.io/alsafir/";
+const tokenValues: Record<string, string> = {
+  "{{business}}": site.name,
+  "{{nif}}": site.taxId,
+  "{{address}}": site.address.street,
+  "{{postal}}": site.address.postalCode,
+  "{{city}}": site.city,
+  "{{region}}": site.address.region,
+  "{{phone}}": site.phone.value,
+  "{{email}}": site.email.value,
+  "{{reservationPhone}}": site.reservation.number,
+  "{{siteUrl}}": publicUrl,
+};
+const interpolate = (value: string) => Object.entries(tokenValues).reduce((result, [token, replacement]) => result.replaceAll(token, replacement), value);
+const privacyHref = locale === "es" ? sitePath("/privacidad/") : localizedPath(locale, "privacy");
+---
+
+<article class="legal-page">
+  <p class="eyebrow eyebrow--light">{document.eyebrow}</p>
+  <h1>{document.title.split(" | ")[0]}</h1>
+  <p>{interpolate(document.intro)}</p>
+  {document.sections.map((section) => <section><h2>{section.heading}</h2>{section.paragraphs.map((paragraph) => <p>{interpolate(paragraph)}</p>)}{section.list && <ul>{section.list.map((item) => <li>{interpolate(item)}</li>)}</ul>}</section>)}
+  {kind === "privacy" && <section><h2>{document.contactLabel}</h2><p><a href={`mailto:${site.email.value}`}>{document.contactLinkLabel}: {site.email.value}</a></p><p><a href={privacyHref}>{locale === "es" ? "Volver a la política de privacidad" : locale === "fr" ? "Retour à la politique de confidentialité" : "Back to the privacy policy"}</a></p></section>}
+  {kind === "legal" && <p class="legal-page__updated">{document.updated}</p>}
+  {kind === "privacy" && <p class="legal-page__updated">{document.updated}</p>}
+  {kind === "cookies" && <p class="legal-page__updated">{document.updated}</p>}
+</article>

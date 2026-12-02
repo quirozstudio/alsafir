@@ -3,6 +3,6 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import { sitePath } from "../data/urls";
 ---
 
-<BaseLayout title="Página no encontrada | Alsafir" description="La página que buscas no existe en Alsafir.">
+<BaseLayout title="Página no encontrada | Alsafir" description="La página que buscas no existe en Alsafir." robots="noindex,nofollow">
   <section class="pending-page content-width"><p class="eyebrow eyebrow--light">404</p><h1>Esta mesa todavía no está preparada.</h1><p>La dirección que has seguido no existe o ha cambiado.</p><a class="button button--dark" href={sitePath("/")}>Volver al inicio <span aria-hidden="true">→</span></a></section>
 </BaseLayout>

@@ -6,14 +6,15 @@ interface Props {
   image?: string;
   alt?: string;
   tone?: "dark" | "sand";
+  variant?: "menu" | "story" | "restaurant" | "recognition" | "groups" | "reservations" | "contact";
 }
 
 import { sitePath } from "../data/urls";
 
-const { eyebrow, title, intro, image, alt = "", tone = "sand" } = Astro.props;
+const { eyebrow, title, intro, image, alt = "", tone = "sand", variant = "menu" } = Astro.props;
 ---
 
-<section class:list={["inner-hero", `inner-hero--${tone}`]}>
+<section class:list={["inner-hero", `inner-hero--${tone}`, `inner-hero--${variant}`]}>
   <div class="content-width inner-hero__inner">
     <div class="inner-hero__copy">
       <p class="eyebrow">{eyebrow}</p>

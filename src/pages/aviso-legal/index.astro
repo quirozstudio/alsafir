@@ -1,7 +1,9 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import LegalDocument from "../../components/LegalDocument.astro";
+import { legalDocuments } from "../../data/legal";
 ---
 
-<BaseLayout title="Aviso legal | Alsafir" description="Aviso legal de la web de Alsafir. La información jurídica identificativa está pendiente de completar.">
-  <article class="legal-page"><p class="eyebrow eyebrow--light">Información legal</p><h1>Aviso legal</h1><p>Esta web presenta información sobre Alsafir, su cocina, sus cartas, sus servicios y sus canales de contacto. La titularidad jurídica completa debe ser proporcionada y validada por los responsables del restaurante.</p><h2>Titular del sitio</h2><p>Nombre legal, identificación fiscal, domicilio legal y contacto jurídico: información pendiente de confirmación por parte de Alsafir.</p><h2>Condiciones de uso</h2><p>El contenido de esta web tiene carácter informativo. La carta, los horarios, los servicios y cualquier condición comercial deberán mantenerse actualizados. Una solicitud enviada por WhatsApp no supone confirmación automática de mesa.</p></article>
+<BaseLayout title={legalDocuments.es.legal.title} description={legalDocuments.es.legal.description}>
+  <LegalDocument locale="es" kind="legal" />
 </BaseLayout>

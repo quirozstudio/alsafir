@@ -11,7 +11,7 @@ interface Props {
 const { section, locale, open = false } = Astro.props;
 const copy = localizedSectionTitles[locale] as Record<string, string>;
 const allergens = localizedAllergens[locale] as Record<string, string>;
-const itemCopy = localizedMenuItems[locale] as Record<string, readonly [string, string]>;
+const itemCopy = localizedMenuItems[locale] as Record<string, readonly [string, string?]>;
 const localizedItemName = (id: string, fallback: string) => itemCopy[id]?.[0] ?? fallback;
 const formatPrice = (price?: number, priceLabel?: string) => price !== undefined ? `${price.toFixed(2).replace(".", ",")} €` : priceLabel ?? (locale === "en" ? "On request" : "Sur demande");
 const getAllergen = (id: Allergen) => allergenCatalog.find((allergen) => allergen.id === id);

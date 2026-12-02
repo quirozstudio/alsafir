@@ -18,20 +18,24 @@ const headerNavigation = translatedNavigation;
 const languageLinks = locale === "es" ? [{ label: "EN", href: localizedPath("en") }, { label: "FR", href: localizedPath("fr") }] : [{ label: "ES", href: sitePath("/") }, { label: locale === "en" ? "FR" : "EN", href: localizedPath(locale === "en" ? "fr" : "en") }];
 const brandDescriptor = locale === "en" ? "Arabic · Since 1995" : locale === "fr" ? "Arabe · Depuis 1995" : "Árabe · Desde 1995";
 const menuLabel = locale === "en" || locale === "fr" ? "Menu" : "Menú";
+const restaurantLabel = locale === "en" ? "Restaurant" : locale === "fr" ? "Restaurant" : "Restaurante";
+const homeLabel = locale === "en" ? "home" : locale === "fr" ? "accueil" : "inicio";
+const primaryNavigationLabel = locale === "en" ? "Main navigation" : locale === "fr" ? "Navigation principale" : "Navegación principal";
+const languageLabel = locale === "en" ? "Language" : locale === "fr" ? "Langue" : "Idioma";
 ---
 
 <header class:list={["site-header border-b border-alsafir-gold/35 bg-alsafir-coffee text-alsafir-ivory", homepage && "site-header--reference"]}>
   <div class="mx-auto flex min-h-20 max-w-[var(--al-content-width)] items-center justify-between gap-5 px-5 py-3 lg:px-8">
-    <a href={sitePath("/")} class="site-header__brand flex min-w-0 items-center gap-3" aria-label="Alsafir, inicio">
+    <a href={sitePath("/")} class="site-header__brand flex min-w-0 items-center gap-3" aria-label={`Alsafir, ${homeLabel}`}>
       <span class="site-header__brand-mark"><img src={sitePath("/media/logotipo.jpg")} width="64" height="64" alt="" class="h-12 w-12 rounded-full object-cover ring-1 ring-alsafir-gold/60" /></span>
       <span class="site-header__brand-copy min-w-0">
-        <small class="site-header__brand-kicker">Restaurante</small>
+        <small class="site-header__brand-kicker">{restaurantLabel}</small>
         <span class="site-header__brand-name">Alsafir</span>
         <span class="site-header__brand-descriptor">{brandDescriptor}</span>
       </span>
     </a>
 
-    <nav aria-label="Navegación principal" class="hidden xl:block">
+    <nav aria-label={primaryNavigationLabel} class="site-header__primary-nav hidden xl:block">
       <ul class="flex items-center gap-4 text-[0.78rem] text-alsafir-sand 2xl:gap-5">
           {headerNavigation.map((item) => (
           <li>
@@ -47,7 +51,7 @@ const menuLabel = locale === "en" || locale === "fr" ? "Menu" : "Menú";
       <ReferenceIcon name="calendar" /> {locale === "en" ? "Book" : locale === "fr" ? "Réserver" : "Reservar"}
     </a>
 
-    <nav class="language-switcher" aria-label={locale === "es" ? "Idiomas" : localeMeta[locale].label}>
+    <nav class="language-switcher" aria-label={languageLabel}>
       <span>{locale === "es" ? "Idioma" : localeMeta[locale].short}</span>
       {languageLinks.map((language) => <a href={language.href}>{language.label}</a>)}
     </nav>

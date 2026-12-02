@@ -15,7 +15,7 @@ const desserts = menuSections.filter((section) => section.source === "postres");
 
 <BaseLayout title={pageMeta.menu.title} description={pageMeta.menu.description} image={pageMeta.menu.image} structuredData={[menuSchema(), breadcrumbSchema([{ name: "Inicio", path: "/" }, { name: "La carta", path: "/carta/" }])]}>
   <Breadcrumbs items={[{ name: "Inicio", href: "/" }, { name: "La carta" }]} />
-  <InnerHero eyebrow="La carta" title="Una mesa para consultar sin prisa." intro="Tres cartas, una misma cocina: descubre la propuesta de sala, la carta exterior y los postres de Alsafir." image="/media/photos/hummus.webp" alt="Hummus con tomate y aceituna servido en Alsafir" />
+  <InnerHero eyebrow="La carta" title="Tres cartas, una misma cocina." intro="Consulta la propuesta de sala, la carta exterior y los postres de Alsafir desde el móvil o el ordenador." image="/media/photos/hummus.webp" alt="Hummus con tomate y aceituna servido en Alsafir" variant="menu" />
 
   <section class="page-section" aria-labelledby="menu-title">
     <div class="content-width">

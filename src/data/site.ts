@@ -5,16 +5,18 @@ export type PendingValue<T> = {
 };
 
 export const site = {
-  name: "Alsafir",
+  name: "Cafetería Restaurante Alsafir",
   descriptor: "Restaurante Árabe",
   positioning: "Restaurante de cocina árabe tradicional",
+  taxId: "72819065-F",
   city: "Pamplona",
   siteUrl: null as string | null,
   address: {
     street: "Calle Castillo de Maya, 39",
-    postalCode: null as string | null,
-    status: "pending" as const,
-    note: "Las fuentes públicas muestran códigos postales distintos; validar antes de publicar.",
+    postalCode: "31004",
+    region: "Navarra",
+    status: "confirmed" as const,
+    note: "Datos confirmados por el titular del establecimiento.",
   },
   phone: {
     value: "948 244 584",
@@ -22,8 +24,8 @@ export const site = {
     note: "Número contrastado el 1 de diciembre de 2026 en Guía Repsol, la web antigua del restaurante y varios directorios públicos.",
   },
   email: {
-    value: null as string | null,
-    status: "pending" as const,
+    value: "souadalsafir@hotmail.com",
+    status: "confirmed" as const,
   },
   reservation: {
     primaryChannel: "whatsapp" as const,
@@ -60,7 +62,9 @@ export const site = {
   },
   logo: {
     source: "/media/logotipo.jpg",
-    status: "pending-variant-confirmation" as const,
-    note: "Se muestra provisionalmente la marca circular original aportada; el wordmark de producción sigue pendiente de confirmación.",
+    status: "confirmed" as const,
+    note: "Logotipo confirmado por el titular del establecimiento.",
   },
 } as const;
+
+export const whatsappUrl = `https://wa.me/${site.reservation.number.replace(/\s/g, "")}`;

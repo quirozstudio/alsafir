@@ -1,157 +1,48 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import GeometricOrnament from "../components/GeometricOrnament.astro";
-import ReferenceIcon from "../components/ReferenceIcon.astro";
+import HomeExperience from "../components/HomeExperience.astro";
 import { homeGallery, homeSpecialties } from "../data/home";
 import { restaurantSchema } from "../data/structured";
 import { sitePath } from "../data/urls";
+
+const copy = {
+  eyebrow: "Restaurante árabe · Pamplona",
+  statsLabel: "Datos destacados de Alsafir",
+  stats: [{ title: "Desde 1995", detail: "En Pamplona" }, { title: "Castillo de Maya, 39", detail: "La casa de Alsafir" }, { title: "Solete", detail: "Guía Repsol" }, { title: "Cocina árabe", detail: "Tradicional" }],
+  titleLead: "El sabor de nuestra",
+  titleEmphasis: "historia.",
+  intro: "Cocina árabe tradicional en Pamplona desde 1995, en una casa hecha para compartir.",
+  menuCta: "Ver la carta",
+  reserveCta: "Reservar mesa",
+  introCta: "Ver la intro",
+  kitchenAriaLabel: "Platos de Alsafir",
+  previousDishLabel: "Plato anterior",
+  nextDishLabel: "Siguiente plato",
+  kitchenEyebrow: "Nuestra cocina",
+  kitchenLead: "Cuscús, tajines",
+  kitchenEmphasis: "y recetas de la casa.",
+  kitchenText: "Cuscús, tajines, platos al vapor y recetas que llegan a la mesa con el tiempo de una casa abierta desde 1995.",
+  galleryEyebrow: "Una mesa para compartir",
+  galleryLead: "La casa también está",
+  galleryEmphasis: "en los detalles.",
+  galleryText: "La terraza, la cerámica, los platos para compartir y el té forman parte de la visita a Alsafir.",
+  restaurantCta: "Descubrir el restaurante",
+  historyEyebrow: "Nuestra historia",
+  historyLead: "Desde 1995,",
+  historyEmphasis: "en Castillo de Maya.",
+  historyText: "Alsafir lleva más de tres décadas en Pamplona. Su cocina y su comedor forman parte de una misma dirección: Castillo de Maya, 39.",
+  historyCta: "Conocer nuestra historia",
+  closingLead: "La carta se consulta aquí.",
+  closingEmphasis: "La mesa, en Alsafir.",
+};
 ---
 
 <BaseLayout
   title="Alsafir | Restaurante árabe en Pamplona desde 1995"
   homepage
-  description="Alsafir, restaurante de cocina árabe tradicional en Pamplona desde 1995. Descubre su carta, su historia y el Solete Guía Repsol."
+  description="Alsafir, restaurante de cocina árabe tradicional en Pamplona desde 1995. Consulta la carta, conoce el restaurante y solicita una reserva."
   image="/media/photos/fachada-dia.webp"
   structuredData={restaurantSchema()}
 >
-  <div class="reference-home">
-    <section class="reference-hero" aria-labelledby="hero-title">
-      <div class="reference-hero__image" aria-hidden="true"><img src={sitePath("/media/photos/fachada-dia.webp")} alt="" width="1600" height="2133" fetchpriority="high" /></div>
-      <div class="reference-hero__veil" aria-hidden="true"></div>
-      <div class="reference-hero__frame" aria-hidden="true"></div>
-      <div class="reference-hero__inner">
-        <div class="reference-hero__copy">
-          <p class="reference-kicker">Restaurante árabe · Pamplona</p>
-          <span class="reference-rule" aria-hidden="true"></span>
-          <h1 id="hero-title">El sabor de nuestra <em>historia.</em></h1>
-          <p class="reference-hero__lede">Cocina árabe tradicional desde 1995,<br />con la hospitalidad de siempre.</p>
-          <div class="reference-actions">
-            <a class="reference-button reference-button--gold" href={sitePath("/carta/")}><ReferenceIcon name="cutlery" /> Ver la carta</a>
-            <a class="reference-button reference-button--outline" href={sitePath("/reservas/")}><ReferenceIcon name="calendar" /> Reservar</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="reference-stats" aria-label="Datos destacados de Alsafir">
-      <div class="reference-shell reference-stats__grid">
-        <div class="reference-stat"><ReferenceIcon name="calendar" /><span><strong>Desde 1995</strong><small>En Pamplona</small></span></div>
-        <div class="reference-stat"><ReferenceIcon name="star" /><span><strong>Una casa</strong><small>Con historia</small></span></div>
-        <div class="reference-stat reference-stat--sun"><ReferenceIcon name="sun" /><span><strong>Solete</strong><small>Guía Repsol</small></span></div>
-        <div class="reference-stat"><ReferenceIcon name="cloche" /><span><strong>Cocina árabe</strong><small>Tradicional</small></span></div>
-      </div>
-    </section>
-
-    <section class="reference-kitchen" aria-labelledby="kitchen-title">
-      <div class="reference-kitchen__image reference-kitchen__carousel" data-kitchen-carousel aria-label="Platos de Alsafir">
-        <div class="reference-kitchen__slides">
-          {homeSpecialties.map((item, index) => (
-            <figure class:list={["reference-kitchen__slide", index === 0 && "is-active"]} data-kitchen-slide data-kitchen-label={item.name} aria-hidden={index === 0 ? undefined : "true"}>
-              <img src={sitePath(item.image)} alt={item.alt} width="1200" height="1600" loading={index === 0 ? "eager" : "lazy"} />
-              <figcaption><span>{String(index + 1).padStart(2, "0")} / {String(homeSpecialties.length).padStart(2, "0")}</span><strong>{item.name}</strong></figcaption>
-            </figure>
-          ))}
-        </div>
-        <p class="reference-kitchen__status" data-kitchen-status aria-live="polite">01 / {String(homeSpecialties.length).padStart(2, "0")} · {homeSpecialties[0].name}</p>
-        <div class="reference-kitchen__controls" aria-label="Controles de platos">
-          <button class="reference-kitchen__control" type="button" data-kitchen-prev aria-label="Plato anterior">←</button>
-          <button class="reference-kitchen__control" type="button" data-kitchen-next aria-label="Siguiente plato">→</button>
-        </div>
-      </div>
-      <div class="reference-kitchen__copy">
-        <p class="reference-kicker reference-kicker--gold">Nuestra cocina <span aria-hidden="true"></span></p>
-        <h2 id="kitchen-title">Tradición,<br /><em>aromas y cultura.</em></h2>
-        <p>Cuscús, tajines, platos al vapor y una selección de recetas que nos conectan con nuestras raíces.</p>
-        <a class="reference-text-link" href={sitePath("/carta/")}>Descubrir la carta <ReferenceIcon name="arrow" /></a>
-        <GeometricOrnament class="reference-kitchen__ornament" />
-      </div>
-    </section>
-
-    <section class="reference-gallery" aria-labelledby="gallery-title">
-      <div class="reference-gallery__intro">
-        <p class="reference-kicker reference-kicker--gold">Una mesa para compartir <span aria-hidden="true"></span></p>
-        <h2 id="gallery-title">Sabores, detalles<br /><em>y encuentros.</em></h2>
-        <p>La experiencia de Alsafir también está en la terraza, en la vajilla y en ese momento que se alarga después de comer.</p>
-        <a class="reference-text-link" href={sitePath("/restaurante/")}>Descubrir el restaurante <ReferenceIcon name="arrow" /></a>
-      </div>
-      <div class="reference-gallery__grid">
-        {homeGallery.map((item, index) => (
-          <figure class:list={["reference-gallery__item", index === 0 && "reference-gallery__item--feature"]}>
-            <img src={sitePath(item.src)} alt={item.alt} width="1200" height="900" loading="lazy" />
-            <figcaption>{item.label}</figcaption>
-          </figure>
-        ))}
-      </div>
-    </section>
-
-    <section class="reference-history" aria-labelledby="history-title">
-      <div class="reference-history__image"><img src={sitePath("/media/photos/premios.webp")} alt="Interior de Alsafir con lámparas y reconocimientos" width="900" height="1200" loading="lazy" /></div>
-      <div class="reference-history__copy">
-        <p class="reference-kicker reference-kicker--gold">Nuestra historia <span aria-hidden="true"></span></p>
-        <h2 id="history-title">Más de tres décadas<br />en Pamplona.</h2>
-        <p>Desde 1995, Alsafir es un punto de encuentro entre la tradición gastronómica árabe y la cultura de nuestra ciudad.</p>
-        <a class="reference-text-link reference-text-link--light" href={sitePath("/nuestra-historia/")}>Conocer nuestra historia <ReferenceIcon name="arrow" /></a>
-      </div>
-    </section>
-
-    <section class="reference-closing" aria-labelledby="closing-title">
-      <GeometricOrnament class="reference-closing__ornament" />
-      <h2 id="closing-title">La tradición permanece.<br /><em>La forma de descubrirla evoluciona.</em></h2>
-      <span class="reference-closing__line" aria-hidden="true"></span>
-    </section>
-  </div>
+  <HomeExperience copy={copy} specialties={homeSpecialties} gallery={homeGallery} historyImageAlt="Comedor de Alsafir con lámparas y reconocimientos" menuHref={sitePath("/carta/")} reservationHref={sitePath("/reservas/")} introHref={sitePath("/?intro=play")} restaurantHref={sitePath("/restaurante/")} historyHref={sitePath("/nuestra-historia/")} />
 </BaseLayout>
-
-<script>
-  const kitchenCarousel = document.querySelector<HTMLElement>("[data-kitchen-carousel]");
-
-  if (kitchenCarousel) {
-    const slides = Array.from(kitchenCarousel.querySelectorAll<HTMLElement>("[data-kitchen-slide]"));
-    const previousButton = kitchenCarousel.querySelector<HTMLButtonElement>("[data-kitchen-prev]");
-    const nextButton = kitchenCarousel.querySelector<HTMLButtonElement>("[data-kitchen-next]");
-    const status = kitchenCarousel.querySelector<HTMLElement>("[data-kitchen-status]");
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let activeIndex = 0;
-    let autoplayId: number | undefined;
-
-    const setActive = (nextIndex: number) => {
-      activeIndex = (nextIndex + slides.length) % slides.length;
-      slides.forEach((slide, index) => {
-        const isActive = index === activeIndex;
-        slide.classList.toggle("is-active", isActive);
-        slide.setAttribute("aria-hidden", String(!isActive));
-      });
-
-      const currentLabel = slides[activeIndex]?.dataset.kitchenLabel;
-      if (status && currentLabel) {
-        status.textContent = `${String(activeIndex + 1).padStart(2, "0")} / ${String(slides.length).padStart(2, "0")} · ${currentLabel}`;
-      }
-    };
-
-    const stopAutoplay = () => {
-      if (autoplayId !== undefined) window.clearInterval(autoplayId);
-      autoplayId = undefined;
-    };
-
-    const startAutoplay = () => {
-      if (reducedMotion || slides.length < 2) return;
-      stopAutoplay();
-      autoplayId = window.setInterval(() => setActive(activeIndex + 1), 5200);
-    };
-
-    previousButton?.addEventListener("click", () => {
-      setActive(activeIndex - 1);
-      startAutoplay();
-    });
-    nextButton?.addEventListener("click", () => {
-      setActive(activeIndex + 1);
-      startAutoplay();
-    });
-    kitchenCarousel.addEventListener("mouseenter", stopAutoplay);
-    kitchenCarousel.addEventListener("mouseleave", startAutoplay);
-    kitchenCarousel.addEventListener("focusin", stopAutoplay);
-    kitchenCarousel.addEventListener("focusout", startAutoplay);
-
-    startAutoplay();
-  }
-</script>
