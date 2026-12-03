@@ -2738,7 +2738,7 @@ a {
   object-position: center 75%;
   filter: saturate(0.9) contrast(1.06) brightness(0.86);
   transform: scale(1.03);
-  animation: intro-camera 5.2s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation: intro-camera 8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 
 .site-intro__veil {
@@ -2896,7 +2896,7 @@ a {
   content: "";
   transform: scaleX(0);
   transform-origin: left;
-  animation: intro-progress 5s linear forwards;
+  animation: intro-progress 8s linear forwards;
 }
 
 @keyframes intro-camera {

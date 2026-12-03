@@ -37,6 +37,7 @@ import { sitePath } from "../data/urls";
     const media = intro.querySelector<HTMLVideoElement>("video");
     const audio = intro.querySelector<HTMLAudioElement>("[data-intro-audio]");
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const introDuration = 8000;
     const audioVolume = 0.22;
     let audioFadeFrame = 0;
     let soundEnabled = false;
@@ -112,7 +113,7 @@ import { sitePath } from "../data/urls";
       window.addEventListener("keydown", (event) => {
         if (event.key === "Escape") closeIntro();
       }, { once: true });
-      window.setTimeout(closeIntro, 5200);
+      window.setTimeout(closeIntro, introDuration);
     }
   }
 </script>
