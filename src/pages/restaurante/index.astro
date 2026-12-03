@@ -20,6 +20,6 @@ import { sitePath } from "../../data/urls";
   </section>
 
   <section class="page-section page-section--sand" aria-labelledby="gallery-title">
-    <div class="content-width"><div class="page-section__heading"><p class="eyebrow eyebrow--light">El espacio</p><h2 id="gallery-title">Una casa hecha de capas.</h2></div><div class="gallery-mosaic">{restaurantGallery.map((item) => <figure><img src={sitePath(item.src)} alt={item.alt} width="1200" height="900" loading="lazy" /><figcaption>{item.label}</figcaption></figure>)}</div></div>
+    <div class="content-width"><div class="page-section__heading"><p class="eyebrow eyebrow--light">El espacio</p><h2 id="gallery-title">El espacio de Alsafir.</h2></div><div class="gallery-mosaic">{restaurantGallery.map((item) => <figure><img src={sitePath(item.src)} alt={item.alt} width="1200" height="900" loading="lazy" /><figcaption>{item.label}</figcaption></figure>)}</div></div>
   </section>
 </BaseLayout>

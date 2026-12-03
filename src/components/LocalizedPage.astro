@@ -6,7 +6,7 @@ import HomeExperience from "./HomeExperience.astro";
 import MenuCatalog from "./MenuCatalog.astro";
 import { homeGallery, homeSpecialties } from "../data/home";
 import { restaurantGallery } from "../data/restaurant";
-import { localeCopy, localizedGalleryAlts, localizedGalleryLabels, localizedPath, localizedRestaurantAlts, localizedSpecialtyAlts, localizedSpecialtyNames, localizedWeekdays, menuVariantCopy, type LocalePage, type SiteLocale } from "../data/locales";
+import { localeCopy, localizedGalleryAlts, localizedGalleryLabels, localizedPath, localizedRestaurantAlts, localizedRestaurantLabels, localizedSpecialtyAlts, localizedSpecialtyNames, localizedWeekdays, menuVariantCopy, type LocalePage, type SiteLocale } from "../data/locales";
 import { legalDocuments, type LegalPage } from "../data/legal";
 import { site, whatsappUrl } from "../data/site";
 import { sitePath } from "../data/urls";
@@ -30,7 +30,7 @@ const localeDays = localizedWeekdays[locale];
 const translatedHours = site.hours.week.map((entry, index) => ({ day: localeDays[index], hours: entry.hours }));
 const localizedSpecialties = homeSpecialties.map((item, index) => ({ ...item, name: localizedSpecialtyNames[locale][index], alt: localizedSpecialtyAlts[locale][index] }));
 const localizedGallery = homeGallery.map((item, index) => ({ ...item, label: localizedGalleryLabels[locale][index], alt: localizedGalleryAlts[locale][index] }));
-const localizedRestaurantGallery = restaurantGallery.map((item, index) => ({ ...item, alt: localizedRestaurantAlts[locale][index] }));
+const localizedRestaurantGallery = restaurantGallery.map((item, index) => ({ ...item, label: localizedRestaurantLabels[locale][index], alt: localizedRestaurantAlts[locale][index] }));
 const homeCopy = {
   eyebrow: copy.eyebrow,
   statsLabel: text.home.statsLabel,

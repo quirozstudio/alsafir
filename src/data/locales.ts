@@ -192,8 +192,13 @@ export const localizedGalleryAlts = {
 } as const;
 
 export const localizedRestaurantAlts = {
-  en: ["Alsafir table prepared with flowers and cutlery", "Decorative ceramics in the Alsafir space", "Arabic bread served in a basket", "Cheese bites with tomato and olives", "Date dessert with caramel and sesame"],
-  fr: ["Table d'Alsafir préparée avec fleurs et couverts", "Céramique décorative dans l'espace d'Alsafir", "Pain arabe servi dans une corbeille", "Bouchées de fromage avec tomate et olives", "Dessert aux dattes avec caramel et sésame"],
+  en: ["Alsafir table prepared with flowers and cutlery", "Alsafir outdoor terrace on Castillo de Maya", "Decorative ceramics in the Alsafir space", "Blue decorative ceramics in the Alsafir space", "Decorative bowl with Alsafir cards", "Golden Alsafir menu inside the restaurant"],
+  fr: ["Table d'Alsafir préparée avec fleurs et couverts", "Terrasse extérieure d'Alsafir à Castillo de Maya", "Céramique décorative dans l'espace d'Alsafir", "Céramique bleue décorative dans l'espace d'Alsafir", "Vasque décorative avec des cartes d'Alsafir", "Carte dorée d'Alsafir à l'intérieur du restaurant"],
+} as const;
+
+export const localizedRestaurantLabels = {
+  en: ["The table", "The terrace", "The details", "The ceramics", "The identity", "The menu in the dining room"],
+  fr: ["La table", "La terrasse", "Les détails", "La céramique", "L'identité", "La carte en salle"],
 } as const;
 
 export const localizedSpecialtyNames = {
