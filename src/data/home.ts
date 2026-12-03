@@ -43,4 +43,9 @@ export const homeGallery = [
   { src: "/media/photos/dips.webp", alt: "Dips árabes servidos en vajilla decorada", label: "Sabores de la mesa" },
   { src: "/media/photos/pastel-datiles.webp", alt: "Pastel de dátiles con caramelo y sésamo", label: "El dulce final" },
   { src: "/media/photos/vinos.webp", alt: "Vinos marroquíes junto al menú de Alsafir", label: "La sobremesa" },
+  { src: "/media/photos/cuscus-alsafir.webp", alt: "Cuscús de Alsafir servido en un tajín", label: "La cocina de la casa" },
+  { src: "/media/photos/hero-tajin.webp", alt: "Tajín de Alsafir servido en la mesa", label: "Tajines de la casa" },
+  { src: "/media/photos/hummus.webp", alt: "Hummus servido para compartir en Alsafir", label: "Para empezar" },
+  { src: "/media/photos/pan.webp", alt: "Pan árabe servido en una cesta en Alsafir", label: "La bienvenida" },
+  { src: "/media/photos/bocaditos.webp", alt: "Bocaditos de queso con tomate y aceitunas en Alsafir", label: "Bocados para compartir" },
 ] as const;

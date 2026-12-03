@@ -4,7 +4,7 @@ export type SiteLocale = "en" | "fr";
 export type LocalePage = "home" | "menu" | "menuInterior" | "menuExterior" | "menuDesserts" | "story" | "restaurant" | "recognition" | "celebrations" | "reservations" | "contact" | "legal" | "privacy" | "cookies";
 
 export const localeMeta = {
-  en: { language: "en", label: "English", short: "EN" },
+  en: { language: "en", label: "English", short: "IN" },
   fr: { language: "fr", label: "Français", short: "FR" },
 } as const;
 
@@ -177,8 +177,8 @@ export const localizedMenuItems = {
 } as const;
 
 export const localizedGalleryLabels = {
-  en: ["The terrace", "To share", "Table flavours", "The sweet ending", "After the meal"],
-  fr: ["La terrasse", "À partager", "Les saveurs de la table", "La touche sucrée", "L'après-repas"],
+  en: ["The terrace", "To share", "Table flavours", "The sweet ending", "After the meal", "House cuisine", "House tajines", "To begin", "A warm welcome", "Bites to share"],
+  fr: ["La terrasse", "À partager", "Les saveurs de la table", "La touche sucrée", "L'après-repas", "La cuisine de la maison", "Les tajines de la maison", "Pour commencer", "La bienvenue", "Bouchées à partager"],
 } as const;
 
 export const localizedSpecialtyAlts = {
@@ -187,8 +187,8 @@ export const localizedSpecialtyAlts = {
 } as const;
 
 export const localizedGalleryAlts = {
-  en: ["Alsafir terrace beneath the trees", "Golden samosas served with sauce", "Arabic dips served in decorated tableware", "Date cake with caramel and sesame", "Moroccan wines beside the Alsafir menu"],
-  fr: ["Terrasse d'Alsafir sous les arbres", "Samosas dorés servis avec leur sauce", "Crèmes arabes servies dans une vaisselle décorée", "Gâteau aux dattes avec caramel et sésame", "Vins marocains à côté de la carte d'Alsafir"],
+  en: ["Alsafir terrace beneath the trees", "Golden samosas served with sauce", "Arabic dips served in decorated tableware", "Date cake with caramel and sesame", "Moroccan wines beside the Alsafir menu", "Alsafir couscous served in a tagine", "House tajine served at Alsafir", "Hummus served to share at Alsafir", "Arabic bread served in a basket at Alsafir", "Cheese bites with tomato and olives at Alsafir"],
+  fr: ["Terrasse d'Alsafir sous les arbres", "Samosas dorés servis avec leur sauce", "Crèmes arabes servies dans une vaisselle décorée", "Gâteau aux dattes avec caramel et sésame", "Vins marocains à côté de la carte d'Alsafir", "Couscous d'Alsafir servi dans un tajine", "Tajine de la maison servi chez Alsafir", "Houmous servi à partager chez Alsafir", "Pain arabe servi dans une corbeille chez Alsafir", "Bouchées de fromage avec tomate et olives chez Alsafir"],
 } as const;
 
 export const localizedRestaurantAlts = {
