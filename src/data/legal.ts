@@ -62,7 +62,7 @@ const documents: Record<"es" | SiteLocale, Record<LegalPage, LegalDocument>> = {
       updated: "Última actualización: 2 de diciembre de 2026.",
       sections: [
         { heading: "Cookies utilizadas", paragraphs: ["La web no utiliza cookies propias de analítica, publicidad, personalización o seguimiento. Tampoco incorpora un gestor de analítica, píxeles publicitarios, iframes ni scripts de terceros para perfilar la navegación."] },
-        { heading: "Almacenamiento en el navegador", paragraphs: ["La web no utiliza localStorage, sessionStorage, IndexedDB ni otras tecnologías propias para guardar información de la persona usuaria. La introducción y la reproducción de vídeos no crean una cookie ni un registro dentro de la web."] },
+        { heading: "Almacenamiento en el navegador", paragraphs: ["La web no utiliza localStorage, sessionStorage, IndexedDB ni otras tecnologías propias para guardar información de la persona usuaria. La introducción, la música y la reproducción de vídeos no crean una cookie ni un registro dentro de la web."] },
         { heading: "Enlaces externos", paragraphs: ["Los enlaces a WhatsApp, Google Maps, Instagram, Guía Repsol y otras páginas externas se abren fuera de la web de Alsafir. Esos servicios pueden utilizar sus propias cookies y tecnologías cuando los visitas, de acuerdo con sus políticas. La web de Alsafir no instala esas cookies antes de que decidas abrir el servicio externo."] },
         { heading: "Cambios", paragraphs: ["Si se incorpora una herramienta que utilice cookies no exceptuadas o tecnologías equivalentes, esta política deberá actualizarse y se solicitará el consentimiento que resulte exigible antes de activarla."] },
       ],
@@ -110,7 +110,7 @@ const documents: Record<"es" | SiteLocale, Record<LegalPage, LegalDocument>> = {
       updated: "Last updated: 2 December 2026.",
       sections: [
         { heading: "Cookies used", paragraphs: ["The website does not use its own analytics, advertising, personalisation or tracking cookies. It also contains no analytics manager, advertising pixels, iframes or third-party scripts for profiling navigation."] },
-        { heading: "Browser storage", paragraphs: ["The website does not use localStorage, sessionStorage, IndexedDB or other own technologies to save visitor information. The intro and video playback do not create a cookie or a record within the website."] },
+        { heading: "Browser storage", paragraphs: ["The website does not use localStorage, sessionStorage, IndexedDB or other own technologies to save visitor information. The intro, its music and video playback do not create a cookie or a record within the website."] },
         { heading: "External links", paragraphs: ["Links to WhatsApp, Google Maps, Instagram, Guía Repsol and other external pages open outside the Alsafir website. Those services may use their own cookies and technologies when you visit them, according to their policies. Alsafir does not install those cookies before you choose to open the external service."] },
         { heading: "Changes", paragraphs: ["If a tool using non-exempt cookies or equivalent technologies is added, this policy will be updated and any required consent will be requested before activation."] },
       ],
@@ -158,7 +158,7 @@ const documents: Record<"es" | SiteLocale, Record<LegalPage, LegalDocument>> = {
       updated: "Dernière mise à jour : 2 décembre 2026.",
       sections: [
         { heading: "Cookies utilisés", paragraphs: ["Le site n'utilise pas de cookies propres d'analyse, de publicité, de personnalisation ou de suivi. Il n'intègre pas non plus de gestionnaire d'analyse, de pixels publicitaires, d'iframes ou de scripts tiers destinés au profilage de la navigation."] },
-        { heading: "Stockage dans le navigateur", paragraphs: ["Le site n'utilise pas localStorage, sessionStorage, IndexedDB ni d'autres technologies propres pour enregistrer des informations sur les visiteurs. L'introduction et la lecture des vidéos ne créent ni cookie ni enregistrement dans le site."] },
+        { heading: "Stockage dans le navigateur", paragraphs: ["Le site n'utilise pas localStorage, sessionStorage, IndexedDB ni d'autres technologies propres pour enregistrer des informations sur les visiteurs. L'introduction, sa musique et la lecture des vidéos ne créent ni cookie ni enregistrement dans le site."] },
         { heading: "Liens externes", paragraphs: ["Les liens vers WhatsApp, Google Maps, Instagram, Guía Repsol et d'autres pages externes s'ouvrent en dehors du site d'Alsafir. Ces services peuvent utiliser leurs propres cookies et technologies lorsque vous les visitez, selon leurs politiques. Alsafir n'installe pas ces cookies avant que vous choisissiez d'ouvrir le service externe."] },
         { heading: "Modifications", paragraphs: ["Si un outil utilisant des cookies non exemptés ou des technologies équivalentes est ajouté, cette politique sera mise à jour et tout consentement requis sera demandé avant son activation."] },
       ],

@@ -6,6 +6,9 @@ import { sitePath } from "../data/urls";
   <video class="site-intro__media" muted playsinline preload="none" poster={sitePath("/media/alsafir-tea-poster.jpg")} aria-hidden="true">
     <source src={sitePath("/media/alsafir-tea-web.mp4")} type="video/mp4" />
   </video>
+  <audio preload="none" data-intro-audio aria-hidden="true">
+    <source src={sitePath("/media/alsafir-intro-oud.mp3")} type="audio/mpeg" />
+  </audio>
   <div class="site-intro__veil" aria-hidden="true"></div>
   <div class="site-intro__grain" aria-hidden="true"></div>
 
@@ -17,6 +20,9 @@ import { sitePath } from "../data/urls";
     <p class="site-intro__tagline">Más de 30 años contigo</p>
   </div>
 
+  <button class="site-intro__sound" type="button" data-intro-sound aria-pressed="false">
+    <span data-intro-sound-label>Activar sonido</span>
+  </button>
   <button class="site-intro__skip" type="button" data-intro-skip>Saltar intro</button>
   <span class="site-intro__progress" aria-hidden="true"></span>
 </div>
@@ -26,12 +32,58 @@ import { sitePath } from "../data/urls";
 
   if (intro) {
     const skipButton = intro.querySelector<HTMLButtonElement>("[data-intro-skip]");
+    const soundButton = intro.querySelector<HTMLButtonElement>("[data-intro-sound]");
+    const soundLabel = intro.querySelector<HTMLElement>("[data-intro-sound-label]");
     const media = intro.querySelector<HTMLVideoElement>("video");
+    const audio = intro.querySelector<HTMLAudioElement>("[data-intro-audio]");
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const audioVolume = 0.22;
+    let audioFadeFrame = 0;
+    let soundEnabled = false;
     let closing = false;
+
+    const setSoundButton = (enabled: boolean) => {
+      soundEnabled = enabled;
+      soundButton?.setAttribute("aria-pressed", String(enabled));
+      if (soundLabel) soundLabel.textContent = enabled ? "Silenciar" : "Activar sonido";
+    };
+
+    const fadeAudioTo = (target: number, duration: number) => {
+      if (!audio) return;
+      window.cancelAnimationFrame(audioFadeFrame);
+      const from = audio.volume;
+      const startedAt = performance.now();
+      const tick = (now: number) => {
+        const progress = Math.min((now - startedAt) / duration, 1);
+        audio.volume = from + (target - from) * progress;
+        if (progress < 1) audioFadeFrame = window.requestAnimationFrame(tick);
+      };
+      audioFadeFrame = window.requestAnimationFrame(tick);
+    };
+
+    const startAudio = () => {
+      if (!audio) return;
+      audio.volume = 0;
+      audio.load();
+      void audio.play().then(() => {
+        fadeAudioTo(audioVolume, 900);
+        setSoundButton(true);
+      }).catch(() => {
+        setSoundButton(false);
+      });
+    };
+
+    const stopAudio = () => {
+      if (!audio || !soundEnabled) return;
+      fadeAudioTo(0, 700);
+      window.setTimeout(() => audio.pause(), 700);
+      setSoundButton(false);
+    };
+
     const closeIntro = () => {
       if (closing) return;
       closing = true;
+      stopAudio();
       intro.classList.add("is-leaving");
       document.body.classList.remove("intro-is-active");
 
@@ -44,6 +96,13 @@ import { sitePath } from "../data/urls";
       intro.hidden = false;
       document.body.classList.add("intro-is-active");
       skipButton?.addEventListener("click", closeIntro, { once: true });
+      soundButton?.addEventListener("click", () => {
+        if (soundEnabled) {
+          stopAudio();
+        } else {
+          startAudio();
+        }
+      });
       media?.addEventListener("ended", closeIntro, { once: true });
       if (media) {
         media.preload = "auto";

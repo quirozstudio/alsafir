@@ -2844,10 +2844,10 @@ a {
   animation: intro-fade-up 900ms 2.9s ease forwards;
 }
 
+.site-intro__sound,
 .site-intro__skip {
   position: absolute;
   top: clamp(1.25rem, 4vw, 2.5rem);
-  right: clamp(1.25rem, 4vw, 2.5rem);
   min-height: 2.5rem;
   padding: 0.65rem 0.9rem;
   border: 1px solid rgb(230 214 189 / 0.45);
@@ -2860,6 +2860,16 @@ a {
   animation: intro-fade-up 700ms 500ms ease forwards;
 }
 
+.site-intro__sound {
+  left: clamp(1.25rem, 4vw, 2.5rem);
+}
+
+.site-intro__skip {
+  right: clamp(1.25rem, 4vw, 2.5rem);
+}
+
+.site-intro__sound:hover,
+.site-intro__sound:focus-visible,
 .site-intro__skip:hover,
 .site-intro__skip:focus-visible {
   border-color: var(--al-gold);
