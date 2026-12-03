@@ -54,7 +54,7 @@ import { sitePath } from "../data/urls";
       const from = audio.volume;
       const startedAt = performance.now();
       const tick = (now: number) => {
-        const progress = Math.min((now - startedAt) / duration, 1);
+        const progress = Math.min(Math.max((now - startedAt) / duration, 0), 1);
         audio.volume = from + (target - from) * progress;
         if (progress < 1) audioFadeFrame = window.requestAnimationFrame(tick);
       };
