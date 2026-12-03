@@ -1466,12 +1466,6 @@ a {
   text-transform: uppercase;
 }
 
-.reference-kitchen__slide figcaption strong {
-  font-family: var(--font-display);
-  font-size: clamp(1.6rem, 3vw, 2.6rem);
-  font-weight: 400;
-}
-
 .reference-kitchen__status {
   position: absolute;
   right: 6.8rem;

@@ -98,13 +98,13 @@ const openingSchedule = site.hours.week.map((entry) => entry.hours);
       <div class="reference-kitchen__image reference-kitchen__carousel" data-kitchen-carousel aria-label={copy.kitchenAriaLabel ?? "Platos de Alsafir"}>
       <div class="reference-kitchen__slides">
         {specialties.map((item, index) => (
-          <figure class:list={["reference-kitchen__slide", index === 0 && "is-active"]} data-kitchen-slide data-kitchen-label={item.name} aria-hidden={index === 0 ? undefined : "true"}>
+          <figure class:list={["reference-kitchen__slide", index === 0 && "is-active"]} data-kitchen-slide aria-hidden={index === 0 ? undefined : "true"}>
             <img src={sitePath(item.image)} alt={item.alt} width="1200" height="1600" loading={index === 0 ? "eager" : "lazy"} />
-            <figcaption><span>{String(index + 1).padStart(2, "0")} / {String(specialties.length).padStart(2, "0")}</span><strong>{item.name}</strong></figcaption>
+            <figcaption><span>{String(index + 1).padStart(2, "0")} / {String(specialties.length).padStart(2, "0")}</span></figcaption>
           </figure>
         ))}
       </div>
-      <p class="reference-kitchen__status" data-kitchen-status aria-live="polite">01 / {String(specialties.length).padStart(2, "0")} · {specialties[0].name}</p>
+      <p class="reference-kitchen__status" data-kitchen-status aria-live="polite">01 / {String(specialties.length).padStart(2, "0")}</p>
       <div class="reference-kitchen__controls" aria-label={copy.kitchenAriaLabel ?? "Controles de platos"}>
         <button class="reference-kitchen__control" type="button" data-kitchen-prev aria-label={copy.previousDishLabel ?? "Plato anterior"}>←</button>
         <button class="reference-kitchen__control" type="button" data-kitchen-next aria-label={copy.nextDishLabel ?? "Siguiente plato"}>→</button>
@@ -188,8 +188,7 @@ const openingSchedule = site.hours.week.map((entry) => entry.hours);
         slide.classList.toggle("is-active", isActive);
         slide.setAttribute("aria-hidden", String(!isActive));
       });
-      const currentLabel = slides[activeIndex]?.dataset.kitchenLabel;
-      if (status && currentLabel) status.textContent = `${String(activeIndex + 1).padStart(2, "0")} / ${String(slides.length).padStart(2, "0")} · ${currentLabel}`;
+      if (status) status.textContent = `${String(activeIndex + 1).padStart(2, "0")} / ${String(slides.length).padStart(2, "0")}`;
     };
 
     const stopAutoplay = () => {
