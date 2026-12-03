@@ -30,6 +30,9 @@ interface HomeCopy {
   galleryLead: string;
   galleryEmphasis: string;
   galleryText: string;
+  galleryAriaLabel?: string;
+  previousGalleryLabel?: string;
+  nextGalleryLabel?: string;
   restaurantCta: string;
   historyEyebrow: string;
   historyLead: string;
@@ -122,14 +125,30 @@ const openingSchedule = site.hours.week.map((entry) => entry.hours);
       <h2 id="gallery-title">{copy.galleryLead}<br /><em>{copy.galleryEmphasis}</em></h2>
       <p>{copy.galleryText}</p>
       <a class="reference-text-link" href={restaurantHref}>{copy.restaurantCta} <ReferenceIcon name="arrow" /></a>
+      <div class="reference-gallery__controls" aria-label={copy.galleryAriaLabel ?? "Galería de fotos"}>
+        <span class="reference-gallery__status" data-gallery-status aria-live="polite">01 / {String(gallery.length).padStart(2, "0")} · {gallery[0].label}</span>
+        <div class="reference-gallery__buttons">
+          <button class="reference-gallery__control" type="button" data-gallery-prev aria-label={copy.previousGalleryLabel ?? "Foto anterior"}>←</button>
+          <button class="reference-gallery__control" type="button" data-gallery-next aria-label={copy.nextGalleryLabel ?? "Foto siguiente"}>→</button>
+        </div>
+      </div>
     </div>
-    <div class="reference-gallery__grid">
-      {gallery.map((item, index) => (
-        <figure class:list={["reference-gallery__item", index === 0 && "reference-gallery__item--feature"]}>
-          <img src={sitePath(item.src)} alt={item.alt} width="1200" height="900" loading="lazy" />
-          <figcaption>{item.label}</figcaption>
-        </figure>
-      ))}
+    <div class="reference-gallery__carousel" data-gallery-carousel aria-label={copy.galleryAriaLabel ?? "Galería de fotos"}>
+      <div class="reference-gallery__stage">
+        {gallery.map((item, index) => (
+          <figure class:list={["reference-gallery__slide", index === 0 && "is-active"]} data-gallery-slide data-gallery-label={item.label} aria-hidden={index === 0 ? undefined : "true"}>
+            <img src={sitePath(item.src)} alt={item.alt} width="1086" height="1448" loading={index === 0 ? "eager" : "lazy"} />
+            <figcaption>{item.label}</figcaption>
+          </figure>
+        ))}
+      </div>
+      <div class="reference-gallery__thumbs" aria-label={copy.galleryAriaLabel ?? "Galería de fotos"}>
+        {gallery.map((item, index) => (
+          <button class="reference-gallery__thumb" type="button" data-gallery-thumb={index} aria-pressed={index === 0 ? "true" : "false"} aria-label={`${item.label}, ${index + 1} / ${gallery.length}`}>
+            <img src={sitePath(item.src)} alt="" width="1086" height="1448" loading="lazy" aria-hidden="true" />
+          </button>
+        ))}
+      </div>
     </div>
   </section>
 
@@ -190,6 +209,53 @@ const openingSchedule = site.hours.week.map((entry) => entry.hours);
     kitchenCarousel.addEventListener("mouseleave", startAutoplay);
     kitchenCarousel.addEventListener("focusin", stopAutoplay);
     kitchenCarousel.addEventListener("focusout", startAutoplay);
+    startAutoplay();
+  }
+</script>
+
+<script>
+  const galleryCarousel = document.querySelector<HTMLElement>("[data-gallery-carousel]");
+
+  if (galleryCarousel) {
+    const slides = Array.from(galleryCarousel.querySelectorAll<HTMLElement>("[data-gallery-slide]"));
+    const thumbnails = Array.from(galleryCarousel.querySelectorAll<HTMLButtonElement>("[data-gallery-thumb]"));
+    const previousButton = document.querySelector<HTMLButtonElement>("[data-gallery-prev]");
+    const nextButton = document.querySelector<HTMLButtonElement>("[data-gallery-next]");
+    const status = document.querySelector<HTMLElement>("[data-gallery-status]");
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let activeIndex = 0;
+    let autoplayId: number | undefined;
+
+    const setActive = (nextIndex: number) => {
+      activeIndex = (nextIndex + slides.length) % slides.length;
+      slides.forEach((slide, index) => {
+        const isActive = index === activeIndex;
+        slide.classList.toggle("is-active", isActive);
+        slide.setAttribute("aria-hidden", String(!isActive));
+      });
+      thumbnails.forEach((thumbnail, index) => thumbnail.setAttribute("aria-pressed", String(index === activeIndex)));
+      const currentLabel = slides[activeIndex]?.dataset.galleryLabel;
+      if (status && currentLabel) status.textContent = `${String(activeIndex + 1).padStart(2, "0")} / ${String(slides.length).padStart(2, "0")} · ${currentLabel}`;
+    };
+
+    const stopAutoplay = () => {
+      if (autoplayId !== undefined) window.clearInterval(autoplayId);
+      autoplayId = undefined;
+    };
+
+    const startAutoplay = () => {
+      if (reducedMotion || slides.length < 2) return;
+      stopAutoplay();
+      autoplayId = window.setInterval(() => setActive(activeIndex + 1), 5600);
+    };
+
+    previousButton?.addEventListener("click", () => { setActive(activeIndex - 1); startAutoplay(); });
+    nextButton?.addEventListener("click", () => { setActive(activeIndex + 1); startAutoplay(); });
+    thumbnails.forEach((thumbnail, index) => thumbnail.addEventListener("click", () => { setActive(index); startAutoplay(); }));
+    galleryCarousel.addEventListener("mouseenter", stopAutoplay);
+    galleryCarousel.addEventListener("mouseleave", startAutoplay);
+    galleryCarousel.addEventListener("focusin", stopAutoplay);
+    galleryCarousel.addEventListener("focusout", startAutoplay);
     startAutoplay();
   }
 </script>
