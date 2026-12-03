@@ -199,7 +199,7 @@ const openingSchedule = site.hours.week.map((entry) => entry.hours);
     const startAutoplay = () => {
       if (reducedMotion || slides.length < 2) return;
       stopAutoplay();
-      autoplayId = window.setInterval(() => setActive(activeIndex + 1), 4200);
+      autoplayId = window.setInterval(() => setActive(activeIndex + 1), 3000);
     };
 
     previousButton?.addEventListener("click", () => { setActive(activeIndex - 1); startAutoplay(); });
@@ -246,7 +246,7 @@ const openingSchedule = site.hours.week.map((entry) => entry.hours);
     const startAutoplay = () => {
       if (reducedMotion || slides.length < 2 || isFocused) return;
       stopAutoplay();
-      autoplayId = window.setInterval(() => setActive(activeIndex + 1), 4200);
+      autoplayId = window.setInterval(() => setActive(activeIndex + 1), 3000);
     };
 
     previousButton?.addEventListener("click", () => { setActive(activeIndex - 1); startAutoplay(); });
