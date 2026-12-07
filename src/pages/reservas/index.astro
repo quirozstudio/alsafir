@@ -59,7 +59,7 @@ import { reservationTimeWindows } from "../../data/site";
 </BaseLayout>
 
 <script define:vars={{ reservationTimeWindows }}>
-  const form = document.querySelector<HTMLFormElement>("#reservation-form");
+  const form = document.querySelector("#reservation-form");
   const whatsappNumber = "34680604263";
   const timeField = form?.querySelector('input[name="time"]');
   const reservationTimeError = "Elige una hora entre 12:30 y 15:30 o entre 19:30 y 22:45.";

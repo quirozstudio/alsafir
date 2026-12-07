@@ -94,7 +94,7 @@ const structuredData = page === "home" ? restaurantSchema() : isMenuPage ? [brea
 </BaseLayout>
 
 {page === "reservations" && <script define:vars={{ locale, text: text.reservations, whatsappNumber: "34680604263", reservationTimeWindows }}>
-  const form = document.querySelector<HTMLFormElement>(".localized-reservation-form");
+  const form = document.querySelector(".localized-reservation-form");
   const timeField = form?.querySelector('input[name="time"]');
 
   const toMinutes = (value) => {
