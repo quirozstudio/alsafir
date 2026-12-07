@@ -12,7 +12,7 @@ interface Props {
 
 const { locale, kind } = Astro.props;
 const document = legalDocuments[locale][kind];
-const publicUrl = publicSiteUrl ?? "https://quirozstudio.github.io/alsafir/";
+const publicUrl = publicSiteUrl ?? "https://restaurantealsafirpamplona.es/";
 const tokenValues: Record<string, string> = {
   "{{business}}": site.name,
   "{{nif}}": site.taxId,

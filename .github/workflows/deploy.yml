@@ -18,8 +18,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     env:
-      PUBLIC_SITE_URL: https://quirozstudio.github.io/alsafir/
-      PUBLIC_SITE_BASE: /alsafir
+      PUBLIC_SITE_URL: https://restaurantealsafirpamplona.es/
     steps:
       - name: Checkout
         uses: actions/checkout@v4

@@ -20,7 +20,7 @@ La portada usa una fotografía gastronómica propia seleccionada para reconstrui
 
 ## Estado SEO
 
-En local se sirven `robots.txt` y `sitemap.xml` en modo no indexable. El despliegue de GitHub Pages define `PUBLIC_SITE_URL=https://quirozstudio.github.io/alsafir/`, activando canonical, Open Graph absoluto, sitemap y `robots.txt` rastreable.
+En local se sirven `robots.txt` y `sitemap.xml` en modo no indexable. El despliegue de GitHub Pages define `PUBLIC_SITE_URL=https://restaurantealsafirpamplona.es/`, activando canonical, Open Graph absoluto, sitemap y `robots.txt` rastreable.
 
 ## Datos confirmados de cliente
 
