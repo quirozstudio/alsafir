@@ -67,4 +67,9 @@ export const site = {
   },
 } as const;
 
+export const reservationTimeWindows = [
+  { start: "12:30", end: "15:30" },
+  { start: "19:30", end: "22:45" },
+] as const;
+
 export const whatsappUrl = `https://wa.me/${site.reservation.number.replace(/\s/g, "")}`;

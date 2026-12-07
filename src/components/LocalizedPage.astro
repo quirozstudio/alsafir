@@ -8,7 +8,7 @@ import { homeGallery, homeSpecialties } from "../data/home";
 import { restaurantGallery } from "../data/restaurant";
 import { localeCopy, localizedGalleryAlts, localizedGalleryLabels, localizedPath, localizedRestaurantAlts, localizedRestaurantLabels, localizedSpecialtyAlts, localizedSpecialtyNames, localizedWeekdays, menuVariantCopy, type LocalePage, type SiteLocale } from "../data/locales";
 import { legalDocuments, type LegalPage } from "../data/legal";
-import { site, whatsappUrl } from "../data/site";
+import { reservationTimeWindows, site, whatsappUrl } from "../data/site";
 import { sitePath } from "../data/urls";
 import { breadcrumbSchema, menuSchema, restaurantSchema } from "../data/structured";
 
@@ -86,16 +86,41 @@ const structuredData = page === "home" ? restaurantSchema() : isMenuPage ? [brea
 
   {page === "celebrations" && <><InnerHero eyebrow={copy.eyebrow} title={copy.heroTitle} intro={copy.heroIntro} image="/media/photos/mesa.webp" alt={locale === "en" ? "A table prepared at Alsafir" : "Table préparée chez Alsafir"} /><section class="page-section"><div class="content-width editorial-grid"><div class="editorial-copy"><p>{copy.text}</p><p>{copy.christmas}</p><a class="button button--dark" href={path("reservations")}>{copy.cta}<span aria-hidden="true">↗</span></a></div><figure class="editorial-image"><img src={sitePath("/media/photos/comedor-alsafir.webp")} alt={locale === "en" ? "Alsafir dining room prepared to welcome groups" : "Salle d'Alsafir préparée pour accueillir des groupes"} width="1400" height="1100" /></figure></div></section></>}
 
-  {page === "reservations" && <><InnerHero eyebrow={copy.eyebrow} title={copy.heroTitle} intro={copy.heroIntro} image="/media/photos/mesa.webp" alt={locale === "en" ? "Table prepared at Alsafir" : "Table préparée chez Alsafir"} /><section class="page-section" aria-labelledby="localized-booking-title"><div class="content-width reservation-layout"><div class="editorial-copy"><p class="eyebrow eyebrow--light">{copy.eyebrow}</p><h2 id="localized-booking-title">{copy.heading}</h2><p>{copy.intro}</p></div><form class="reservation-form localized-reservation-form" data-locale={locale}><div class="reservation-form__grid"><label><span>{copy.name}</span><input name="name" type="text" autocomplete="name" required placeholder={copy.namePlaceholder} /></label><label><span>{copy.guests}</span><input name="guests" type="number" min="1" max="30" required placeholder="2" /></label><label><span>{copy.date}</span><input name="date" type="date" required /></label><label><span>{copy.time}</span><input name="time" type="time" required /></label></div><label><span>{copy.occasion}</span><select name="occasion"><option>{copy.table}</option><option>{copy.company}</option><option>{copy.group}</option></select></label><label><span>{copy.notes} <small>({copy.optional})</small></span><textarea name="notes" rows="4" placeholder={copy.notesPlaceholder}></textarea></label><button class="button button--whatsapp" type="submit">{copy.book} <span aria-hidden="true">↗</span></button></form></div></section></>}
+  {page === "reservations" && <><InnerHero eyebrow={copy.eyebrow} title={copy.heroTitle} intro={copy.heroIntro} image="/media/photos/mesa.webp" alt={locale === "en" ? "Table prepared at Alsafir" : "Table préparée chez Alsafir"} /><section class="page-section" aria-labelledby="localized-booking-title"><div class="content-width reservation-layout"><div class="editorial-copy"><p class="eyebrow eyebrow--light">{copy.eyebrow}</p><h2 id="localized-booking-title">{copy.heading}</h2><p>{copy.intro}</p></div><form class="reservation-form localized-reservation-form" data-locale={locale}><div class="reservation-form__grid"><label><span>{copy.name}</span><input name="name" type="text" autocomplete="name" required placeholder={copy.namePlaceholder} /></label><label><span>{copy.guests}</span><input name="guests" type="number" min="1" max="30" required placeholder="2" /></label><label><span>{copy.date}</span><input name="date" type="date" required /></label><label><span>{copy.time}</span><input name="time" type="time" min="12:30" max="22:45" required aria-describedby="localized-reservation-time-hint" /><small id="localized-reservation-time-hint">{copy.timeHint}</small></label></div><label><span>{copy.occasion}</span><select name="occasion"><option>{copy.table}</option><option>{copy.company}</option><option>{copy.group}</option></select></label><label><span>{copy.notes} <small>({copy.optional})</small></span><textarea name="notes" rows="4" placeholder={copy.notesPlaceholder}></textarea></label><button class="button button--whatsapp" type="submit">{copy.book} <span aria-hidden="true">↗</span></button></form></div></section></>}
 
   {page === "contact" && <><InnerHero eyebrow={copy.eyebrow} title={copy.heroTitle} intro={copy.heroIntro} image="/media/photos/fachada-dia.webp" alt={locale === "en" ? "Alsafir facade in Pamplona" : "Façade d'Alsafir à Pampelune"} /><section class="page-section"><div class="content-width contact-layout"><div class="editorial-copy"><p class="eyebrow eyebrow--light">{copy.where}</p><h2>{copy.whereTitle}</h2><p>{copy.whereText}</p><div class="contact-panel__actions"><a class="button button--dark" href={mapUrl} target="_blank" rel="noreferrer">{copy.directions} <span aria-hidden="true">↗</span></a><a class="button button--dark" href={site.reviews.url} target="_blank" rel="noreferrer">{copy.reviews} <span aria-hidden="true">↗</span></a><a class="button button--primary" href={path("reservations")}>{copy.reserve}</a></div></div><aside class="contact-panel"><p class="eyebrow eyebrow--light">{copy.details}</p><dl class="contact-list"><div><dt>{copy.address}</dt><dd>{site.address.street}<small>{copy.postal}</small></dd></div><div><dt>{copy.bookings}</dt><dd><a href={whatsappUrl}>WhatsApp · {site.reservation.number}</a><small>{copy.availability}</small></dd></div><div><dt>{copy.instagram}</dt><dd><a href={site.social.instagram} target="_blank" rel="noreferrer">@restaurantealsafirpamplona ↗</a></dd></div><div><dt>{copy.phone}</dt><dd><a href={`tel:${site.phone.value.replace(/\s/g, "")}`}>{site.phone.value}</a></dd></div><div><dt>{copy.hours}</dt><dd><ul class="hours-list">{translatedHours.map((entry) => <li><span>{entry.day}</span><span>{entry.hours}</span></li>)}</ul><small>{copy.hoursNote}</small></dd></div></dl></aside></div></section></>}
 
   {legalPage && <LegalDocument locale={locale} kind={legalPage} />}
 </BaseLayout>
 
-{page === "reservations" && <script define:vars={{ locale, text: text.reservations, whatsappNumber: "34680604263" }}>
+{page === "reservations" && <script define:vars={{ locale, text: text.reservations, whatsappNumber: "34680604263", reservationTimeWindows }}>
   const form = document.querySelector<HTMLFormElement>(".localized-reservation-form");
+  const timeField = form?.querySelector('input[name="time"]');
+
+  const toMinutes = (value) => {
+    const [hours, minutes] = value.split(":").map(Number);
+    return hours * 60 + minutes;
+  };
+
+  const validateReservationTime = () => {
+    const value = timeField?.value ?? "";
+    const allowed = !value || reservationTimeWindows.some(({ start, end }) => {
+      const current = toMinutes(value);
+      return current >= toMinutes(start) && current <= toMinutes(end);
+    });
+    timeField?.setCustomValidity(allowed ? "" : text.timeError);
+    return allowed;
+  };
+
+  timeField?.addEventListener("input", validateReservationTime);
+  timeField?.addEventListener("change", validateReservationTime);
+
   form?.addEventListener("submit", (event) => {
+    if (!validateReservationTime()) {
+      event.preventDefault();
+      timeField?.reportValidity();
+      return;
+    }
     event.preventDefault();
     const values = new FormData(form);
     const dateValue = String(values.get("date") ?? "");

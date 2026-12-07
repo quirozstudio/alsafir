@@ -4,6 +4,7 @@ import Breadcrumbs from "../../components/Breadcrumbs.astro";
 import InnerHero from "../../components/InnerHero.astro";
 import { pageMeta } from "../../data/seo";
 import { breadcrumbSchema } from "../../data/structured";
+import { reservationTimeWindows } from "../../data/site";
 
 ---
 
@@ -35,7 +36,8 @@ import { breadcrumbSchema } from "../../data/structured";
           </label>
           <label>
             <span>Hora</span>
-            <input name="time" type="time" required />
+            <input name="time" type="time" min="12:30" max="22:45" required aria-describedby="reservation-time-hint" />
+            <small id="reservation-time-hint">Comida: 12:30–15:30 · Cena: 19:30–22:45</small>
           </label>
         </div>
         <label>
@@ -56,11 +58,36 @@ import { breadcrumbSchema } from "../../data/structured";
   </section>
 </BaseLayout>
 
-<script>
+<script define:vars={{ reservationTimeWindows }}>
   const form = document.querySelector<HTMLFormElement>("#reservation-form");
   const whatsappNumber = "34680604263";
+  const timeField = form?.querySelector('input[name="time"]');
+  const reservationTimeError = "Elige una hora entre 12:30 y 15:30 o entre 19:30 y 22:45.";
+
+  const toMinutes = (value) => {
+    const [hours, minutes] = value.split(":").map(Number);
+    return hours * 60 + minutes;
+  };
+
+  const validateReservationTime = () => {
+    const value = timeField?.value ?? "";
+    const allowed = !value || reservationTimeWindows.some(({ start, end }) => {
+      const current = toMinutes(value);
+      return current >= toMinutes(start) && current <= toMinutes(end);
+    });
+    timeField?.setCustomValidity(allowed ? "" : reservationTimeError);
+    return allowed;
+  };
+
+  timeField?.addEventListener("input", validateReservationTime);
+  timeField?.addEventListener("change", validateReservationTime);
 
   form?.addEventListener("submit", (event) => {
+    if (!validateReservationTime()) {
+      event.preventDefault();
+      timeField?.reportValidity();
+      return;
+    }
     event.preventDefault();
     const values = new FormData(form);
     const dateValue = String(values.get("date") ?? "");
