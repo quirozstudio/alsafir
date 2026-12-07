@@ -7,7 +7,7 @@ import { sitePath } from "../data/urls";
     <source src={sitePath("/media/alsafir-tea-web.mp4")} type="video/mp4" />
   </video>
   <audio preload="none" data-intro-audio aria-hidden="true">
-    <source src={sitePath("/media/alsafir-intro-oud.mp3")} type="audio/mpeg" />
+    <source src={sitePath("/media/audio/arabemusic-intro.mp3")} type="audio/mpeg" />
   </audio>
   <div class="site-intro__veil" aria-hidden="true"></div>
   <div class="site-intro__grain" aria-hidden="true"></div>
@@ -37,9 +37,12 @@ import { sitePath } from "../data/urls";
     const media = intro.querySelector<HTMLVideoElement>("video");
     const audio = intro.querySelector<HTMLAudioElement>("[data-intro-audio]");
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const introDuration = 12000;
+    const introDuration = 10000;
     const audioVolume = 0.22;
+    const audioFadeDuration = 1800;
     let audioFadeFrame = 0;
+    let audioStopTimer = 0;
+    let audioFadeTimer = 0;
     let soundEnabled = false;
     let closing = false;
 
@@ -63,10 +66,12 @@ import { sitePath } from "../data/urls";
     };
 
     const startAudio = () => {
-      if (!audio) return;
+      if (!audio || closing) return;
+      window.clearTimeout(audioStopTimer);
       audio.volume = 0;
       audio.load();
       void audio.play().then(() => {
+        if (closing) return;
         fadeAudioTo(audioVolume, 900);
         setSoundButton(true);
       }).catch(() => {
@@ -74,16 +79,22 @@ import { sitePath } from "../data/urls";
       });
     };
 
-    const stopAudio = () => {
-      if (!audio || !soundEnabled) return;
-      fadeAudioTo(0, 1100);
-      window.setTimeout(() => audio.pause(), 1100);
+    const stopAudio = (duration = audioFadeDuration) => {
+      if (!audio) return;
+      window.clearTimeout(audioStopTimer);
+      if (audio.paused && !soundEnabled) return;
+      fadeAudioTo(0, duration);
+      audioStopTimer = window.setTimeout(() => {
+        audio.pause();
+        audio.currentTime = 0;
+      }, duration);
       setSoundButton(false);
     };
 
     const closeIntro = () => {
       if (closing) return;
       closing = true;
+      window.clearTimeout(audioFadeTimer);
       stopAudio();
       intro.classList.add("is-leaving");
       document.body.classList.remove("intro-is-active");
@@ -110,6 +121,10 @@ import { sitePath } from "../data/urls";
         media.load();
         void media.play().catch(() => undefined);
       }
+      startAudio();
+      audioFadeTimer = window.setTimeout(() => {
+        if (soundEnabled) fadeAudioTo(0, audioFadeDuration);
+      }, introDuration - audioFadeDuration);
       window.addEventListener("keydown", (event) => {
         if (event.key === "Escape") closeIntro();
       }, { once: true });
