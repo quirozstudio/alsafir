@@ -38,6 +38,7 @@ import { sitePath } from "../data/urls";
     const audio = intro.querySelector<HTMLAudioElement>("[data-intro-audio]");
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const introDuration = 10000;
+    const audioAfterIntroDuration = 12000;
     const audioVolume = 0.22;
     const audioFadeDuration = 1800;
     let audioFadeFrame = 0;
@@ -95,7 +96,7 @@ import { sitePath } from "../data/urls";
       if (closing) return;
       closing = true;
       window.clearTimeout(audioFadeTimer);
-      stopAudio();
+      if (soundEnabled) audioFadeTimer = window.setTimeout(() => stopAudio(), audioAfterIntroDuration);
       intro.classList.add("is-leaving");
       document.body.classList.remove("intro-is-active");
 
@@ -122,9 +123,6 @@ import { sitePath } from "../data/urls";
         void media.play().catch(() => undefined);
       }
       startAudio();
-      audioFadeTimer = window.setTimeout(() => {
-        if (soundEnabled) fadeAudioTo(0, audioFadeDuration);
-      }, introDuration - audioFadeDuration);
       window.addEventListener("keydown", (event) => {
         if (event.key === "Escape") closeIntro();
       }, { once: true });
