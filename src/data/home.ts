@@ -38,14 +38,14 @@ export const homeSpecialties = [
 ] as const;
 
 export const homeGallery = [
-  { src: "/media/photos/gallery/alsafir-gallery-trio-dips.webp", alt: "Trío de dips árabes servido en Alsafir", label: "Dips para compartir" },
-  { src: "/media/photos/gallery/alsafir-gallery-tajin-carne-frutos-secos.webp", alt: "Tajín de carne y frutos secos servido en Alsafir", label: "Tajines de la casa" },
-  { src: "/media/photos/gallery/alsafir-gallery-rollitos.webp", alt: "Rollitos crujientes con carne y lechuga en Alsafir", label: "Bocados crujientes" },
+  { src: "/media/photos/gallery/alsafir-gallery-trio-dips.webp", alt: "Trío de dips árabes servido en Alsafir", label: "Tajín de cordero con ciruelas y piñones" },
+  { src: "/media/photos/gallery/alsafir-gallery-tajin-carne-frutos-secos.webp", alt: "Tajín de carne y frutos secos servido en Alsafir", label: "Tajín de cordero con ciruelas y piñones" },
+  { src: "/media/photos/gallery/alsafir-gallery-rollitos.webp", alt: "Rollitos crujientes con carne y lechuga en Alsafir", label: "Briwat y Kananet" },
   { src: "/media/photos/gallery/alsafir-gallery-hummus.webp", alt: "Hummus con tomate servido en Alsafir", label: "Hummus de la casa" },
   { src: "/media/photos/gallery/alsafir-gallery-ensalada.webp", alt: "Ensalada de colores servida en Alsafir", label: "Una mesa de colores" },
-  { src: "/media/photos/gallery/alsafir-gallery-dip-verde.webp", alt: "Dip verde con tomate y aceituna servido en Alsafir", label: "Sabores para empezar" },
-  { src: "/media/photos/gallery/alsafir-gallery-timbal-cuscus.webp", alt: "Timbal de cuscús sobre lechuga en Alsafir", label: "Cuscús de la casa" },
-  { src: "/media/photos/gallery/alsafir-gallery-postre.webp", alt: "Postre cremoso con nata y migas en Alsafir", label: "El final dulce" },
+  { src: "/media/photos/gallery/alsafir-gallery-dip-verde.webp", alt: "Dip verde con tomate y aceituna servido en Alsafir", label: "Cremas variadas" },
+  { src: "/media/photos/gallery/alsafir-gallery-timbal-cuscus.webp", alt: "Timbal de cuscús sobre lechuga en Alsafir", label: "Ensalada tabulé" },
+  { src: "/media/photos/gallery/alsafir-gallery-postre.webp", alt: "Postre cremoso con nata y migas en Alsafir", label: "Crema de arroz con menta" },
   { src: "/media/photos/gallery/alsafir-gallery-ceramica-azul.webp", alt: "Cerámica azul sobre una balda de madera en Alsafir", label: "Cerámica azul" },
   { src: "/media/photos/gallery/alsafir-gallery-cuenco-verde.webp", alt: "Cuenco verde con tarjetas de Restaurante Alsafir", label: "La identidad de la casa" },
   { src: "/media/photos/gallery/alsafir-gallery-menu-dorado.webp", alt: "Menú dorado de Alsafir sobre la barra del restaurante", label: "El menú" },
