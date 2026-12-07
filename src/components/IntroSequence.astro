@@ -38,12 +38,10 @@ import { sitePath } from "../data/urls";
     const audio = intro.querySelector<HTMLAudioElement>("[data-intro-audio]");
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const introDuration = 10000;
-    const audioAfterIntroDuration = 12000;
     const audioVolume = 0.22;
-    const audioFadeDuration = 1800;
+    const audioFadeDuration = 14000;
     let audioFadeFrame = 0;
     let audioStopTimer = 0;
-    let audioFadeTimer = 0;
     let soundEnabled = false;
     let closing = false;
 
@@ -95,8 +93,7 @@ import { sitePath } from "../data/urls";
     const closeIntro = () => {
       if (closing) return;
       closing = true;
-      window.clearTimeout(audioFadeTimer);
-      if (soundEnabled) audioFadeTimer = window.setTimeout(() => stopAudio(), audioAfterIntroDuration);
+      if (soundEnabled) stopAudio();
       intro.classList.add("is-leaving");
       document.body.classList.remove("intro-is-active");
 
