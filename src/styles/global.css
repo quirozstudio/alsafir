@@ -2191,11 +2191,40 @@ a {
 }
 
 .inner-hero--story {
+  position: relative;
   background: var(--al-coffee);
 }
 
+.inner-hero--story .inner-hero__inner {
+  position: relative;
+  min-height: 38rem;
+  grid-template-columns: 1fr;
+  align-items: end;
+}
+
 .inner-hero--story .inner-hero__image {
-  clip-path: polygon(0 0, 100% 7%, 92% 100%, 8% 93%);
+  position: absolute;
+  inset: 0;
+  height: auto;
+  clip-path: none;
+}
+
+.inner-hero--story .inner-hero__image::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgb(31 20 14 / 0.9) 0%, rgb(31 20 14 / 0.62) 48%, rgb(31 20 14 / 0.34) 100%), linear-gradient(0deg, rgb(31 20 14 / 0.5), transparent 62%);
+  content: "";
+}
+
+.inner-hero--story .inner-hero__copy {
+  position: relative;
+  z-index: 1;
+  align-self: end;
+  padding-block: 6rem;
+}
+
+.inner-hero--story .inner-hero__copy > p:not(.eyebrow) {
+  color: var(--al-sand);
 }
 
 .inner-hero--restaurant .inner-hero__inner {
@@ -3428,6 +3457,20 @@ a {
   .inner-hero__image {
     height: 15rem;
     clip-path: polygon(5% 0, 100% 0, 95% 100%, 0 100%);
+  }
+
+  .inner-hero--story .inner-hero__inner {
+    min-height: 38rem;
+  }
+
+  .inner-hero--story .inner-hero__image {
+    height: auto;
+    margin-inline: 0;
+    clip-path: none;
+  }
+
+  .inner-hero--story .inner-hero__copy {
+    padding-block: 4rem;
   }
 
   .breadcrumbs {
