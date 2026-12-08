@@ -6,32 +6,32 @@ export const homeValues = [
 
 export const homeSpecialties = [
   {
-    name: "Tajín de pollo y cuscús",
-    description: "Un plato de la casa servido en su tajín tradicional.",
+    name: "Cuscús de pollo, pasas y almendras",
+    description: "Una receta dorada y aromática, pensada para compartir.",
     image: "/media/photos/gallery/alsafir-gallery-tajin-pollo-couscous.webp",
-    alt: "Tajín de pollo y cuscús servido en Alsafir",
+    alt: "Cuscús de pollo con pasas y almendras servido en Alsafir",
   },
   {
-    name: "Tajín de cuscús y almendras",
-    description: "Cuscús, almendras y el ritmo pausado de la cocina de la casa.",
+    name: "El cuscús dorado de la casa",
+    description: "Pollo, pasas y almendras en una segunda mirada a uno de nuestros clásicos.",
     image: "/media/photos/gallery/alsafir-gallery-tagine-cuscus-almendras.webp",
-    alt: "Tajín de cuscús y almendras servido en Alsafir",
+    alt: "Cuscús de pollo con pasas y almendras servido en Alsafir",
   },
   {
-    name: "Falafel crujiente",
-    description: "Falafel dorado servido sobre una base fresca.",
+    name: "Falafel dorado de la casa",
+    description: "Crujiente por fuera y sabroso por dentro: un bocado que llega dorado a la mesa.",
     image: "/media/photos/gallery/alsafir-gallery-falafel.webp",
     alt: "Falafel crujiente servido sobre lechuga en Alsafir",
   },
   {
-    name: "Tabulé de cuscús",
-    description: "Cuscús, hierbas y verduras en un plato fresco para compartir.",
+    name: "Tabulé fresco de cuscús",
+    description: "Cuscús, hierbas y verduras en una ensalada fresca, ligera y llena de color.",
     image: "/media/photos/gallery/alsafir-gallery-tabule.webp",
     alt: "Tabulé de cuscús con aceitunas y lechuga en Alsafir",
   },
   {
     name: "Baklava de pistachos",
-    description: "Capas doradas y pistachos para terminar la mesa.",
+    description: "Capas finas y doradas, pistachos y un final dulce para cerrar la mesa.",
     image: "/media/photos/gallery/alsafir-gallery-baklava.webp",
     alt: "Baklava dorado con pistachos servido en Alsafir",
   },

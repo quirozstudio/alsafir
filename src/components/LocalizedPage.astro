@@ -6,7 +6,7 @@ import HomeExperience from "./HomeExperience.astro";
 import MenuCatalog from "./MenuCatalog.astro";
 import { homeGallery, homeSpecialties } from "../data/home";
 import { restaurantGallery } from "../data/restaurant";
-import { localeCopy, localizedGalleryAlts, localizedGalleryLabels, localizedPath, localizedRestaurantAlts, localizedRestaurantLabels, localizedSpecialtyAlts, localizedSpecialtyNames, localizedWeekdays, menuVariantCopy, type LocalePage, type SiteLocale } from "../data/locales";
+import { localeCopy, localizedGalleryAlts, localizedGalleryLabels, localizedPath, localizedRestaurantAlts, localizedRestaurantLabels, localizedSpecialtyAlts, localizedSpecialtyDescriptions, localizedSpecialtyNames, localizedWeekdays, menuVariantCopy, type LocalePage, type SiteLocale } from "../data/locales";
 import { legalDocuments, type LegalPage } from "../data/legal";
 import { reservationTimeWindows, site, whatsappUrl } from "../data/site";
 import { sitePath } from "../data/urls";
@@ -28,7 +28,7 @@ const pageDescription = legalDocument?.description ?? (isMenuPage ? menuCopy.int
 const mapUrl = "https://www.google.com/maps/search/?api=1&query=Calle+Castillo+de+Maya+39+Pamplona";
 const localeDays = localizedWeekdays[locale];
 const translatedHours = site.hours.week.map((entry, index) => ({ day: localeDays[index], hours: entry.hours }));
-const localizedSpecialties = homeSpecialties.map((item, index) => ({ ...item, name: localizedSpecialtyNames[locale][index], alt: localizedSpecialtyAlts[locale][index] }));
+const localizedSpecialties = homeSpecialties.map((item, index) => ({ ...item, name: localizedSpecialtyNames[locale][index], description: localizedSpecialtyDescriptions[locale][index], alt: localizedSpecialtyAlts[locale][index] }));
 const localizedGallery = homeGallery.map((item, index) => ({ ...item, label: localizedGalleryLabels[locale][index], alt: localizedGalleryAlts[locale][index] }));
 const localizedRestaurantGallery = restaurantGallery.map((item, index) => ({ ...item, label: localizedRestaurantLabels[locale][index], alt: localizedRestaurantAlts[locale][index] }));
 const homeCopy = {

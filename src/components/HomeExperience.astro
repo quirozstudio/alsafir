@@ -43,7 +43,7 @@ interface HomeCopy {
   closingEmphasis: string;
 }
 
-interface Specialty { name: string; image: string; alt: string; }
+interface Specialty { name: string; description: string; image: string; alt: string; }
 interface GalleryItem { src: string; alt: string; label: string; }
 interface Props { copy: HomeCopy; specialties: readonly Specialty[]; gallery: readonly GalleryItem[]; historyImageAlt: string; menuHref: string; reservationHref: string; introHref: string; restaurantHref: string; historyHref: string; mapHref: string; }
 
@@ -100,7 +100,11 @@ const openingSchedule = site.hours.week.map((entry) => entry.hours);
         {specialties.map((item, index) => (
           <figure class:list={["reference-kitchen__slide", index === 0 && "is-active"]} data-kitchen-slide aria-hidden={index === 0 ? undefined : "true"}>
             <img src={sitePath(item.image)} alt={item.alt} width="1200" height="1600" loading={index === 0 ? "eager" : "lazy"} />
-            <figcaption><span>{String(index + 1).padStart(2, "0")} / {String(specialties.length).padStart(2, "0")}</span></figcaption>
+            <figcaption>
+              <span>{String(index + 1).padStart(2, "0")} / {String(specialties.length).padStart(2, "0")}</span>
+              <strong>{item.name}</strong>
+              <p>{item.description}</p>
+            </figcaption>
           </figure>
         ))}
       </div>

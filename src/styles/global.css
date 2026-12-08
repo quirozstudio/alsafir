@@ -1466,6 +1466,23 @@ a {
   text-transform: uppercase;
 }
 
+.reference-kitchen__slide figcaption strong {
+  max-width: 32rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.55rem, 3vw, 2.8rem);
+  font-weight: 400;
+  letter-spacing: -0.035em;
+  line-height: 0.98;
+}
+
+.reference-kitchen__slide figcaption p {
+  max-width: 32rem;
+  margin: 0;
+  color: #fff8e9;
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
 .reference-kitchen__status {
   position: absolute;
   right: 6.8rem;

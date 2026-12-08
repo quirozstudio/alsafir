@@ -182,8 +182,13 @@ export const localizedGalleryLabels = {
 } as const;
 
 export const localizedSpecialtyAlts = {
-  en: ["Chicken and couscous tajine served at Alsafir", "Couscous and almond tajine served at Alsafir", "Crispy falafel served on lettuce at Alsafir", "Couscous tabbouleh with olives and lettuce at Alsafir", "Golden pistachio baklava served at Alsafir"],
-  fr: ["Tajine de poulet et couscous servi chez Alsafir", "Tajine de couscous aux amandes servi chez Alsafir", "Falafels croustillants servis sur laitue chez Alsafir", "Taboulé de couscous avec olives et laitue chez Alsafir", "Baklava doré aux pistaches servi chez Alsafir"],
+  en: ["Chicken couscous with raisins and almonds served at Alsafir", "Chicken couscous with raisins and almonds served at Alsafir", "Crispy falafel served on lettuce at Alsafir", "Couscous tabbouleh with olives and lettuce at Alsafir", "Golden pistachio baklava served at Alsafir"],
+  fr: ["Couscous de poulet aux raisins secs et aux amandes servi chez Alsafir", "Couscous de poulet aux raisins secs et aux amandes servi chez Alsafir", "Falafels croustillants servis sur laitue chez Alsafir", "Taboulé de couscous avec olives et laitue chez Alsafir", "Baklava doré aux pistaches servi chez Alsafir"],
+} as const;
+
+export const localizedSpecialtyDescriptions = {
+  en: ["A golden, aromatic recipe made to share.", "Chicken, raisins and almonds in a second view of one of our classics.", "Crisp on the outside and full of flavour: a golden bite for the table.", "Couscous, herbs and vegetables in a fresh, colourful salad.", "Fine golden pastry, pistachios and a sweet finish for the end of the table."],
+  fr: ["Une recette dorée et parfumée, pensée pour être partagée.", "Poulet, raisins secs et amandes dans une seconde image de l'un de nos classiques.", "Croustillants à l'extérieur et savoureux à cœur : une bouchée dorée à partager.", "Couscous, herbes et légumes dans une salade fraîche et pleine de couleurs.", "Des couches fines et dorées, des pistaches et une touche sucrée pour finir la table."],
 } as const;
 
 export const localizedGalleryAlts = {
@@ -202,8 +207,8 @@ export const localizedRestaurantLabels = {
 } as const;
 
 export const localizedSpecialtyNames = {
-  en: ["Chicken and couscous tajine", "Couscous and almond tajine", "Crispy falafel", "Couscous tabbouleh", "Pistachio baklava"],
-  fr: ["Tajine de poulet et couscous", "Tajine de couscous aux amandes", "Falafels croustillants", "Taboulé de couscous", "Baklava aux pistaches"],
+  en: ["Chicken couscous with raisins and almonds", "The house's golden couscous", "Golden house falafel", "Fresh couscous tabbouleh", "Pistachio baklava"],
+  fr: ["Couscous de poulet, raisins secs et amandes", "Le couscous doré de la maison", "Falafels dorés de la maison", "Taboulé frais de couscous", "Baklava aux pistaches"],
 } as const;
 
 export const localizedWeekdays = {
