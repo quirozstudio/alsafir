@@ -167,8 +167,20 @@ const openingSchedule = site.hours.week.map((entry) => entry.hours);
   </section>
 
   <section class="reference-closing" aria-labelledby="closing-title">
+    <div class="reference-closing__backdrop" data-closing-carousel aria-hidden="true">
+      <img class="is-active" data-closing-slide src={sitePath("/media/photos/comedor-alsafir.webp")} alt="" width="1600" height="1100" loading="lazy" />
+      <img data-closing-slide src={sitePath("/media/photos/terraza.webp")} alt="" width="1600" height="1200" loading="lazy" />
+      <img data-closing-slide src={sitePath("/media/photos/fachada-noche.webp")} alt="" width="1600" height="1200" loading="lazy" />
+      <img data-closing-slide src={sitePath("/media/photos/ceramica.webp")} alt="" width="1200" height="900" loading="lazy" />
+    </div>
     <GeometricOrnament class="reference-closing__ornament" />
-    <h2 id="closing-title">{copy.closingLead}<br /><em>{copy.closingEmphasis}</em></h2>
+    <div class="reference-closing__content">
+      <h2 id="closing-title">{copy.closingLead}<br /><em>{copy.closingEmphasis}</em></h2>
+      <div class="reference-closing__actions">
+        <a class="reference-button reference-button--gold" href={mapHref} target="_blank" rel="noreferrer"><ReferenceIcon name="arrow" /> {copy.mapCta}</a>
+        <a class="reference-button reference-button--outline" href={reservationHref}><ReferenceIcon name="calendar" /> {copy.reserveCta}</a>
+      </div>
+    </div>
     <span class="reference-closing__line" aria-hidden="true"></span>
   </section>
 </div>
@@ -213,6 +225,23 @@ const openingSchedule = site.hours.week.map((entry) => entry.hours);
     kitchenCarousel.addEventListener("focusin", stopAutoplay);
     kitchenCarousel.addEventListener("focusout", startAutoplay);
     startAutoplay();
+  }
+</script>
+
+<script>
+  const closingCarousel = document.querySelector<HTMLElement>("[data-closing-carousel]");
+
+  if (closingCarousel) {
+    const slides = Array.from(closingCarousel.querySelectorAll<HTMLElement>("[data-closing-slide]"));
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let activeIndex = 0;
+
+    if (!reducedMotion && slides.length > 1) {
+      window.setInterval(() => {
+        activeIndex = (activeIndex + 1) % slides.length;
+        slides.forEach((slide, index) => slide.classList.toggle("is-active", index === activeIndex));
+      }, 5200);
+    }
   }
 </script>
 
