@@ -113,7 +113,11 @@ const structuredData = page === "home" ? restaurantSchema() : isMenuPage ? [brea
   };
 
   timeField?.addEventListener("input", validateReservationTime);
-  timeField?.addEventListener("change", validateReservationTime);
+  timeField?.addEventListener("change", () => {
+    if (validateReservationTime()) return;
+    timeField.value = "";
+    timeField.reportValidity();
+  });
 
   form?.addEventListener("submit", (event) => {
     if (!validateReservationTime()) {

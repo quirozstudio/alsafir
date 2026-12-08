@@ -80,7 +80,11 @@ import { reservationTimeWindows } from "../../data/site";
   };
 
   timeField?.addEventListener("input", validateReservationTime);
-  timeField?.addEventListener("change", validateReservationTime);
+  timeField?.addEventListener("change", () => {
+    if (validateReservationTime()) return;
+    timeField.value = "";
+    timeField.reportValidity();
+  });
 
   form?.addEventListener("submit", (event) => {
     if (!validateReservationTime()) {
