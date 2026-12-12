@@ -1,5 +1,6 @@
 ---
 import "../styles/global.css";
+import DancePromotion from "../components/DancePromotion.astro";
 import IntroSequence from "../components/IntroSequence.astro";
 import ReferenceIcon from "../components/ReferenceIcon.astro";
 import SiteFooter from "../components/SiteFooter.astro";
@@ -77,6 +78,7 @@ const floatingCopy = locale === "en" ? { label: "Quick action", call: "Call" } :
   <body>
     <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-alsafir-gold focus:px-4 focus:py-3 focus:text-alsafir-coffee">Saltar al contenido</a>
     {homepage && <IntroSequence />}
+    {homepage && locale === "es" && <DancePromotion />}
     <SiteHeader homepage={homepage} locale={locale} />
     <nav class="floating-actions" aria-label={floatingCopy.label}>
       <a class="floating-action floating-action--call" href={`tel:${site.phone.value.replace(/\s/g, "")}`}><ReferenceIcon name="phone" /> <span>{floatingCopy.call}</span></a>

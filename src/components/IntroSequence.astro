@@ -97,11 +97,15 @@ import { sitePath } from "../data/urls";
       intro.classList.add("is-leaving");
       document.body.classList.remove("intro-is-active");
 
-      window.setTimeout(() => intro.remove(), 1100);
+      window.setTimeout(() => {
+        intro.remove();
+        window.dispatchEvent(new CustomEvent("alsafir:intro-complete"));
+      }, 1100);
     };
 
     if (reducedMotion) {
       intro.remove();
+      window.setTimeout(() => window.dispatchEvent(new CustomEvent("alsafir:intro-complete")), 0);
     } else {
       intro.hidden = false;
       document.body.classList.add("intro-is-active");

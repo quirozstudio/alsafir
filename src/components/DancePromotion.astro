@@ -1,0 +1,112 @@
+---
+import { sitePath } from "../data/urls";
+
+const events = [
+  {
+    key: "danza-vientre-19",
+    label: "Sábado 19 de diciembre · 15:00",
+    detail: "Comidas",
+  },
+  {
+    key: "danza-vientre-26",
+    label: "Sábado 26 de diciembre · 22:00",
+    detail: "Cenas",
+  },
+] as const;
+
+const reservationHref = (event: (typeof events)[number]) =>
+  `${sitePath("/reservas/")}?evento=${event.key}#reservation-form`;
+---
+
+<section class="dance-promotion" data-dance-promotion data-expires-at="2026-12-27T00:00:00+01:00" hidden>
+  <button class="dance-promotion__trigger" type="button" data-dance-promotion-trigger aria-haspopup="dialog" aria-controls="dance-promotion-dialog" hidden>
+    <span class="dance-promotion__trigger-mark" aria-hidden="true">✦</span>
+    <span><small>Actuación especial</small><strong>Danza del vientre</strong></span>
+    <span class="dance-promotion__trigger-arrow" aria-hidden="true">↗</span>
+  </button>
+
+  <dialog class="dance-promotion__dialog" id="dance-promotion-dialog" data-dance-dialog aria-labelledby="dance-promotion-title" aria-describedby="dance-promotion-details">
+    <form method="dialog" class="dance-promotion__close-form">
+      <button class="dance-promotion__close" type="submit" aria-label="Cerrar promoción">×</button>
+    </form>
+
+    <div class="dance-promotion__poster">
+      <img src={sitePath("/media/danza-vientre-alsafir.jpg")} alt="Cartel de la actuación de danza del vientre en Alsafir" width="1120" height="1400" />
+    </div>
+
+    <div class="dance-promotion__content">
+      <p class="eyebrow">Actuación especial</p>
+      <h2 id="dance-promotion-title">Danza del vientre en Alsafir.</h2>
+      <p id="dance-promotion-details">Elige el pase que quieres reservar. La fecha y la hora quedarán preparadas en el formulario.</p>
+
+      <div class="dance-promotion__events" aria-label="Pases disponibles">
+        {events.map((event) => (
+          <a class="dance-promotion__event" href={reservationHref(event)}>
+            <span><strong>{event.label}</strong><small>{event.detail}</small></span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        ))}
+      </div>
+
+      <p class="dance-promotion__note">La reserva se solicita por WhatsApp y queda pendiente de confirmación por el restaurante.</p>
+    </div>
+  </dialog>
+</section>
+
+<script>
+  const promotion = document.querySelector<HTMLElement>("[data-dance-promotion]");
+
+  if (promotion) {
+    const dialog = promotion.querySelector<HTMLDialogElement>("[data-dance-dialog]");
+    const trigger = promotion.querySelector<HTMLButtonElement>("[data-dance-promotion-trigger]");
+    const expiry = Date.parse(promotion.dataset.expiresAt ?? "");
+    const storageKey = "alsafir-danza-vientre-promo-2026";
+    const active = Number.isFinite(expiry) && Date.now() < expiry;
+
+    const hasBeenShown = () => {
+      try {
+        return sessionStorage.getItem(storageKey) === "shown";
+      } catch {
+        return false;
+      }
+    };
+
+    const markAsShown = () => {
+      try {
+        sessionStorage.setItem(storageKey, "shown");
+      } catch {
+        // La promoción sigue disponible aunque el navegador bloquee sessionStorage.
+      }
+    };
+
+    const openPromotion = (automatic = false) => {
+      if (!active || !dialog || typeof dialog.showModal !== "function" || dialog.open) return;
+      if (automatic && hasBeenShown()) return;
+      dialog.showModal();
+      document.body.classList.add("dance-promotion-open");
+      if (automatic) markAsShown();
+    };
+
+    const revealPromotion = () => {
+      promotion.hidden = false;
+      if (trigger) trigger.hidden = false;
+      window.setTimeout(() => openPromotion(true), 180);
+    };
+
+    if (!active || !dialog) {
+      promotion.remove();
+    } else {
+      trigger?.addEventListener("click", () => openPromotion());
+      dialog.addEventListener("close", () => document.body.classList.remove("dance-promotion-open"));
+      dialog.addEventListener("click", (event) => {
+        if (event.target === dialog) dialog.close();
+      });
+
+      if (document.body.classList.contains("intro-is-active")) {
+        window.addEventListener("alsafir:intro-complete", revealPromotion, { once: true });
+      } else {
+        revealPromotion();
+      }
+    }
+  }
+</script>

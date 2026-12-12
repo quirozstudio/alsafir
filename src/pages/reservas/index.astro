@@ -61,7 +61,19 @@ import { reservationTimeWindows } from "../../data/site";
 <script define:vars={{ reservationTimeWindows }}>
   const form = document.querySelector("#reservation-form");
   const whatsappNumber = "34680604263";
+  const eventPresets = {
+    "danza-vientre-19": { date: "2026-12-19", time: "15:00", notes: "Actuación de danza del vientre · sábado 19 de diciembre a las 15:00." },
+    "danza-vientre-26": { date: "2026-12-26", time: "22:00", notes: "Actuación de danza del vientre · sábado 26 de diciembre a las 22:00." },
+  };
+  const preset = eventPresets[new URLSearchParams(window.location.search).get("evento") ?? ""];
+  const dateField = form?.querySelector('input[name="date"]');
   const timeField = form?.querySelector('input[name="time"]');
+  const notesField = form?.querySelector('textarea[name="notes"]');
+  if (preset) {
+    if (dateField) dateField.value = preset.date;
+    if (timeField) timeField.value = preset.time;
+    if (notesField && !notesField.value) notesField.value = preset.notes;
+  }
   const reservationTimeError = "Elige una hora entre 12:30 y 15:30 o entre 19:30 y 22:45.";
 
   const toMinutes = (value) => {
