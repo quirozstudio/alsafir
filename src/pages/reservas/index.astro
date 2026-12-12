@@ -21,6 +21,7 @@ import { reservationTimeWindows } from "../../data/site";
       </div>
 
       <form class="reservation-form" id="reservation-form">
+        <p class="reservation-event-notice" id="reservation-event-note" role="note" hidden>Para la actuación, se recomienda llegar 30 minutos antes para que podáis estar sentados y comiendo o cenando tranquilamente cuando comience.</p>
         <div class="reservation-form__grid">
           <label>
             <span>Nombre</span>
@@ -66,10 +67,12 @@ import { reservationTimeWindows } from "../../data/site";
     "danza-vientre-26": { date: "2026-12-26", time: "22:00", notes: "Actuación de danza del vientre · sábado 26 de diciembre a las 22:00." },
   };
   const preset = eventPresets[new URLSearchParams(window.location.search).get("evento") ?? ""];
+  const eventNotice = document.querySelector("#reservation-event-note");
   const dateField = form?.querySelector('input[name="date"]');
   const timeField = form?.querySelector('input[name="time"]');
   const notesField = form?.querySelector('textarea[name="notes"]');
   if (preset) {
+    if (eventNotice) eventNotice.hidden = false;
     if (dateField) dateField.value = preset.date;
     if (timeField) timeField.value = preset.time;
     if (notesField && !notesField.value) notesField.value = preset.notes;

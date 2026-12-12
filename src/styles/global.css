@@ -3401,6 +3401,20 @@ a {
   resize: vertical;
 }
 
+.reservation-event-notice[hidden] {
+  display: none;
+}
+
+.reservation-event-notice {
+  margin: 0 0 1.25rem;
+  padding: 0.9rem 1rem;
+  border-inline-start: 3px solid var(--al-gold);
+  background: color-mix(in srgb, var(--al-sand) 52%, var(--al-ivory));
+  color: var(--al-coffee);
+  font-size: 0.85rem;
+  line-height: 1.55;
+}
+
 .button--whatsapp {
   justify-content: center;
   border-color: #236b43;
