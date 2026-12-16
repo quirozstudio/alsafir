@@ -4,7 +4,6 @@ import Breadcrumbs from "../../components/Breadcrumbs.astro";
 import InnerHero from "../../components/InnerHero.astro";
 import { pageMeta } from "../../data/seo";
 import { breadcrumbSchema } from "../../data/structured";
-import { reservationTimeWindows } from "../../data/site";
 
 ---
 
@@ -21,6 +20,7 @@ import { reservationTimeWindows } from "../../data/site";
       </div>
 
       <form class="reservation-form" id="reservation-form">
+        <p class="reservation-event-notice" id="reservation-event-expired" role="status" hidden>Este pase ya no admite reservas. Puedes elegir otra fecha para solicitar una reserva normal.</p>
         <p class="reservation-event-notice" id="reservation-event-note" role="note" hidden>Para la actuación, se recomienda llegar 30 minutos antes para que podáis estar sentados y comiendo o cenando tranquilamente cuando comience.</p>
         <div class="reservation-form__grid">
           <label>
@@ -59,27 +59,47 @@ import { reservationTimeWindows } from "../../data/site";
   </section>
 </BaseLayout>
 
-<script define:vars={{ reservationTimeWindows }}>
-  const form = document.querySelector("#reservation-form");
+<script>
+  import { dancePasses, isDancePassOpen } from "../../data/dance-passes";
+  import { reservationTimeWindows } from "../../data/site";
+
+  const form = document.querySelector<HTMLFormElement>("#reservation-form");
   const whatsappNumber = "34680604263";
-  const eventPresets = {
-    "danza-vientre-19": { date: "2026-12-19", time: "15:00", notes: "Actuación de danza del vientre · sábado 19 de diciembre a las 15:00." },
-    "danza-vientre-26": { date: "2026-12-26", time: "22:00", notes: "Actuación de danza del vientre · sábado 26 de diciembre a las 22:00." },
+  const eventKey = new URLSearchParams(window.location.search).get("evento");
+  const preset = dancePasses.find((pass) => pass.key === eventKey);
+  const eventNotice = document.querySelector<HTMLElement>("#reservation-event-note");
+  const expiredNotice = document.querySelector<HTMLElement>("#reservation-event-expired");
+  const dateField = form?.querySelector<HTMLInputElement>('input[name="date"]');
+  const timeField = form?.querySelector<HTMLInputElement>('input[name="time"]');
+  const notesField = form?.querySelector<HTMLTextAreaElement>('textarea[name="notes"]');
+  const date = preset?.startsAt.slice(0, 10);
+  const time = preset?.startsAt.slice(11, 16);
+
+  const expirePass = () => {
+    if (!preset || !expiredNotice?.hidden || isDancePassOpen(preset.startsAt)) return false;
+    expiredNotice.hidden = false;
+    if (eventNotice) eventNotice.hidden = true;
+    if (dateField && dateField.value === date) dateField.value = "";
+    if (timeField && timeField.value === time) {
+      timeField.value = "";
+      timeField.setCustomValidity("");
+    }
+    if (notesField) notesField.value = notesField.value.replace(preset.notes, "").trim();
+    return true;
   };
-  const preset = eventPresets[new URLSearchParams(window.location.search).get("evento") ?? ""];
-  const eventNotice = document.querySelector("#reservation-event-note");
-  const dateField = form?.querySelector('input[name="date"]');
-  const timeField = form?.querySelector('input[name="time"]');
-  const notesField = form?.querySelector('textarea[name="notes"]');
-  if (preset) {
+
+  if (preset && date && time && !expirePass()) {
     if (eventNotice) eventNotice.hidden = false;
-    if (dateField) dateField.value = preset.date;
-    if (timeField) timeField.value = preset.time;
+    if (dateField) dateField.value = date;
+    if (timeField) timeField.value = time;
     if (notesField && !notesField.value) notesField.value = preset.notes;
+    window.setTimeout(expirePass, Math.max(0, Date.parse(preset.startsAt) - Date.now()));
+    window.addEventListener("pageshow", expirePass);
+    document.addEventListener("visibilitychange", expirePass);
   }
   const reservationTimeError = "Elige una hora entre 12:30 y 15:30 o entre 19:30 y 22:45.";
 
-  const toMinutes = (value) => {
+  const toMinutes = (value: string) => {
     const [hours, minutes] = value.split(":").map(Number);
     return hours * 60 + minutes;
   };
@@ -102,6 +122,12 @@ import { reservationTimeWindows } from "../../data/site";
   });
 
   form?.addEventListener("submit", (event) => {
+    if (!form) return;
+    if (expirePass()) {
+      event.preventDefault();
+      dateField?.focus();
+      return;
+    }
     if (!validateReservationTime()) {
       event.preventDefault();
       timeField?.reportValidity();

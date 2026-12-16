@@ -1,24 +1,13 @@
 ---
 import { sitePath } from "../data/urls";
 
-const events = [
-  {
-    key: "danza-vientre-19",
-    label: "Sábado 19 de diciembre · 15:00",
-    detail: "Comidas",
-  },
-  {
-    key: "danza-vientre-26",
-    label: "Sábado 26 de diciembre · 22:00",
-    detail: "Cenas",
-  },
-] as const;
+import { dancePasses } from "../data/dance-passes";
 
-const reservationHref = (event: (typeof events)[number]) =>
+const reservationHref = (event: (typeof dancePasses)[number]) =>
   `${sitePath("/reservas/")}?evento=${event.key}#reservation-form`;
 ---
 
-<section class="dance-promotion" data-dance-promotion data-expires-at="2026-12-27T00:00:00+01:00" hidden>
+<section class="dance-promotion" data-dance-promotion hidden>
   <button class="dance-promotion__trigger" type="button" data-dance-promotion-trigger aria-haspopup="dialog" aria-controls="dance-promotion-dialog" hidden>
     <span class="dance-promotion__trigger-mark" aria-hidden="true">✦</span>
     <span><small>Actuación especial</small><strong>Danza del vientre</strong></span>
@@ -40,8 +29,8 @@ const reservationHref = (event: (typeof events)[number]) =>
       <p id="dance-promotion-details">Elige el pase que quieres reservar. La fecha y la hora quedarán preparadas en el formulario.</p>
 
       <div class="dance-promotion__events" aria-label="Pases disponibles">
-        {events.map((event) => (
-          <a class="dance-promotion__event" href={reservationHref(event)}>
+        {dancePasses.map((event) => (
+          <a class="dance-promotion__event" href={reservationHref(event)} data-dance-pass={event.startsAt}>
             <span><strong>{event.label}</strong><small>{event.detail}</small></span>
             <span aria-hidden="true">↗</span>
           </a>
@@ -54,14 +43,36 @@ const reservationHref = (event: (typeof events)[number]) =>
 </section>
 
 <script>
+  import { isDancePassOpen } from "../data/dance-passes";
+
   const promotion = document.querySelector<HTMLElement>("[data-dance-promotion]");
 
   if (promotion) {
     const dialog = promotion.querySelector<HTMLDialogElement>("[data-dance-dialog]");
     const trigger = promotion.querySelector<HTMLButtonElement>("[data-dance-promotion-trigger]");
-    const expiry = Date.parse(promotion.dataset.expiresAt ?? "");
+    const links = Array.from(promotion.querySelectorAll<HTMLAnchorElement>("[data-dance-pass]"));
     const storageKey = "alsafir-danza-vientre-promo-2026";
-    const active = Number.isFinite(expiry) && Date.now() < expiry;
+    const updatePasses = () => {
+      for (const link of links) {
+        if (!isDancePassOpen(link.dataset.dancePass ?? "")) link.remove();
+      }
+      const active = links.some((link) => link.isConnected);
+      if (!active) {
+        if (dialog?.open) {
+          dialog.close();
+          document.body.classList.remove("dance-promotion-open");
+        }
+        promotion.remove();
+      }
+      return active;
+    };
+
+    const scheduleNextCutoff = () => {
+      if (!updatePasses()) return;
+      const next = Math.min(...links.filter((link) => link.isConnected)
+        .map((link) => Date.parse(link.dataset.dancePass ?? "")));
+      window.setTimeout(scheduleNextCutoff, Math.max(0, next - Date.now()));
+    };
 
     const hasBeenShown = () => {
       try {
@@ -80,7 +91,7 @@ const reservationHref = (event: (typeof events)[number]) =>
     };
 
     const openPromotion = (automatic = false) => {
-      if (!active || !dialog || typeof dialog.showModal !== "function" || dialog.open) return;
+      if (!updatePasses() || !dialog || typeof dialog.showModal !== "function" || dialog.open) return;
       if (automatic && hasBeenShown()) return;
       dialog.showModal();
       document.body.classList.add("dance-promotion-open");
@@ -88,14 +99,18 @@ const reservationHref = (event: (typeof events)[number]) =>
     };
 
     const revealPromotion = () => {
+      if (!updatePasses()) return;
       promotion.hidden = false;
       if (trigger) trigger.hidden = false;
       window.setTimeout(() => openPromotion(true), 180);
     };
 
-    if (!active || !dialog) {
+    if (!updatePasses() || !dialog) {
       promotion.remove();
     } else {
+      scheduleNextCutoff();
+      window.addEventListener("pageshow", updatePasses);
+      document.addEventListener("visibilitychange", updatePasses);
       trigger?.addEventListener("click", () => openPromotion());
       dialog.addEventListener("close", () => document.body.classList.remove("dance-promotion-open"));
       dialog.addEventListener("click", (event) => {
